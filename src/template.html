@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>万物平行人生</title>
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <div class="shell">
+    <main class="phone" id="app" data-realm="pet" aria-label="万物平行人生">
+      <!-- Persistent Top Header (shown during life & summary) -->
+      <header class="topbar" id="topbar" hidden>
+        <div class="topbar__row">
+          <div class="topbar__id">
+            <div class="topbar__avatar" id="topbar-avatar" aria-hidden="true"></div>
+            <div class="topbar__info">
+              <div class="topbar__name" id="topbar-name">我 · 中华田园橘猫</div>
+              <div class="topbar__sub">
+                <span class="topbar__age" id="topbar-age">2个月</span>
+                <span class="dot" aria-hidden="true">·</span>
+                <span id="topbar-home">打工人小窝</span>
+              </div>
+            </div>
+          </div>
+          <div class="topbar__actions">
+            <span class="run-pill" id="run-pill">第 1 世</span>
+            <button type="button" class="icon-btn" id="btn-mute" aria-label="开关音效" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="meters" id="meters" aria-label="当前状态"></div>
+      </header>
+
+      <!-- Main Scrollable Viewport -->
+      <section class="viewport" id="viewport" aria-live="polite"></section>
+
+      <!-- Toast Notification -->
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+  </div>
+
+  <script>/*__INLINE_JS__*/</script>
+</body>
+</html>
