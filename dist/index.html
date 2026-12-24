@@ -4511,7 +4511,6 @@ function renderLifeView(snap) {
           <button type="button" class="choice-btn" data-action="choose" data-index="${idx}">
             <span class="choice-btn__dot">${CHOICE_KEYS[idx] || idx + 1}</span>
             <span class="choice-btn__content">
-              ${c.isExclusive && c.badge ? `<span class="choice-exclusive-tag">${esc(c.badge)}</span>` : ''}
               <span class="choice-btn__label">${esc(c.label)}</span>
             </span>
           </button>`
@@ -4525,7 +4524,7 @@ function renderLifeView(snap) {
     ${memoriesHtml}
     <article class="${cardCls}">
       <div class="event-card__head">
-        <span class="event-age">${esc(snap.age)} · 第 ${snap.turnIndex + 1}/${snap.totalTurns} 幕</span>
+        <span class="event-age">${esc(snap.age)}</span>
         <span class="${tagCls}">${esc(tagText)}</span>
       </div>
       <h2 class="event-title">${esc(ev.title)}</h2>

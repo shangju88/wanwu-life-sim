@@ -36,6 +36,7 @@ git worktree add ../animal-life-sim-v02 v0.2-pets-12breeds
 - `v0.3-all-creatures-22species`：`releases/v0.3-all-creatures-22species.html`（22 物种版《万物平行人生》）
 - `v0.4-abcd-all-events`：`releases/v0.4-abcd-all-events.html`（全量 92 事件升级完整 ABCD 四选项与物种专属动作）
 - `v0.5-wildlife-unique-stories`：`releases/v0.5-wildlife-unique-stories.html`（六大野生动物各扩充至 7 个专属 ABCD 剧情事件）
+- `v0.6-clean-immersion`：`releases/v0.6-clean-immersion.html`（移除选项专属标签与幕数进度提示，增强沉浸感）
 
 ## 重新打包
 
