@@ -4,7 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
-  <title>万物平行人生</title>
+  <meta name="theme-color" content="#FAF6EE" />
+  <title>万物平行人生 · 22 种生灵第一视角互动模拟</title>
+  <meta name="description" content="随机投胎成猫狗、异宠或雪域野生动物，用它的第一视角过完这一辈子。点开即玩，约 1 分钟解锁专属名场面与多重结局。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FAF6EE'/%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='%23E4DBC9' stroke-width='3'/%3E%3Ccircle cx='32' cy='38' r='12' fill='%23E06D3B'/%3E%3Ccircle cx='18' cy='25' r='6' fill='%23E06D3B'/%3E%3Ccircle cx='28' cy='18' r='5.8' fill='%23E06D3B'/%3E%3Ccircle cx='39' cy='18' r='5.8' fill='%23E06D3B'/%3E%3Ccircle cx='47' cy='26' r='6' fill='%23E06D3B'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="https://shangju88.github.io/wanwu-life-sim/og-square.png" />
+
+  <!-- Open Graph / Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="万物平行人生" />
+  <meta property="og:url" content="https://shangju88.github.io/wanwu-life-sim/" />
+  <meta property="og:title" content="万物平行人生 · 测测你下一世会变成谁" />
+  <meta property="og:description" content="随机投胎成猫狗、异宠或雪域野生动物，用它的第一视角经历成长、奇遇与结局。点开即玩，无需下载。" />
+  <meta property="og:image" content="https://shangju88.github.io/wanwu-life-sim/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="万物平行人生封面：橘猫、雪豹、柯基与大熊猫插画" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="万物平行人生 · 测测你下一世会变成谁" />
+  <meta name="twitter:description" content="随机投胎成猫狗、异宠或雪域野生动物，用它的第一视角过完这一辈子。点开即玩，无需下载。" />
+  <meta name="twitter:image" content="https://shangju88.github.io/wanwu-life-sim/og-cover.png" />
+
+  <!-- QQ / WeChat Microdata -->
+  <meta itemprop="name" content="万物平行人生 · 测测你下一世会变成谁" />
+  <meta itemprop="description" content="随机投胎成猫狗、异宠或雪域野生动物，用它的第一视角过完这一辈子。点开即玩，约 1 分钟解锁专属名场面与多重结局。" />
+  <meta itemprop="image" content="https://shangju88.github.io/wanwu-life-sim/og-square.png" />
+
   <style>/*__INLINE_CSS__*/</style>
 </head>
 <body>
@@ -34,6 +63,24 @@
 
       <!-- Main Scrollable Viewport -->
       <section class="viewport" id="viewport" aria-live="polite"></section>
+
+      <!-- Share Poster Modal -->
+      <div class="poster-modal" id="poster-modal" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title" hidden>
+        <div class="poster-modal__sheet">
+          <div class="poster-modal__head">
+            <span class="poster-modal__title" id="poster-modal-title">这一世的专属分享卡</span>
+            <button type="button" class="icon-btn" data-action="close-poster" aria-label="关闭">✕</button>
+          </div>
+          <div class="poster-modal__preview">
+            <img class="poster-modal__img" id="poster-img" alt="万物平行人生分享卡片" />
+          </div>
+          <p class="poster-modal__hint">长按上方图片可保存到相册或直接转发给朋友</p>
+          <div class="poster-modal__actions">
+            <button type="button" class="btn-primary" data-action="save-poster">保存 / 转发图片</button>
+            <button type="button" class="btn-secondary" data-action="copy-share">复制文字版</button>
+          </div>
+        </div>
+      </div>
 
       <!-- Toast Notification -->
       <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

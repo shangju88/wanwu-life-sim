@@ -15,6 +15,7 @@ const jsOrder = [
   'src/data/species.js',
   'src/data/events.js',
   'src/engine.js',
+  'src/poster.js',
   'src/app.js',
 ];
 
@@ -45,3 +46,14 @@ fs.writeFileSync(outFile, output, 'utf8');
 
 const bytes = Buffer.byteLength(output, 'utf8');
 console.log(`Built ${path.relative(root, outFile)} (${(bytes / 1024).toFixed(1)} KB)`);
+
+// Copy social link-preview cover images alongside dist/index.html when present.
+for (const asset of ['og-cover.png', 'og-square.png']) {
+  const srcAsset = path.join(root, 'src', 'assets', asset);
+  if (fs.existsSync(srcAsset)) {
+    const destAsset = path.join(distDir, asset);
+    fs.copyFileSync(srcAsset, destAsset);
+    const assetBytes = fs.statSync(destAsset).size;
+    console.log(`Copied ${path.relative(root, destAsset)} (${(assetBytes / 1024).toFixed(1)} KB)`);
+  }
+}

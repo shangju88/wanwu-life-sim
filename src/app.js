@@ -2,6 +2,7 @@
 
 import { SPECIES, renderSpeciesSvg } from './data/species.js';
 import { createGame, getSpeciesProbability, rollBirth } from './engine.js';
+import { generateSharePoster } from './poster.js';
 
 const RUN_COUNT_KEY = 'all_creatures_run_count_v1';
 const CHOICE_KEYS = ['A', 'B', 'C', 'D'];
@@ -17,6 +18,8 @@ const els = {
   btnMute: document.getElementById('btn-mute'),
   meters: document.getElementById('meters'),
   viewport: document.getElementById('viewport'),
+  posterModal: document.getElementById('poster-modal'),
+  posterImg: document.getElementById('poster-img'),
   toast: document.getElementById('toast'),
 };
 
@@ -288,6 +291,19 @@ function renderMeters(stats, meterLabels, deltas = {}) {
 let currentBirth = null;
 let game = null;
 let rouletteTimer = null;
+let lastPoster = null;
+let posterBusy = false;
+
+function openPosterModal(dataUrl) {
+  els.posterImg.src = dataUrl;
+  els.posterModal.hidden = false;
+  const preview = els.posterModal.querySelector('.poster-modal__preview');
+  if (preview) preview.scrollTop = 0;
+}
+
+function closePosterModal() {
+  els.posterModal.hidden = true;
+}
 
 function stopRoulette() {
   if (rouletteTimer) {
@@ -602,8 +618,11 @@ function renderSummaryView(snap) {
     ${extraCard}
 
     <div class="summary-actions fade-up">
-      <button type="button" class="btn-primary" data-action="copy-share">复制战绩发评论区</button>
-      <button type="button" class="btn-secondary" data-action="roll-birth">再抽一世平行人生</button>
+      <button type="button" class="btn-primary" data-action="open-poster">生成温馨分享图片</button>
+      <div class="btn-pair--even">
+        <button type="button" class="btn-secondary" data-action="copy-share">复制文字战绩</button>
+        <button type="button" class="btn-secondary" data-action="roll-birth">再抽一世</button>
+      </div>
     </div>
     <p class="disclaimer-note">虚构互动剧情 · 野生动物保护数据参考公开林草与科普资料</p>
   `;
@@ -652,6 +671,8 @@ document.addEventListener('click', (event) => {
 
   if (action === 'roll-birth') {
     sfx.tap();
+    closePosterModal();
+    lastPoster = null;
     renderBirthScreen(true);
     return;
   }
@@ -661,6 +682,8 @@ document.addEventListener('click', (event) => {
       stopRoulette();
     }
     sfx.tap();
+    closePosterModal();
+    lastPoster = null;
     runCount += 1;
     saveRunCount(runCount);
     syncRunPill();
@@ -691,6 +714,83 @@ document.addEventListener('click', (event) => {
     if (snap?.summary?.shareText) {
       copyText(snap.summary.shareText);
     }
+    return;
+  }
+
+  if (action === 'open-poster') {
+    if (posterBusy) return;
+    sfx.tap();
+    const snap = game?.getSnapshot();
+    if (!snap?.summary) return;
+    if (lastPoster?.dataUrl) {
+      openPosterModal(lastPoster.dataUrl);
+      return;
+    }
+    posterBusy = true;
+    const prevText = btn.textContent;
+    btn.textContent = '正在绘制分享卡…';
+    btn.disabled = true;
+    generateSharePoster(snap.summary, snap.meterLabels, Math.max(1, runCount))
+      .then((poster) => {
+        lastPoster = poster;
+        openPosterModal(poster.dataUrl);
+      })
+      .catch(() => {
+        showToast('生成图片失败，可直接截图或复制文字版哦');
+      })
+      .finally(() => {
+        posterBusy = false;
+        btn.textContent = prevText;
+        btn.disabled = false;
+      });
+    return;
+  }
+
+  if (action === 'close-poster') {
+    sfx.tap();
+    closePosterModal();
+    return;
+  }
+
+  if (action === 'save-poster') {
+    sfx.tap();
+    if (!lastPoster?.dataUrl) return;
+    (async () => {
+      try {
+        if (lastPoster.blob && typeof File === 'function' && navigator.share) {
+          const file = new File([lastPoster.blob], lastPoster.filename, { type: 'image/png' });
+          if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: '万物平行人生' });
+            return;
+          }
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      try {
+        const a = document.createElement('a');
+        a.href = lastPoster.dataUrl;
+        a.download = lastPoster.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('已开始保存图片，也可以直接长按图片转发');
+      } catch {
+        showToast('请长按上方图片保存或转发给朋友');
+      }
+    })();
+  }
+});
+
+els.posterModal.addEventListener('click', (event) => {
+  if (event.target === els.posterModal) {
+    closePosterModal();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !els.posterModal.hidden) {
+    closePosterModal();
   }
 });
 
