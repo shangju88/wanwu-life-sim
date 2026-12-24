@@ -3006,6 +3006,7 @@ const EVENTS = [
     id: 'wild_teen_grow',
     stage: 'teen',
     groups: ['wildlife'],
+    excludeSpeciesIds: ['giant_panda'],
     tag: '荒野成长',
     title: '高原的风教会我第一课：学会自己看天气',
     body: '远方云层压得很低，风突然改变了方向，一场阵雨随时会砸下来。',
@@ -3039,6 +3040,7 @@ const EVENTS = [
     id: 'wild_prime_storm',
     stage: 'prime',
     groups: ['wildlife'],
+    excludeSpeciesIds: ['giant_panda'],
     tag: '四季考验',
     title: '这一年的冬天来得格外早，积雪没过了草尖',
     body: '食物比往年更难找，每一份体能都要省着用。',
@@ -3057,6 +3059,7 @@ const EVENTS = [
     id: 'wild_prime_lush_summer',
     stage: 'prime',
     groups: ['wildlife'],
+    excludeSpeciesIds: ['giant_panda'],
     tag: '丰盛夏天',
     title: '短暂而璀璨的高原夏天到了！',
     body: '整片大地披上了翠绿，雪水顺着河谷闪着碎银般的光。',
@@ -3284,6 +3287,337 @@ const EVENTS = [
       { label: '绕到水流更缓的鹅卵石滩从容渡河', outcome: '年纪虽小已经会挑安全路线，妥妥未来的领头牛苗子！', effects: { health: 10, happy: 12, bond: 14 }, memory: '机智绕行缓水滩渡河，展现领头牛天赋' },
     ],
   },
+
+  // --- Additional Unique Documentary Wildlife Stories (+21 -> 7 unique each) ---
+  // Snow Leopard (+3)
+  {
+    id: 'sl_teen_mark',
+    stage: 'teen',
+    groups: ['wildlife'],
+    speciesIds: ['snow_leopard'],
+    tag: '领地印记',
+    title: '我学会在陡峭岩壁上留下属于自己的气味名片',
+    body: '高处的秃鹫盘旋着看我忙碌，风里传来另一只雪豹模糊的旧气味。',
+    choices: [
+      { label: '用后脚用力刨出两道土痕，正式宣示领地', outcome: '动作利落得像老手，从此这座山梁有了我的名字。', effects: { health: 8, happy: 12, bond: 12 }, memory: '在雪线岩壁刨出领地印记，正式自立门户' },
+      { label: '用脸颊轻轻蹭过突出岩石留下独有气息', outcome: '既不惹事又清晰标注了路线，标准雪山绅士做法。', effects: { health: 6, happy: 14, bond: 10 }, memory: '优雅蹭石留味，完成首次领地巡检' },
+      { label: '抬头对着盘旋的秃鹫淡定眨眼，各守天空与峭壁', outcome: '高山生灵彼此保持敬畏与距离，一切井然有序。', effects: { health: 8, happy: 10, bond: 14 }, memory: '在山脊与秃鹫默契对望，各守高山领空' },
+      { label: '闻完前辈气味后乖乖绕行半坡，先避锋芒', outcome: '懂得规避冲突才是真正的生存智慧，平安攒满经验。', effects: { health: 10, happy: 8, bond: 12 }, memory: '机智避开前辈领地，平安积累高原阅历' },
+    ],
+  },
+  {
+    id: 'sl_prime_herder',
+    stage: 'prime',
+    groups: ['wildlife'],
+    speciesIds: ['snow_leopard'],
+    tag: '人豹共存',
+    title: '山脚牧场的羊圈今年装上了防豹围栏和感应灯',
+    body: '寒冬里下山寻食的我停在坡顶，暖黄色的报警灯一闪，提醒我那里不好惹。',
+    choices: [
+      { label: '果断转身回雪线岩崖，去追真正的野生岩羊', outcome: '山里的野生猎物越来越多了，根本没必要去牧场冒险。', effects: { health: 10, happy: 12, bond: 16 }, memory: '避开牧场防豹围栏，回归雪线追猎岩羊', tip: '在三江源、祁连山等地区，推广防豹羊圈和野生动物肇事补偿后，牧民损失减少，人豹冲突也明显缓解。' },
+      { label: '借着月色巡查半坡确认无危险后悄然离去', outcome: '一夜宁静，羊群安然无恙，我也稳稳保留了荒野尊严。', effects: { health: 8, happy: 10, bond: 14 }, memory: '月夜远望牧场灯火，各自安好转身离去' },
+      { label: '顺着巡护员设置的生态廊道绕去另一座山谷', outcome: '山谷深处草丰羊肥，整片栖息地比十年前更有生机。', effects: { health: 12, happy: 12, bond: 14 }, memory: '沿山脊廊道迁往丰盛山谷，收获满满补给' },
+      { label: '蹲在远方巨石上听牧歌飘过，静待黎明到来', outcome: '雪山与牧场各有边界，温柔共存其实没有那么难。', effects: { health: 6, happy: 14, bond: 16 }, memory: '远听牧歌静待黎明，见证雪山与牧场共存' },
+    ],
+  },
+  {
+    id: 'sl_senior_peak',
+    stage: 'senior',
+    groups: ['wildlife'],
+    speciesIds: ['snow_leopard'],
+    tag: '雪线守望',
+    title: '走过十几个雪季，我再次登上了最高的那道山梁',
+    body: '远处雪坡上有个熟悉的年轻身影一跃而过——那是几年前我带大的孩子。',
+    choices: [
+      { label: '静静趴在岩石上目送它翻过远方雪线', outcome: '它学会了我教的每一招潜行与平衡，可以放心啦。', effects: { health: 6, happy: 14, bond: 18 }, memory: '在山梁目送长大的孩子翻越雪线，满心欣慰' },
+      { label: '迎着朝阳轻抖花白胡须，最后巡视一遍故山', outcome: '云海在脚下翻涌，我依然是这片冰雪世界里最骄傲的影子。', effects: { health: 8, happy: 16, bond: 14 }, memory: '白眉雪豹迎着朝阳最后巡视故山云海' },
+      { label: '钻回最熟悉的背风岩洞晒着暖阳打盹', outcome: '听着风声穿过碎石坡，安安稳稳享受慢下来的晚年。', effects: { health: 10, happy: 12, bond: 12 }, memory: '在熟悉岩洞晒着暖阳，安然度过晚年雪季' },
+      { label: '顺路在旧岩石上留下最后一道淡淡印记', outcome: '来年红外相机或许还会拍下这段雪山记忆。', effects: { health: 4, happy: 14, bond: 16 }, memory: '在雪线岩石留下温柔印记，延续山野故事' },
+    ],
+  },
+
+  // Tibetan Antelope (+3)
+  {
+    id: 'ta_teen_sprint',
+    stage: 'teen',
+    groups: ['wildlife'],
+    speciesIds: ['tibetan_antelope'],
+    tag: '风速少年',
+    title: '在海拔四千六百米的荒原上，我第一次冲出了风的速度',
+    body: '空气稀薄得连风都变脆了，但我的心脏和肺天生就为奔跑而生。',
+    choices: [
+      { label: '撒开细长四蹄全速疾驰，风声在耳边呼啸', outcome: '轻盈掠过草甸那一刻，我感觉自己和高原的风融为了一体！', effects: { health: 10, happy: 16, bond: 10 }, memory: '在稀薄空气里全速冲刺，跑出可可西里的风' },
+      { label: '跟着成年公羊学起急转弯与队形变阵', outcome: '速度与节奏并重，从此再也不怕掉队。', effects: { health: 12, happy: 10, bond: 14 }, memory: '跟着族群掌握高速急转弯，奔跑技巧满格' },
+      { label: '先在平缓河谷稳步耐力跑，慢慢拉满心肺', outcome: '高原生存不靠一时冲动，长距离续航才是硬实力。', effects: { health: 14, happy: 8, bond: 12 }, memory: '在河谷苦练长距耐力跑，为迁徙打好底子' },
+      { label: '跑到一半回头冲同龄小伙伴发出邀请赛', outcome: '一群小羊在夕阳下追成银色尘烟，草原青春灿烂极了！', effects: { health: 8, happy: 18, bond: 14 }, memory: '夕阳下与小伙伴赛跑，扬起一路银色尘烟' },
+    ],
+  },
+  {
+    id: 'ta_prime_wolf',
+    stage: 'prime',
+    groups: ['wildlife'],
+    speciesIds: ['tibetan_antelope'],
+    tag: '荒原博弈',
+    title: '草坡那头露出一双冷静的灰黄色眼睛——高原狼来了',
+    body: '空气瞬间绷紧，我压低呼吸，每一块肌肉都做好了起跑准备。',
+    choices: [
+      { label: '立刻靠拢族群收紧阵型，把幼羊护在最里圈', outcome: '整齐有序的队形让狼无从下手，僵持片刻后它转身退去。', effects: { health: 10, happy: 8, bond: 18 }, memory: '危机时刻收紧队形护幼，成功击退高原狼' },
+      { label: '率先向外侧全速斜冲，拉开安全距离甩开追击', outcome: '时速拉满让对手望尘莫及，稳稳带队脱险！', effects: { health: 8, happy: 12, bond: 12 }, memory: '借爆发速度斜冲拉开距离，全员顺利脱险' },
+      { label: '借着河滩碎石坡折返变速，打乱对手节拍', outcome: '高原短跑冠军的灵活性直接教对手做「狼」。', effects: { health: 12, happy: 10, bond: 10 }, memory: '利用河滩折返变速，聪明甩开高原狼试探' },
+      { label: '先发出一声警惕响鼻拉响全场信号', outcome: '全群一秒齐刷刷起跑，零伤亡冲上开阔高地！', effects: { health: 8, happy: 10, bond: 16 }, memory: '一声响鼻警示全群，零伤亡转移至高地' },
+    ],
+  },
+  {
+    id: 'ta_senior_horn',
+    stage: 'senior',
+    groups: ['wildlife'],
+    speciesIds: ['tibetan_antelope'],
+    tag: '岁月长歌',
+    title: '我已走过十几次往返卓乃湖的万里长路',
+    body: '当年的小羊如今成了领队，耳边依旧是清冽自由的可可西里风声。',
+    choices: [
+      { label: '退到队尾稳稳压阵，看着年轻羊群奔赴远方', outcome: '一代又一代的足迹接力下去，这片土地充满希望。', effects: { health: 6, happy: 12, bond: 18 }, memory: '晚年稳守队尾压阵，目送新生代奔赴卓乃湖' },
+      { label: '停在湖畔湿地晒着暖阳，细数曾经走过的雪山', outcome: '清澈湖水映着白云，每一段奔跑都值得铭记。', effects: { health: 8, happy: 16, bond: 14 }, memory: '在卓乃湖畔静晒暖阳，回味万里迁徙的一生' },
+      { label: '再陪族群慢慢走过一次铁路野生动物专属通道', outcome: '通道下依旧安静有序，远处守望的灯火依旧温暖。', effects: { health: 8, happy: 14, bond: 16 }, memory: '晚年最后一次平安穿过青藏铁路野生动物通道' },
+      { label: '在嫩草坡上安静小憩，听微风拂过长长的草原', outcome: '再没有枪声与惊恐，只有安宁壮阔的高原日常。', effects: { health: 10, happy: 14, bond: 16 }, memory: '在安宁无扰的可可西里草坡享受温柔晚年' },
+    ],
+  },
+
+  // Plateau Pika (+3)
+  {
+    id: 'pika_teen_tunnel',
+    stage: 'teen',
+    groups: ['wildlife'],
+    speciesIds: ['plateau_pika'],
+    tag: '基建狂魔',
+    title: '我决定给家里的地下迷宫扩建一座「三室一厅」',
+    body: '主卧要干燥、粮仓要通风，逃生暗道至少得留三条才踏实！',
+    choices: [
+      { label: '一口气挖出三条弯曲逃生暗道，直通草丛背面', outcome: '防盗防狐防老鹰，草原豪宅安防等级直接拉满。', effects: { health: 12, happy: 12, bond: 10 }, memory: '扩建三条弯曲逃生暗道，点满草原安防等级' },
+      { label: '专门开辟干燥储草间，提前囤好半冬口粮', outcome: '闻着干草淡淡香气，心里踏实得能原地打个滚。', effects: { health: 10, happy: 14, bond: 8 }, memory: '提前挖好干草储藏间，安全感稳稳拉满' },
+      { label: '在洞口堆起一圈松软土坡，方便站高望风', outcome: '视野瞬间开阔三倍，隔壁小伙伴都来夸我设计感满分。', effects: { health: 6, happy: 16, bond: 12 }, memory: 'DIY 洞口望风土坡，获封草甸首席建筑师' },
+      { label: '特意留出排水斜坡，夏天下大雨也不怕淹洞', outcome: '智慧鼠兔不靠运气，一场暴雨过后我家依然干爽暖和！', effects: { health: 14, happy: 10, bond: 10 }, memory: '设计排水斜坡防雨淹，顺利扛过高原暴雨' },
+    ],
+  },
+  {
+    id: 'pika_prime_eagle',
+    stage: 'prime',
+    groups: ['wildlife'],
+    speciesIds: ['plateau_pika'],
+    highlight: true,
+    tag: '高光时刻',
+    title: '晴朗的天空突然暗了一块——大鵟俯冲下来了！',
+    body: '风声被翅膀瞬间劈开，留给我反应的时间只有不到一秒！',
+    choices: [
+      { label: '拉响「叽！」尖声警报，顺势闪电钻进主洞', outcome: '整片草甸一秒寂静！虽然心跳爆表，但全村无一失手。', effects: { health: 10, happy: 14, bond: 18 }, memory: '大鵟俯冲瞬间拉响全村警报并闪电入洞脱险' },
+      { label: '一个急刹绕过矮草丛，从背后备用口闪现进屋', outcome: '空中猎手只抓起一撮干草，我已经在洞里呼呼喘气偷笑。', effects: { health: 8, happy: 18, bond: 10 }, memory: '急刹绕草极限闪避大鵟俯冲，教科书级走位' },
+      { label: '果断贴地钻进旁边石头缝隙屏住呼吸', outcome: '靠着毛色和石块完美融为一体，成功骗过锐利鹰眼。', effects: { health: 10, happy: 12, bond: 12 }, memory: '藏进石缝屏息隐身，躲过空中突袭' },
+      { label: '拼尽全力直线冲刺十米，最后一瞬滑铲进洞', outcome: '简直是草原动作大片主角！等太阳偏西我又淡定出来晒背。', effects: { health: 6, happy: 16, bond: 12 }, memory: '最后一瞬滑铲进洞躲过大鵟，上演动作大片' },
+    ],
+  },
+  {
+    id: 'pika_senior_meadow',
+    stage: 'senior',
+    groups: ['wildlife'],
+    speciesIds: ['plateau_pika'],
+    tag: '草甸传奇',
+    title: '熬过第二个漫长寒冬，我成了草甸上响当当的长老',
+    body: '野生高原鼠兔通常只能走过一两季风雪，而我门前的嫩草又一次绿了。',
+    choices: [
+      { label: '把储草间里最香的一把留给刚搬来的年轻鼠兔', outcome: '草甸需要新鲜的奔跑声，小家伙啃得咔咔响真可爱。', effects: { health: 6, happy: 14, bond: 18 }, memory: '作为草甸长老照顾后辈，延续草原活力' },
+      { label: '站在自己翻松的肥沃草坡上晒一场春阳', outcome: '脚下野花盛开得格外茂盛，这是我送给高原的小礼物。', effects: { health: 10, happy: 16, bond: 14 }, memory: '在自己翻松的肥沃草坡上迎接第二个春天' },
+      { label: '慢悠悠修缮旧洞口，留作雪雀过冬的温暖驿站', outcome: '小小一生也能滋养整片生态网，一点都没白来这世上。', effects: { health: 8, happy: 14, bond: 16 }, memory: '修缮旧洞留给雪雀过冬，功德圆满' },
+      { label: '安静坐在洞口嚼嫩芽，听风吹过无边草甸', outcome: '圆耳朵迎着阳光微微发亮，平安就是最大的奇迹。', effects: { health: 8, happy: 16, bond: 14 }, memory: '迎着春阳静嚼嫩芽，成就鼠兔界长寿传奇' },
+    ],
+  },
+
+  // Yak (+4)
+  {
+    id: 'yak_teen_horn',
+    stage: 'teen',
+    groups: ['wildlife'],
+    speciesIds: ['yak'],
+    tag: '高原成长',
+    title: '额头上刚长出两只结实小弯角，手痒想找人切磋',
+    body: '草坡那头的同龄牛犊也正刨着蹄子盯着我，气氛一下子燃起来了。',
+    choices: [
+      { label: '沉稳顶住脑门切磋三回合，点到为止', outcome: '赢了也没嚣张，俩牛碰完角又一块去喝溪水了。', effects: { health: 10, happy: 14, bond: 12 }, memory: '和同龄牛犊顶角切磋三回合，稳赢不骄' },
+      { label: '先绕圈虚晃一下，逗得对方愣在原地', outcome: '智慧派选手上线，不费力气也赢下全场掌声！', effects: { health: 8, happy: 16, bond: 10 }, memory: '用走位虚晃赢下少年顶角赛，全场爆笑' },
+      { label: '干脆收起弯角，约好一起去前面草坡加餐', outcome: '干饭比打架香多了，瞬间喜提一枚铁杆牛友。', effects: { health: 12, happy: 12, bond: 16 }, memory: '化干戈为干饭，喜提一枚铁杆高原牛友' },
+      { label: '稳稳站住下盘练习耐力，为长大护群做准备', outcome: '四蹄如铁扎稳草坡，未来领头牛的气场已经藏不住了。', effects: { health: 14, happy: 10, bond: 12 }, memory: '苦练下盘稳健力量，初显领头牛气场' },
+    ],
+  },
+  {
+    id: 'yak_prime_wild_cousin',
+    stage: 'prime',
+    groups: ['wildlife'],
+    speciesIds: ['yak'],
+    highlight: true,
+    tag: '高光时刻',
+    title: '雪线边缘突然出现了一头体型巨大的「野牦牛」远房大哥！',
+    body: '它肩高惊人，长毛几乎垂到蹄边，呼出的白气像一团小雷云。',
+    choices: [
+      { label: '保持礼貌距离，发出低沉回应声互相致意', outcome: '两道来自雪域的身影隔风对望，霸气与敬畏感同时拉满。', effects: { health: 8, happy: 14, bond: 16 }, memory: '在雪线边缘与巨型野牦牛低吼致意，气场满分' },
+      { label: '稳稳把牛群护在侧后方，静待大哥自行走远', outcome: '没有冲突、没有惊慌，一切都遵循高原古老的秩序。', effects: { health: 10, happy: 10, bond: 18 }, memory: '沉稳护住牛群，与野牦牛和平擦肩而过' },
+      { label: '昂起长弯角挺直胸膛，认真展示一下健壮身材', outcome: '远房大哥似乎也点头认可了我的体格，酷毙了！', effects: { health: 10, happy: 16, bond: 10 }, memory: '隔空挺胸展示健壮体格，获野牦牛大哥认可' },
+      { label: '目送它走向无人区雪峰深处，心里升起自由向往', outcome: '这片宽广的雪域足够大，容得下自由狂奔的野性与温顺相守的牧歌。', effects: { health: 8, happy: 14, bond: 14 }, memory: '目送野牦牛归入雪峰深处，致敬荒野自由' },
+    ],
+  },
+  {
+    id: 'yak_prime_salt_lake',
+    stage: 'prime',
+    groups: ['wildlife'],
+    speciesIds: ['yak'],
+    tag: '高原秘笈',
+    title: '沿着雪水河谷走了两天，前方亮起一片白茫茫的盐碱滩',
+    body: '身体悄悄告诉我：该补充一点高原珍贵的天然矿物质啦。',
+    choices: [
+      { label: '慢悠悠舔几口天然盐霜，补满电解质能量', outcome: '浑身瞬间清爽有力，爬坡都不带喘粗气！', effects: { health: 14, happy: 10, bond: 10 }, memory: '在高原盐碱滩补充天然矿盐，精力满格' },
+      { label: '顺路在浅湖倒影里看看自己威武的长弯角', outcome: '碧空、雪山、黑铠甲倒映水面，随手一拍就是高原大片。', effects: { health: 8, happy: 16, bond: 12 }, memory: '在高原盐湖镜面欣赏雪峰与长角倒影' },
+      { label: '让年幼牛犊先到平整滩面安心补盐', outcome: '大家有序轮流补给，团队默契稳如泰山。', effects: { health: 10, happy: 12, bond: 18 }, memory: '带队有序盐滩补给，尽显族群担当' },
+      { label: '补完盐趁晴天往青草丰茂的新夏牧场转移', outcome: '踩着松软草甸迎风前行，每一步都踏实又舒畅。', effects: { health: 12, happy: 14, bond: 12 }, memory: '补盐后顺利转场新夏牧场，活力十足' },
+    ],
+  },
+  {
+    id: 'yak_senior_pass',
+    stage: 'senior',
+    groups: ['wildlife'],
+    speciesIds: ['yak'],
+    tag: '雪域长歌',
+    title: '挂着最旧的红绒穗，我慢慢走在曾经踏遍的垭口',
+    body: '经幡在风里猎猎作响，年轻的牛群正在前面欢快啃草。',
+    choices: [
+      { label: '趴在向阳草坡晒太阳，听风吹过经幡与溪水', outcome: '岁月沉静而温柔，这一生踏实得像座雪山。', effects: { health: 8, happy: 14, bond: 16 }, memory: '戴着旧红绒穗在向阳坡听风晒太阳安度晚年' },
+      { label: '最后一次替年轻牛犊认清避风转场的老路线', outcome: '经验稳稳传承下去了，再大的暴风雪也不用怕。', effects: { health: 6, happy: 12, bond: 18 }, memory: '把雪山避风转场路线稳稳传给下一代' },
+      { label: '在清澈冰川水边慢慢喝饱，回望走过的四季', outcome: '春绿夏花秋霜冬雪，每一季我都认真走过。', effects: { health: 10, happy: 14, bond: 14 }, memory: '在冰川溪畔饮水回望四季，内心充盈踏实' },
+      { label: '蹭蹭相伴多年的草场，享受无风无雪的好午后', outcome: '黑亮厚毛泛着微霜，我依然是这片草原最稳的存在。', effects: { health: 8, happy: 16, bond: 16 }, memory: '在静谧晴好的高原午后享受稳稳幸福' },
+    ],
+  },
+
+  // Tibetan Fox (+4)
+  {
+    id: 'fox_teen_ambush',
+    stage: 'teen',
+    groups: ['wildlife'],
+    speciesIds: ['tibetan_fox'],
+    tag: '草原必修课',
+    title: '第一次独立蹲守鼠兔，我连眨眼都忘了',
+    body: '草原风把我的方形腮毛吹得微微晃动，足足静止了四十分钟。',
+    choices: [
+      { label: '沉住气再等五秒，精准起跳一击得手！', outcome: '独立第一餐稳稳到手，我果然是草原耐心王！', effects: { health: 12, happy: 14, bond: 10 }, memory: '静止蹲守四十分钟一击得手，拿下独立首餐' },
+      { label: '刚眨了下眼鼠兔就「嗖」地消失了', outcome: '淡定原地吐口气——没关系，我这张脸天生不怕等。', effects: { health: 2, happy: 8, bond: 12 }, memory: '眨眼瞬间错过猎物，淡定练就草原心态' },
+      { label: '改用慢步靠近，借着草坡阴影悄悄压缩距离', outcome: '不仅省力还提升成功率，妥妥草原战术派代表。', effects: { health: 10, happy: 12, bond: 12 }, memory: '学会借草坡阴影潜行，战术值狂飙' },
+      { label: '索性坐直打个哈欠，先观察全草甸洞口分布', outcome: '摸清地形等于赢了一半，明天再来精准收网！', effects: { health: 8, happy: 12, bond: 14 }, memory: '摸清全草甸洞口地图，为未来捕猎打好基础' },
+    ],
+  },
+  {
+    id: 'fox_prime_bear',
+    stage: 'prime',
+    groups: ['wildlife'],
+    speciesIds: ['tibetan_fox'],
+    highlight: true,
+    tag: '高光时刻',
+    title: '螳螂捕蝉，背后来了只正在暴力刨洞的西藏棕熊！',
+    body: '它一爪子掀翻半块草皮震得地都抖了，而鼠兔们正从另一头疯狂逃窜。',
+    choices: [
+      { label: '端正蹲在安全距离外，看准机会精准「捡漏」', outcome: '「谢谢熊哥拆迁办！」不费吹灰之力收获一顿丰盛加餐，这表情更淡定了。', effects: { health: 12, happy: 18, bond: 12 }, memory: '淡定跟着西藏棕熊「拆迁办」捡漏成功，赢麻了' },
+      { label: '顶着面无表情方脸火速退后三十米，保命第一', outcome: '面子诚可贵，小命价更高——等棕熊走远再慢慢回归。', effects: { health: 10, happy: 10, bond: 14 }, memory: '见棕熊火速后撤三十米，稳妥保住小命' },
+      { label: '绕到上风高坡当「吃瓜群众」安静观摩', outcome: '还顺便记下了好几个鼠兔的新出口位置，稳赚不赔！', effects: { health: 8, happy: 14, bond: 12 }, memory: '在高坡围观棕熊刨洞，顺手记下新洞口地图' },
+      { label: '淡定甩尾换片草坡，不跟重量级选手抢地盘', outcome: '高原足够辽阔，聪明狐狸从不硬刚。', effects: { health: 10, happy: 12, bond: 12 }, memory: '从容换片安静草坡，远离拆迁风波' },
+    ],
+  },
+  {
+    id: 'fox_prime_pups',
+    stage: 'prime',
+    groups: ['wildlife'],
+    speciesIds: ['tibetan_fox'],
+    tag: '带娃日常',
+    title: '一排四只「复制粘贴」小方脸齐刷刷排在洞口晒太阳',
+    body: '今天是实战第一课：怎么用波澜不惊的表情迎接高原风雪。',
+    choices: [
+      { label: '严肃示范「零情绪眼神杀」，教娃稳住阵脚', outcome: '四只小方脸一齐皱眉模仿，萌得草甸风都笑软了！', effects: { health: 8, happy: 16, bond: 18 }, memory: '带着四只复制粘贴小方脸齐练表情管理' },
+      { label: '早早出门多找几顿补给，确保小家伙们吃饱长大', outcome: '看着崽崽一天天毛发蓬松、腮帮越来越方，心里满是骄傲。', effects: { health: 6, happy: 12, bond: 18 }, memory: '勤奋觅食把四只小方脸养得圆滚滚方嘟嘟' },
+      { label: '教它们分辨风向与大鹰影子，保住平安最重要', outcome: '小小队伍学得超快，草原警觉值全部点满。', effects: { health: 10, happy: 12, bond: 16 }, memory: '手把手教会小方脸识别风向与高空风险' },
+      { label: '偷懒跟小方脸们挤一块晒肚皮打盹', outcome: '带娃虽累，但阳光下排排睡着的那一刻真的无价。', effects: { health: 8, happy: 18, bond: 16 }, memory: '和四只小方脸在洞口晒肚皮排排睡' },
+    ],
+  },
+  {
+    id: 'fox_senior_ridge',
+    stage: 'senior',
+    groups: ['wildlife'],
+    speciesIds: ['tibetan_fox'],
+    tag: '老狐哲学',
+    title: '草原的风吹了十个年头，我的方脸愈发沉稳',
+    body: '不必再满草甸疯跑了，坐在一处高坡就能看懂一整片高原的故事。',
+    choices: [
+      { label: '安静趴在向阳土坡看云卷云舒，享受慢节奏', outcome: '云影漫过雪峰与草坡，心静得像高原上的晴空湖。', effects: { health: 8, happy: 14, bond: 16 }, memory: '趴在向阳土坡看云卷云舒，活成草原哲狐' },
+      { label: '把最好的向阳二手洞留给当年带大的孩子', outcome: '看着新一代小方脸拎包入住，微笑藏进了胡须里。', effects: { health: 6, happy: 14, bond: 18 }, memory: '把精装二手洞传给后辈，安然退休' },
+      { label: '偶尔晃晃尾巴散散步，保持老猎手的体面', outcome: '哪怕步子慢了，气质依然稳稳拿捏全场。', effects: { health: 10, happy: 12, bond: 12 }, memory: '晚年散步依旧保持淡定老猎手体面' },
+      { label: '闭目听鼠兔唧唧叫和远处溪流声，安心小憩', outcome: '草甸永远热闹，而我也拥有过最自在的一生。', effects: { health: 8, happy: 16, bond: 16 }, memory: '伴着草原生机声安然小憩，圆满无憾' },
+    ],
+  },
+
+  // Giant Panda (+4)
+  {
+    id: 'panda_teen_climb',
+    stage: 'teen',
+    groups: ['wildlife'],
+    speciesIds: ['giant_panda'],
+    tag: '爬树大考',
+    title: '我一口气爬上了十米高的冷杉，然后发现忘了怎么下树',
+    body: '抱紧树干回头望了一眼地面，风一吹树梢摇摇晃晃有点刺激。',
+    choices: [
+      { label: '干脆在树杈上找个稳当位置先睡一觉再说', outcome: '醒来以后莫名就不慌了，稳稳抱树滑了下来。', effects: { health: 8, happy: 14, bond: 10 }, memory: '爬树下不来干脆树顶睡一觉，醒来稳稳降落' },
+      { label: '抱紧树干慢慢倒着蹭下来，稳健满分', outcome: '爪子蹭满松脂香味，安全着陆那一刻得意得摇起小短尾。', effects: { health: 10, happy: 12, bond: 12 }, memory: '抱树慢慢倒蹭安全着陆，解锁爬树满分技巧' },
+      { label: '小声哼唧呼叫妈妈，等她仰头示范标准姿势', outcome: '妈妈淡定爬上来推了我一把，顺手学会了「倒车入库」。', effects: { health: 8, happy: 12, bond: 16 }, memory: '求助妈妈学会下树绝技，顺便撒了个娇' },
+      { label: '在树梢迎风欣赏整片秦岭云雾竹海', outcome: '原来山谷这么大这么美，难怪大家都爱守护这里。', effects: { health: 6, happy: 18, bond: 14 }, memory: '高居冷杉树梢独享绝美云雾竹海' },
+    ],
+  },
+  {
+    id: 'panda_young_leave',
+    stage: 'young',
+    groups: ['wildlife'],
+    speciesIds: ['giant_panda'],
+    tag: '独立远行',
+    title: '满一岁半啦，妈妈轻轻推了我一把：该自己去闯山头啦',
+    body: '云雾绕着幽深山谷，前方是一片全新又宁静的箭竹林。',
+    choices: [
+      { label: '带着勇气踏入新竹海，立好自己的第一块领地', outcome: '水草丰美竹笋管够，滚滚正式宣布独立执业！', effects: { health: 10, happy: 14, bond: 14 }, memory: '告别妈妈独立闯山头，喜提大片专属箭竹林' },
+      { label: '先回头望了妈妈一眼，再步伐坚定走向山梁', outcome: '温柔的告别让成长更有力量，我会把这一片山林照顾好。', effects: { health: 8, happy: 12, bond: 18 }, memory: '回头望过妈妈后坚定独立，开启滚滚新篇章' },
+      { label: '顺着山涧水声找好喝水点与遮雨老树洞', outcome: '住行食三件套一小时全部搞定，独立能力满分！', effects: { health: 12, happy: 12, bond: 12 }, memory: '一小时安顿好树洞与水源，独立技能满格' },
+      { label: '先抱着沿途发现的一丛嫩笋边吃边思考熊生', outcome: '独立嘛，第一步当然是先吃饱再说！', effects: { health: 10, happy: 16, bond: 10 }, memory: '独立第一天先抱嫩笋吃饱再规划未来' },
+    ],
+  },
+  {
+    id: 'panda_prime_water',
+    stage: 'prime',
+    groups: ['wildlife'],
+    speciesIds: ['giant_panda'],
+    tag: '山林邻居',
+    title: '清晨去山涧喝水，撞见川金丝猴和小熊猫也在晨练',
+    body: '国家公园的这片山林热闹极了，大家共享同一片清澈溪水。',
+    choices: [
+      { label: '低头安心痛饮清冽山泉，顺便跟小熊猫点点头', outcome: '大小「熊猫」同框画面太治愈，整个山谷都被萌亮了！', effects: { health: 12, happy: 14, bond: 16 }, memory: '在山涧溪边与小熊猫同框喝水，治愈山林', tip: '保护大熊猫的完整山林与竹林，也让川金丝猴、小熊猫、羚牛等众多伴生动物一起拥有了安全家园，这就是「伞护物种」。' },
+      { label: '看着金丝猴在树梢荡来荡去，嘴里竹笋都忘了嚼', outcome: '「空中飞侠真酷啊……算了，还是坐着干饭适合我。」', effects: { health: 8, happy: 16, bond: 12 }, memory: '端着竹笋看金丝猴飞跃树梢，笑看江湖' },
+      { label: '顺势把脚丫泡进冰凉溪水里做个清爽足浴', outcome: '暑气一扫而空，惬意到忍不住靠着石头仰天放空。', effects: { health: 10, happy: 18, bond: 12 }, memory: '溪边泡凉水足浴，享受满分山林假日' },
+      { label: '安静让出岸边浅滩，等小动物们喝完水再慢悠悠走近', outcome: '温和的大块头最讨人喜欢，整片森林一片祥和。', effects: { health: 8, happy: 14, bond: 18 }, memory: '礼让山林小邻居先喝水，尽显国宝风度' },
+    ],
+  },
+  {
+    id: 'panda_senior_mist',
+    stage: 'senior',
+    groups: ['wildlife'],
+    speciesIds: ['giant_panda'],
+    tag: '竹海暮年',
+    title: '云雾轻轻落进竹林，我的步伐慢了下来',
+    body: '不再费劲往高树杈上爬了，挑一片最清甜的竹叶就能安稳开心一整天。',
+    choices: [
+      { label: '慢嚼最嫩那一把箭竹叶，听雨后山谷溪水咚咚响', outcome: '山林静谧清香，这一世过得再惬意不过了。', effects: { health: 10, happy: 14, bond: 14 }, memory: '晚年慢嚼嫩竹叶听山谷溪声，惬意安稳' },
+      { label: '靠着厚厚苔藓老树根晒午后斑驳阳光', outcome: '光影落在黑白毛发上温柔闪烁，岁月慢得刚刚好。', effects: { health: 8, happy: 16, bond: 16 }, memory: '靠在老树根上晒斑驳暖阳，享受竹海晚年' },
+      { label: '沿生态廊道最后慢慢走一圈，看看竹林长势', outcome: '一山接一山的翠绿连绵不绝，后辈们的家越来越宽广。', effects: { health: 8, happy: 14, bond: 18 }, memory: '晚年巡游翠绿生态廊道，见证家园生生不息' },
+      { label: '闻着雨后泥土与竹笋清香，踏踏实实睡个香觉', outcome: '不被打扰的深山美梦，是最温柔的幸福。', effects: { health: 10, happy: 16, bond: 16 }, memory: '伴着竹笋清香安然入睡，享有深山美梦' },
+    ],
+  },
 ];
 
 
@@ -3394,6 +3728,7 @@ function isEventEligible(ev, state, stage) {
   if (state.usedEventIds.has(ev.id)) return false;
   if (!Array.isArray(ev.groups) || !ev.groups.includes(state.species.group)) return false;
   if (Array.isArray(ev.speciesIds) && !ev.speciesIds.includes(state.species.id)) return false;
+  if (Array.isArray(ev.excludeSpeciesIds) && ev.excludeSpeciesIds.includes(state.species.id)) return false;
   if (ev.requireFlag && !state.flags.has(ev.requireFlag)) return false;
   if (ev.requireNoFlag && state.flags.has(ev.requireNoFlag)) return false;
   return true;
@@ -3427,6 +3762,7 @@ function pickEventForTurn(state, turn, rng = Math.random) {
         Array.isArray(ev.groups) &&
         ev.groups.includes(state.species.group) &&
         (!Array.isArray(ev.speciesIds) || ev.speciesIds.includes(state.species.id)) &&
+        (!Array.isArray(ev.excludeSpeciesIds) || !ev.excludeSpeciesIds.includes(state.species.id)) &&
         (!ev.requireFlag || state.flags.has(ev.requireFlag)) &&
         (!ev.requireNoFlag || !state.flags.has(ev.requireNoFlag))
     );
@@ -3437,6 +3773,7 @@ function pickEventForTurn(state, turn, rng = Math.random) {
         Array.isArray(ev.groups) &&
         ev.groups.includes(state.species.group) &&
         (!Array.isArray(ev.speciesIds) || ev.speciesIds.includes(state.species.id)) &&
+        (!Array.isArray(ev.excludeSpeciesIds) || !ev.excludeSpeciesIds.includes(state.species.id)) &&
         ev.id !== 'senior_farewell' &&
         ev.id !== 'wild_senior_farewell'
     );
@@ -3486,7 +3823,7 @@ function pickEventForTurn(state, turn, rng = Math.random) {
     pool,
     (ev) => {
       let w = 10;
-      if (Array.isArray(ev.speciesIds) && ev.speciesIds.includes(state.species.id)) w += 28;
+      if (Array.isArray(ev.speciesIds) && ev.speciesIds.includes(state.species.id)) w += 32;
       if (ev.highlight) w += 22;
       if (Array.isArray(ev.preferSpecies) && ev.preferSpecies.includes(state.species.id)) w += 14;
       if (ev.speciesChoices && ev.speciesChoices[state.species.id]) w += 10;

@@ -109,6 +109,7 @@ function isEventEligible(ev, state, stage) {
   if (state.usedEventIds.has(ev.id)) return false;
   if (!Array.isArray(ev.groups) || !ev.groups.includes(state.species.group)) return false;
   if (Array.isArray(ev.speciesIds) && !ev.speciesIds.includes(state.species.id)) return false;
+  if (Array.isArray(ev.excludeSpeciesIds) && ev.excludeSpeciesIds.includes(state.species.id)) return false;
   if (ev.requireFlag && !state.flags.has(ev.requireFlag)) return false;
   if (ev.requireNoFlag && state.flags.has(ev.requireNoFlag)) return false;
   return true;
@@ -142,6 +143,7 @@ function pickEventForTurn(state, turn, rng = Math.random) {
         Array.isArray(ev.groups) &&
         ev.groups.includes(state.species.group) &&
         (!Array.isArray(ev.speciesIds) || ev.speciesIds.includes(state.species.id)) &&
+        (!Array.isArray(ev.excludeSpeciesIds) || !ev.excludeSpeciesIds.includes(state.species.id)) &&
         (!ev.requireFlag || state.flags.has(ev.requireFlag)) &&
         (!ev.requireNoFlag || !state.flags.has(ev.requireNoFlag))
     );
@@ -152,6 +154,7 @@ function pickEventForTurn(state, turn, rng = Math.random) {
         Array.isArray(ev.groups) &&
         ev.groups.includes(state.species.group) &&
         (!Array.isArray(ev.speciesIds) || ev.speciesIds.includes(state.species.id)) &&
+        (!Array.isArray(ev.excludeSpeciesIds) || !ev.excludeSpeciesIds.includes(state.species.id)) &&
         ev.id !== 'senior_farewell' &&
         ev.id !== 'wild_senior_farewell'
     );
@@ -201,7 +204,7 @@ function pickEventForTurn(state, turn, rng = Math.random) {
     pool,
     (ev) => {
       let w = 10;
-      if (Array.isArray(ev.speciesIds) && ev.speciesIds.includes(state.species.id)) w += 28;
+      if (Array.isArray(ev.speciesIds) && ev.speciesIds.includes(state.species.id)) w += 32;
       if (ev.highlight) w += 22;
       if (Array.isArray(ev.preferSpecies) && ev.preferSpecies.includes(state.species.id)) w += 14;
       if (ev.speciesChoices && ev.speciesChoices[state.species.id]) w += 10;
