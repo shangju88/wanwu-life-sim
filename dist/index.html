@@ -1,0 +1,3437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>毛孩子平行人生</title>
+  <style>/* =====================================================================
+   毛孩子平行人生 · Single-File Mobile-First Styles
+   Palette: Warm Cream Paper (#FAF6EE) · Tangerine (#E06D3B) · Sage (#2F856B)
+   ===================================================================== */
+
+:root {
+  --desktop-bg: #1e1b18;
+  --bg: #faf6ee;
+  --bg-soft: #f2ece0;
+  --card: #ffffff;
+  --border: #e4dbc9;
+  --border-strong: #cfc2a8;
+  --ink: #241f1a;
+  --ink-2: #51483f;
+  --muted: #766a5c;
+
+  --accent: #e06d3b;
+  --accent-dark: #c45628;
+  --accent-soft: #fcece4;
+  --accent-ink: #8f3714;
+
+  --sage: #2f856b;
+  --sage-soft: #e3f2ec;
+  --sage-ink: #1b5946;
+
+  --amber: #d48a1f;
+  --amber-soft: #fdf2dd;
+  --amber-ink: #845107;
+
+  --rose: #c84b4b;
+  --rose-soft: #fbe8e8;
+  --rose-ink: #8c2626;
+
+  --bond: #b9576e;
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: "SF Pro Rounded", "DIN Alternate", "PingFang SC", ui-rounded, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--desktop-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+::selection {
+  background: rgba(224, 109, 59, 0.24);
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------------- Desktop Wrapper & Phone Frame ---------------- */
+.shell {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  max-height: 860px;
+  background: var(--bg);
+  border-radius: 26px;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  body {
+    background: var(--bg);
+  }
+  .shell {
+    padding: 0;
+  }
+  .phone {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* ---------------- Persistent Top Header ---------------- */
+.topbar {
+  flex: 0 0 auto;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: rgba(250, 246, 238, 0.96);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.topbar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.topbar__id {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.topbar__avatar svg {
+  width: 34px;
+  height: 34px;
+}
+
+.topbar__info {
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar__name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.topbar__sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar__age {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-chip {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  transition: transform 120ms var(--ease-out), border-color 140ms ease;
+}
+
+.icon-chip:active {
+  transform: scale(0.95);
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  transition: transform 120ms var(--ease-out);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+/* ---------------- 3 Stat Bars ---------------- */
+.meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.meter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meter__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.meter__label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.meter__val {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.meter__track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.meter__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 460ms var(--ease-out), background-color 280ms ease;
+}
+
+.meter__fill--health { background: var(--sage); }
+.meter__fill--health-low { background: var(--rose); }
+.meter__fill--happy { background: var(--amber); }
+.meter__fill--bond { background: var(--bond); }
+
+.meter__delta {
+  position: absolute;
+  top: -13px;
+  right: 0;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: deltaPop 1.3s var(--ease-out) forwards;
+}
+
+.meter__delta--up {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+
+.meter__delta--down {
+  background: var(--rose-soft);
+  color: var(--rose-ink);
+}
+
+@keyframes deltaPop {
+  0% { opacity: 0; transform: translateY(3px) scale(0.9); }
+  18% { opacity: 1; transform: translateY(0) scale(1); }
+  75% { opacity: 1; transform: translateY(-2px) scale(1); }
+  100% { opacity: 0; transform: translateY(-6px) scale(0.96); }
+}
+
+/* ---------------- Scrollable Viewport ---------------- */
+.viewport {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.viewport::-webkit-scrollbar {
+  width: 4px;
+}
+
+.viewport::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.viewport--centered {
+  justify-content: center;
+  padding-top: calc(18px + env(safe-area-inset-top));
+}
+
+.fade-up {
+  animation: fadeUp 320ms var(--ease-out) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- Start / Title Screen ---------------- */
+.landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 10px 6px;
+}
+
+.landing__top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.landing__preview-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 2px;
+}
+
+.preview-bubble {
+  width: 82px;
+  height: 82px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(72, 54, 34, 0.07);
+}
+
+.preview-bubble svg {
+  width: 68px;
+  height: 68px;
+}
+
+.preview-bubble--sm {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  transform: translateY(6px);
+}
+
+.preview-bubble--sm svg {
+  width: 54px;
+  height: 54px;
+}
+
+.landing__title {
+  margin: 0;
+  font-size: 31px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.landing__sub {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 290px;
+}
+
+.landing__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 2px 0 6px;
+}
+
+.soft-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+
+.soft-pill--accent {
+  background: var(--accent-soft);
+  border-color: #f0c9b7;
+  color: var(--accent-ink);
+}
+
+.soft-pill--sage {
+  background: var(--sage-soft);
+  border-color: #b8ddd1;
+  color: var(--sage-ink);
+}
+
+.soft-pill--amber {
+  background: var(--amber-soft);
+  border-color: #eed4a1;
+  color: var(--amber-ink);
+}
+
+.soft-pill--rose {
+  background: var(--rose-soft);
+  border-color: #eabebe;
+  color: var(--rose-ink);
+}
+
+/* ---------------- Birth Card ---------------- */
+.birth-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 11px;
+}
+
+.birth-prob {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid #efcab8;
+}
+
+.birth-portrait {
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 220ms var(--ease-out);
+}
+
+.birth-portrait svg {
+  width: 92px;
+  height: 92px;
+}
+
+.birth-portrait.is-rolling {
+  transform: scale(0.95);
+}
+
+.birth-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.birth-tagline {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.trait-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.home-box {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-box__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.home-box__desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+
+.btn-pair {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 9px;
+}
+
+/* ---------------- Primary & Secondary Buttons ---------------- */
+.btn-primary {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 6px 16px rgba(224, 109, 59, 0.28);
+  transition: transform 120ms var(--ease-out), background-color 140ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 120ms var(--ease-out), background-color 140ms ease;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-soft);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* ---------------- Past Memories Feed ---------------- */
+.history-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.memory-item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.42;
+}
+
+.memory-item__age {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.memory-item__text {
+  color: var(--ink-2);
+}
+
+.memory-item--health {
+  background: var(--rose-soft);
+  border-color: #ebc2c2;
+}
+
+.memory-item--health .memory-item__age {
+  color: var(--rose-ink);
+}
+
+/* ---------------- Active Event Card ---------------- */
+.event-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-card--health {
+  border-color: #e6b4b4;
+  background: #fffafa;
+}
+
+.event-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.event-age {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+}
+
+.event-tag {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.event-tag--health {
+  background: var(--rose-soft);
+  color: var(--rose-ink);
+}
+
+.event-title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.event-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+/* Choice Buttons */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 13px 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: transform 110ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+
+.choice-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.choice-btn:active {
+  transform: scale(0.98);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.choice-btn__dot {
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.choice-btn__label {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Outcome Card */
+.outcome-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.outcome-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.delta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tip-box {
+  background: var(--sage-soft);
+  border: 1px solid #b5d9cd;
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.52;
+  color: var(--sage-ink);
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+
+.tip-box__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---------------- Ending / Summary Card ---------------- */
+.summary-hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.summary-hero--early {
+  border-color: #e4b4b4;
+  background: #fff9f9;
+}
+
+.summary-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-avatar svg {
+  width: 64px;
+  height: 64px;
+}
+
+.summary-lifespan {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.summary-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.summary-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.summary-section__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-tips {
+  background: #24211e;
+  color: #f6f2eb;
+  border-radius: var(--radius-lg);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-tips__title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #f6c096;
+}
+
+.summary-tips__list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.56;
+  color: #e9e2d8;
+}
+
+.summary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.disclaimer-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+/* ---------------- Toast ---------------- */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: rgba(36, 31, 26, 0.94);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 40;
+  white-space: nowrap;
+}
+
+/* ---------------- Breed Collection Bottom Sheet ---------------- */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 17, 14, 0.48);
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 180ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sheet {
+  width: 100%;
+  max-height: 82%;
+  background: var(--bg);
+  border-radius: 22px 22px 0 0;
+  padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  animation: slideUp 260ms var(--ease-out);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(28px); }
+  to { transform: translateY(0); }
+}
+
+.sheet__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sheet__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.sheet__sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  padding-bottom: 6px;
+}
+
+.dex-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.dex-card--locked {
+  background: var(--bg-soft);
+  opacity: 0.72;
+}
+
+.dex-card__pic {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dex-card__pic svg {
+  width: 46px;
+  height: 46px;
+}
+
+.dex-card--locked .dex-card__pic svg {
+  filter: grayscale(1) opacity(0.32);
+}
+
+.dex-card__name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.dex-card__meta {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <main class="phone" id="app" aria-label="毛孩子平行人生">
+      <!-- Persistent Top Header (shown during life & summary) -->
+      <header class="topbar" id="topbar" hidden>
+        <div class="topbar__row">
+          <div class="topbar__id">
+            <div class="topbar__avatar" id="topbar-avatar" aria-hidden="true"></div>
+            <div class="topbar__info">
+              <div class="topbar__name" id="topbar-name">我 · 中华田园橘猫</div>
+              <div class="topbar__sub">
+                <span class="topbar__age" id="topbar-age">2个月</span>
+                <span class="dot" aria-hidden="true">·</span>
+                <span id="topbar-home">打工人小窝</span>
+              </div>
+            </div>
+          </div>
+          <div class="topbar__actions">
+            <button type="button" class="icon-chip" id="btn-collection" aria-label="打开品种图鉴">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span id="collection-count">0/12</span>
+            </button>
+            <button type="button" class="icon-btn" id="btn-mute" aria-label="开关音效" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="meters" id="meters" aria-label="当前状态"></div>
+      </header>
+
+      <!-- Main Scrollable Viewport -->
+      <section class="viewport" id="viewport" aria-live="polite"></section>
+
+      <!-- Toast Notification -->
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Bottom Sheet: 12-Breed Collection Drawer -->
+      <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+          <div class="sheet__head">
+            <div>
+              <h2 class="sheet__title" id="sheet-title">毛孩子图鉴</h2>
+              <p class="sheet__sub" id="sheet-sub">已解锁 0 / 12 个常见猫狗品种</p>
+            </div>
+            <button type="button" class="icon-btn" id="btn-close-sheet" aria-label="关闭图鉴">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="dex-grid" id="dex-grid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>(function(){
+"use strict";
+
+/* --- src/data/breeds.js --- */
+// 12 weighted common cat & dog breeds + 5 starting home environments + geometric SVG portraits.
+const BREEDS = [
+  // ---------- Cats (6) ----------
+  {
+    id: 'orange_cat',
+    species: 'cat',
+    speciesLabel: '猫',
+    name: '中华田园橘猫',
+    shortName: '胖橘',
+    weight: 16,
+    traits: ['干饭永动机', '体质抗造', '易胖体质'],
+    predispositions: ['urinary', 'obesity'],
+    baseLifespan: [13, 17],
+    tagline: '十只橘猫九只胖，还有一只压塌炕。',
+    portrait: { earStyle: 'cat', base: '#E99A4E', innerEar: '#F6C7A3', muzzle: '#FCE8D2', stripe: '#C9752D', nose: '#D97268', cheeks: '#F4A68E', pattern: 'tabby' },
+  },
+  {
+    id: 'lihua_cat',
+    species: 'cat',
+    speciesLabel: '猫',
+    name: '中华田园狸花猫',
+    shortName: '狸花',
+    weight: 14,
+    traits: ['捕猎王者', '警觉拉满', '弹跳惊人'],
+    predispositions: ['stray_tough', 'urinary'],
+    baseLifespan: [13, 18],
+    tagline: '表面是家里小可爱，骨子里是小区小老虎。',
+    portrait: { earStyle: 'cat', base: '#8B7968', innerEar: '#D6B6A4', muzzle: '#EFE8DC', stripe: '#3E332A', nose: '#B56B63', cheeks: null, pattern: 'tabby' },
+  },
+  {
+    id: 'british_silver',
+    species: 'cat',
+    speciesLabel: '猫',
+    name: '英短银渐层',
+    shortName: '银渐层',
+    weight: 9,
+    traits: ['圆脸发腮', '宅家达人', '佛系躺平'],
+    predispositions: ['obesity', 'heart_screen'],
+    baseLifespan: [12, 16],
+    tagline: '圆得像一团刚揉好的汤圆，能躺着绝不站着。',
+    portrait: { earStyle: 'cat_round', base: '#E7E9EC', innerEar: '#E7C1C5', muzzle: '#FFFFFF', stripe: '#8C959E', nose: '#CC7E83', cheeks: '#F4CFD2', pattern: 'tipped' },
+  },
+  {
+    id: 'ragdoll',
+    species: 'cat',
+    speciesLabel: '猫',
+    name: '布偶猫',
+    shortName: '布偶',
+    weight: 7,
+    traits: ['颜值天花板', '粘人精', '玻璃胃'],
+    predispositions: ['sensitive_gut', 'heart_screen'],
+    baseLifespan: [12, 16],
+    tagline: '仙女颜值配小狗脾气，但肠胃是出了名的娇气。',
+    portrait: { earStyle: 'cat', base: '#F5EFE6', innerEar: '#E7C4C2', muzzle: '#FFFFFF', stripe: '#6F5B4F', nose: '#DF9599', cheeks: null, pattern: 'point_mask', eyeColor: '#4B8CC4' },
+  },
+  {
+    id: 'american_shorthair',
+    species: 'cat',
+    speciesLabel: '猫',
+    name: '美短虎斑',
+    shortName: '美短',
+    weight: 8,
+    traits: ['好奇宝宝', '跑酷冠军', '社牛小猫'],
+    predispositions: ['foreign_body'],
+    baseLifespan: [13, 17],
+    tagline: '什么塑料袋、逗猫棒、数据线，我都要先啃一口试试。',
+    portrait: { earStyle: 'cat', base: '#BFC4C8', innerEar: '#E3B9BA', muzzle: '#F2F4F6', stripe: '#42494F', nose: '#C97B7A', cheeks: null, pattern: 'tabby' },
+  },
+  {
+    id: 'scottish_fold',
+    species: 'cat',
+    speciesLabel: '猫',
+    name: '苏格兰折耳猫',
+    shortName: '折耳',
+    weight: 4,
+    traits: ['软萌折耳', '爱大叔坐', '性格温顺'],
+    predispositions: ['joint_ocd'],
+    baseLifespan: [10, 14],
+    tagline: '圆溜溜的折叠小耳朵萌翻全场，其实更需要细心护关节。',
+    portrait: { earStyle: 'cat_fold', base: '#D8CFC2', innerEar: '#DFC3BF', muzzle: '#F5F0E8', stripe: '#9A8F80', nose: '#D48A88', cheeks: '#ECC8C4', pattern: 'solid' },
+  },
+
+  // ---------- Dogs (6) ----------
+  {
+    id: 'chinese_pastoral',
+    species: 'dog',
+    speciesLabel: '狗',
+    name: '中华田园犬·大黄',
+    shortName: '大黄',
+    weight: 14,
+    traits: ['看家护院', '不挑食', '超强适应'],
+    predispositions: ['stray_tough'],
+    baseLifespan: [13, 17],
+    tagline: '只要你叫我一声回家，我就用一辈子帮你守着门。',
+    portrait: { earStyle: 'dog_half', base: '#D69A50', innerEar: '#B57435', muzzle: '#F3E3CA', stripe: '#A76A2E', nose: '#2C241E', cheeks: null, pattern: 'solid' },
+  },
+  {
+    id: 'corgi',
+    species: 'dog',
+    speciesLabel: '狗',
+    name: '威尔士柯基',
+    shortName: '柯基',
+    weight: 9,
+    traits: ['电动马达臀', '短腿长腰', '掉毛大户'],
+    predispositions: ['spine_ivdd', 'obesity'],
+    baseLifespan: [12, 15],
+    tagline: '腿短怎么了？跑起来我的电臀就是全小区最亮的风景。',
+    portrait: { earStyle: 'dog_big', base: '#DF8E42', innerEar: '#F2C0A4', muzzle: '#FFF9F0', stripe: '#C37229', nose: '#26211D', cheeks: '#F4B8A4', pattern: 'blaze' },
+  },
+  {
+    id: 'golden_retriever',
+    species: 'dog',
+    speciesLabel: '狗',
+    name: '金毛寻回犬',
+    shortName: '金毛',
+    weight: 8,
+    traits: ['阳光大暖男', '见啥啃啥', '极度贪吃'],
+    predispositions: ['toxic_food', 'foreign_body'],
+    baseLifespan: [10, 14],
+    tagline: '我对全人类都友好——尤其对拿着烤肠的人类。',
+    portrait: { earStyle: 'dog_flop', base: '#E4BA6C', innerEar: '#C99848', muzzle: '#F8ECD2', stripe: '#C89948', nose: '#2A231E', cheeks: null, pattern: 'solid' },
+  },
+  {
+    id: 'husky',
+    species: 'dog',
+    speciesLabel: '狗',
+    name: '哈士奇',
+    shortName: '二哈',
+    weight: 7,
+    traits: ['拆家艺术家', '撒手没', '脑回路清奇'],
+    predispositions: ['foreign_body', 'toxic_food'],
+    baseLifespan: [11, 15],
+    tagline: '吵架没输过，拆家没停过，智商全用在越狱上了。',
+    portrait: { earStyle: 'dog_point', base: '#FFFFFF', innerEar: '#E2C8C8', muzzle: '#FFFFFF', stripe: '#515A64', nose: '#2B2F34', cheeks: null, pattern: 'husky_mask', eyeColor: '#5B9BD5' },
+  },
+  {
+    id: 'shiba',
+    species: 'dog',
+    speciesLabel: '狗',
+    name: '柴犬',
+    shortName: '柴犬',
+    weight: 7,
+    traits: ['微笑表情包', '倔强拒走', '洁癖高冷'],
+    predispositions: ['stubborn'],
+    baseLifespan: [12, 16],
+    tagline: '我笑起来治愈全网，但下雨天出门遛弯？门都没有。',
+    portrait: { earStyle: 'dog_point', base: '#DA8D46', innerEar: '#F2CFAF', muzzle: '#FFF6E8', stripe: '#C1722D', nose: '#26211D', cheeks: '#F3B4A4', pattern: 'shiba_brows' },
+  },
+  {
+    id: 'poodle_teddy',
+    species: 'dog',
+    speciesLabel: '狗',
+    name: '泰迪（贵宾犬）',
+    shortName: '泰迪',
+    weight: 8,
+    traits: ['聪明戏精', '爱站立作揖', '不怎么掉毛'],
+    predispositions: ['patella'],
+    baseLifespan: [13, 17],
+    tagline: '小脑袋瓜转得飞快，一听到塑料袋响就能精准定位零食。',
+    portrait: { earStyle: 'dog_curly', base: '#B96A3D', innerEar: '#9C5229', muzzle: '#C97B4E', stripe: '#984E27', nose: '#241B16', cheeks: '#E69C82', pattern: 'curly' },
+  },
+];
+const HOMES = [
+  {
+    id: 'worker_apt',
+    name: '独居打工人小窝',
+    shortName: '打工人小窝',
+    desc: '一室一厅有点小，但铲屎官下班第一件事就是喊我名字。',
+    stray: false,
+    weights: { default: 30, strayBreed: 18 },
+    initialBonus: { health: 2, happy: 4, bond: 10 },
+    startFlags: ['indoor'],
+  },
+  {
+    id: 'warm_family',
+    name: '温馨多口之家',
+    shortName: '多口之家',
+    desc: '家里人多热闹，总有人偷偷从桌子底下塞吃的给我。',
+    stray: false,
+    weights: { default: 28, strayBreed: 18 },
+    initialBonus: { health: 0, happy: 10, bond: 8 },
+    startFlags: ['indoor', 'family_home'],
+  },
+  {
+    id: 'science_home',
+    name: '精致科学养宠家庭',
+    shortName: '科学养宠家',
+    desc: '恒温饮水机、定时体检、按斤称粮，连指甲钳都分好几种。',
+    stray: false,
+    weights: { default: 24, strayBreed: 10 },
+    initialBonus: { health: 10, happy: 2, bond: 6 },
+    startFlags: ['indoor', 'science_care'],
+  },
+  {
+    id: 'rural_yard',
+    name: '带院子的农村老家',
+    shortName: '农村老家',
+    desc: '院子很大、阳光充足，每天能追蝴蝶还能跟隔壁狗唠嗑。',
+    stray: false,
+    weights: { default: 10, strayBreed: 28 },
+    initialBonus: { health: 4, happy: 12, bond: 4 },
+    startFlags: ['yard_life'],
+  },
+  {
+    id: 'stray_start',
+    name: '老旧小区流浪开局',
+    shortName: '流浪开局',
+    desc: '出生在车棚角落，风吹雨打全靠自己，就看能不能遇见对的人。',
+    stray: true,
+    weights: { default: 3, strayBreed: 26 },
+    initialBonus: { health: -10, happy: -8, bond: -12 },
+    startFlags: ['stray'],
+  },
+];
+function renderBreedSvg(breed) {
+  const p = breed.portrait;
+  const eyeColor = p.eyeColor || '#26211D';
+  let ears = '';
+  let headShape = `<ellipse cx="50" cy="56" rx="28" ry="25" fill="${p.base}" stroke="#2B241E" stroke-width="2.2"/>`;
+  let markings = '';
+
+  // Ear styles
+  if (p.earStyle === 'cat') {
+    ears = `
+      <path d="M26 42 L20 17 L41 31 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M28 38 L24 23 L37 32 Z" fill="${p.innerEar}"/>
+      <path d="M74 42 L80 17 L59 31 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M72 38 L76 23 L63 32 Z" fill="${p.innerEar}"/>
+    `;
+  } else if (p.earStyle === 'cat_round') {
+    ears = `
+      <path d="M25 43 Q19 21 40 31 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M28 39 Q24 26 36 32 Z" fill="${p.innerEar}"/>
+      <path d="M75 43 Q81 21 60 31 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M72 39 Q76 26 64 32 Z" fill="${p.innerEar}"/>
+    `;
+    headShape = `<ellipse cx="50" cy="56" rx="31" ry="26" fill="${p.base}" stroke="#2B241E" stroke-width="2.2"/>`;
+  } else if (p.earStyle === 'cat_fold') {
+    ears = `
+      <path d="M24 44 Q21 29 37 33 Q29 41 24 44 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M76 44 Q79 29 63 33 Q71 41 76 44 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+    `;
+    headShape = `<ellipse cx="50" cy="56" rx="30" ry="26" fill="${p.base}" stroke="#2B241E" stroke-width="2.2"/>`;
+  } else if (p.earStyle === 'dog_big') {
+    ears = `
+      <path d="M28 43 L14 14 Q34 19 42 34 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M29 40 L20 21 Q32 24 38 35 Z" fill="${p.innerEar}"/>
+      <path d="M72 43 L86 14 Q66 19 58 34 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M71 40 L80 21 Q68 24 62 35 Z" fill="${p.innerEar}"/>
+    `;
+  } else if (p.earStyle === 'dog_point') {
+    ears = `
+      <path d="M27 42 L22 15 L42 32 Z" fill="${p.stripe}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M29 39 L26 22 L38 33 Z" fill="${p.innerEar}"/>
+      <path d="M73 42 L78 15 L58 32 Z" fill="${p.stripe}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M71 39 L74 22 L62 33 Z" fill="${p.innerEar}"/>
+    `;
+  } else if (p.earStyle === 'dog_half') {
+    ears = `
+      <path d="M25 42 Q12 31 18 22 Q32 24 41 34 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M75 42 Q88 31 82 22 Q68 24 59 34 Z" fill="${p.base}" stroke="#2B241E" stroke-width="2.2" stroke-linejoin="round"/>
+    `;
+  } else if (p.earStyle === 'dog_flop') {
+    ears = `
+      <ellipse cx="21" cy="57" rx="10" ry="20" transform="rotate(14 21 57)" fill="${p.stripe}" stroke="#2B241E" stroke-width="2.2"/>
+      <ellipse cx="79" cy="57" rx="10" ry="20" transform="rotate(-14 79 57)" fill="${p.stripe}" stroke="#2B241E" stroke-width="2.2"/>
+    `;
+  } else if (p.earStyle === 'dog_curly') {
+    ears = `
+      <circle cx="22" cy="46" r="10" fill="${p.base}" stroke="#2B241E" stroke-width="2.1"/>
+      <circle cx="19" cy="58" r="10.5" fill="${p.base}" stroke="#2B241E" stroke-width="2.1"/>
+      <circle cx="78" cy="46" r="10" fill="${p.base}" stroke="#2B241E" stroke-width="2.1"/>
+      <circle cx="81" cy="58" r="10.5" fill="${p.base}" stroke="#2B241E" stroke-width="2.1"/>
+    `;
+    headShape = `
+      <ellipse cx="50" cy="57" rx="26" ry="24" fill="${p.base}" stroke="#2B241E" stroke-width="2.2"/>
+      <circle cx="39" cy="34" r="9" fill="${p.base}" stroke="#2B241E" stroke-width="2"/>
+      <circle cx="50" cy="31" r="10" fill="${p.base}" stroke="#2B241E" stroke-width="2"/>
+      <circle cx="61" cy="34" r="9" fill="${p.base}" stroke="#2B241E" stroke-width="2"/>
+    `;
+  }
+
+  // Fur patterns
+  if (p.pattern === 'tabby') {
+    markings = `
+      <path d="M50 32 V40 M43 33 L45 40 M57 33 L55 40" stroke="${p.stripe}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M23 55 H31 M69 55 H77" stroke="${p.stripe}" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+    `;
+  } else if (p.pattern === 'point_mask') {
+    markings = `
+      <ellipse cx="38" cy="53" rx="11" ry="9" fill="${p.stripe}" opacity="0.88"/>
+      <ellipse cx="62" cy="53" rx="11" ry="9" fill="${p.stripe}" opacity="0.88"/>
+      <path d="M50 56 L42 74 H58 Z" fill="${p.muzzle}"/>
+    `;
+  } else if (p.pattern === 'husky_mask') {
+    markings = `
+      <path d="M23 52 Q25 32 50 31 Q75 32 77 52 Q65 44 50 47 Q35 44 23 52 Z" fill="${p.stripe}"/>
+      <path d="M46 31 H54 L50 47 Z" fill="#FFFFFF"/>
+    `;
+  } else if (p.pattern === 'blaze') {
+    markings = `
+      <path d="M45 32 H55 L58 64 H42 Z" fill="${p.muzzle}"/>
+    `;
+  } else if (p.pattern === 'shiba_brows') {
+    markings = `
+      <ellipse cx="40" cy="46" rx="4" ry="2.6" fill="#FFF6E8"/>
+      <ellipse cx="60" cy="46" rx="4" ry="2.6" fill="#FFF6E8"/>
+    `;
+  } else if (p.pattern === 'tipped') {
+    markings = `
+      <path d="M43 33 Q50 36 57 33" stroke="${p.stripe}" stroke-width="2.2" fill="none" opacity="0.45"/>
+    `;
+  }
+
+  const cheeks = p.cheeks
+    ? `<ellipse cx="32" cy="60" rx="5" ry="3.2" fill="${p.cheeks}" opacity="0.68"/>
+       <ellipse cx="68" cy="60" rx="5" ry="3.2" fill="${p.cheeks}" opacity="0.68"/>`
+    : '';
+
+  const muzzle =
+    breed.species === 'cat'
+      ? `<ellipse cx="50" cy="65" rx="12" ry="8.5" fill="${p.muzzle}"/>
+         <path d="M50 59.5 L46.8 63 H53.2 Z" fill="${p.nose}"/>
+         <path d="M44 66 Q47 69 50 65.5 Q53 69 56 66" stroke="#2B241E" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+         <path d="M16 59 H27 M17 64 H27 M73 59 H84 M73 64 H83" stroke="#2B241E" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>`
+      : `<ellipse cx="50" cy="65" rx="13.5" ry="10" fill="${p.muzzle}"/>
+         <ellipse cx="50" cy="60.5" rx="4.8" ry="3.5" fill="${p.nose}"/>
+         <path d="M50 64 V67 M43.5 67.5 Q47 71 50 67 Q53 71 56.5 67.5" stroke="#2B241E" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+
+  return `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${ears}
+    ${headShape}
+    ${markings}
+    ${cheeks}
+    <circle cx="38.5" cy="53.5" r="3.8" fill="${eyeColor}"/>
+    <circle cx="39.8" cy="52.2" r="1.2" fill="#FFFFFF"/>
+    <circle cx="61.5" cy="53.5" r="3.8" fill="${eyeColor}"/>
+    <circle cx="62.8" cy="52.2" r="1.2" fill="#FFFFFF"/>
+    ${muzzle}
+  </svg>`;
+}
+
+
+/* --- src/data/events.js --- */
+// First-person everyday & optional health-moment events across 5 life stages.
+// Stages: baby (2m), teen (6m), young (1y), prime (2-7y), senior (8y+)
+// Species: 'both' | 'cat' | 'dog'
+// Health events are optional and organically weighted by breed predispositions & habits.
+const EVENTS = [
+  // ======================== BABY (2个月) ========================
+  {
+    id: 'baby_first_day',
+    stage: 'baby',
+    species: 'both',
+    requireNoFlag: 'stray',
+    tag: '初来乍到',
+    title: '推开门，我看见了这个陌生的新家',
+    body: '地上全是陌生的气味，一个比我大二十倍的人类正蹲在门口冲我轻声喊宝宝。我是先躲还是先上？',
+    choices: [
+      {
+        label: '钻进沙发底，暗中观察三天',
+        outcome: '我缩在角落里瞪大眼睛看了一晚上，直到对方放下碗退开三步，才偷偷跑出来舔了一口。',
+        effects: { health: 2, happy: -2, bond: 4 },
+        addFlags: ['shy'],
+        memory: '刚到新家先在沙发底蹲了半天观察局势',
+      },
+      {
+        label: '晃着小尾巴直接凑上去嗅裤脚',
+        outcome: '这一嗅直接把人类萌化了，当天晚上我就喜提了全场最软的小窝。',
+        effects: { happy: 10, bond: 12 },
+        addFlags: ['social'],
+        memory: '见面第一天就用凑上去嗅裤脚征服了新家',
+      },
+    ],
+  },
+  {
+    id: 'baby_stray_start',
+    stage: 'baby',
+    species: 'both',
+    requireFlag: 'stray',
+    tag: '流浪开局',
+    title: '外面下起了雨，我得找个避风的地方',
+    body: '车棚的屋檐滴着水，肚子咕噜叫。远处便利店门口有个戴眼镜的路人蹲下来看我。',
+    choices: [
+      {
+        label: '壮着胆子走过去蹭一下手',
+        outcome: '她吓了一跳，然后转身买了一小盒无盐鸡肉，还掏出手机给朋友发消息说捡到小可爱了。',
+        effects: { health: 8, happy: 10, bond: 18 },
+        addFlags: ['indoor', 'rescued'],
+        removeFlags: ['stray'],
+        memory: '雨夜在便利店门口主动求贴贴，被好心人带回家',
+      },
+      {
+        label: '先缩进纸箱躲雨，等天晴再说',
+        outcome: '好不容易熬到雨停，第二天浑身湿漉漉的，好在小区阿姨每天会来投喂一顿。',
+        effects: { health: -6, happy: -4, bond: 6 },
+        addFlags: ['street_smart'],
+        memory: '在旧纸箱里扛过了人生第一场大雨',
+      },
+    ],
+  },
+  {
+    id: 'baby_vaccine',
+    stage: 'baby',
+    species: 'both',
+    requireNoFlag: 'stray',
+    category: 'health',
+    tag: '成长打卡',
+    title: '人生第一次出门，竟然是去打小针',
+    body: '装进包里颠了二十分钟，屋里一股淡淡的消毒水味。医生笑着摸我头，手里好像藏着什么东西。',
+    choices: [
+      {
+        label: '全程配合打完疫苗和驱虫，回家讨罐头',
+        outcome: '刚叫了一声「嗷」，针就已经打完了！回家立刻多吃了一勺好吃的。',
+        effects: { health: 12, happy: -2, bond: 6 },
+        addFlags: ['vaccinated'],
+        memory: '老老实实打完幼年疫苗，顺便骗到一顿加餐',
+        tip: '幼犬幼猫免疫系统还没发育完全，按期完成核心疫苗和体内外驱虫，能挡掉细小、猫瘟等高风险传染病。',
+      },
+      {
+        label: '缩进主人怀里发抖，但也乖乖打完了',
+        outcome: '虽然耳朵压成了飞机耳，但人类一直抱着我哄到打完，安心指数悄悄涨了。',
+        effects: { health: 10, happy: 2, bond: 10 },
+        addFlags: ['vaccinated'],
+        memory: '窝在怀里打完了人生第一针',
+        tip: '刚打完疫苗 7 天内尽量别洗澡、少去草丛或和其他不明健康状况的毛孩子扎堆。',
+      },
+    ],
+  },
+  {
+    id: 'baby_cat_litter',
+    stage: 'baby',
+    species: 'cat',
+    requireNoFlag: 'stray',
+    tag: '小猫日常',
+    title: '人类指着一盆沙子，眼神充满期待',
+    body: '我凑过去闻了闻，脚感意外地有点上头。',
+    choices: [
+      {
+        label: '当场刨两下，一秒学会定点上厕所',
+        outcome: '人类激动得好像我刚考上了重点大学，马上掏出手机录了三十秒视频。',
+        effects: { happy: 6, bond: 10 },
+        memory: '一秒学会用猫砂盆，被人类夸成天才小猫',
+      },
+      {
+        label: '先在沙子里打个滚，当成游乐场',
+        outcome: '等我滚成一只小灰猫，人类一边笑哭一边把我抱去擦jiojio，后来也顺利学会啦。',
+        effects: { happy: 10, bond: 6 },
+        memory: '把猫砂盆当成沙滩滚了一身灰',
+      },
+    ],
+  },
+  {
+    id: 'baby_dog_slippers',
+    stage: 'baby',
+    species: 'dog',
+    requireNoFlag: 'stray',
+    tag: '幼犬日常',
+    title: '一只散发着熟悉味道的拖鞋，就摆在眼前',
+    body: '牙床正痒得不行，这只海绵拖鞋看起来软硬度简直完美。',
+    choices: [
+      {
+        label: '抱起来一顿猛啃，边边咬出花边',
+        outcome: '人类下班看见光荣阵亡的拖鞋，叹着气给我换了耐咬的磨牙玩具。',
+        effects: { happy: 12, bond: -2 },
+        addFlags: ['chewer'],
+        memory: '换牙期啃光了家里第一只海绵拖鞋',
+      },
+      {
+        label: '乖乖叼走角落里的橡胶小骨头',
+        outcome: '换来一颗香喷喷的小零食和五分钟疯狂摸头，这买卖太值了！',
+        effects: { happy: 8, bond: 10 },
+        memory: '忍住了拖鞋诱惑，喜提小零食夸奖',
+      },
+    ],
+  },
+
+  // ======================== TEEN (6个月) ========================
+  {
+    id: 'teen_cat_parkour',
+    stage: 'teen',
+    species: 'cat',
+    tag: '日常整活',
+    title: '凌晨三点，我的身体突然充满了电',
+    body: '屋里静悄悄的，客厅那条长长的走廊仿佛在呼唤我起飞。',
+    choices: [
+      {
+        label: '全屋折返跑酷，顺便从床头一跃而过',
+        outcome: '床上的两脚兽迷迷糊糊坐起来说了句「祖宗求睡」，而我已经在门框顶上优雅舔毛。',
+        effects: { happy: 14, bond: -3 },
+        memory: '凌晨三点开启全屋漂移跑酷模式',
+      },
+      {
+        label: '叼着毛绒球塞到人类枕头边',
+        outcome: '结果我睡得比谁都香，人类一早醒来枕头旁边多了一只湿漉漉的小老鼠。',
+        effects: { happy: 8, bond: 8 },
+        memory: '半夜给人类枕头边献上「猎物」毛绒球',
+      },
+    ],
+  },
+  {
+    id: 'teen_cat_vacuum',
+    stage: 'teen',
+    species: 'cat',
+    tag: '日常整活',
+    title: '家里来了一个会自己走的圆盘怪兽',
+    body: '它嗡嗡作响，一路吃灰直逼我的地盘。',
+    choices: [
+      {
+        label: '尾巴炸成鸡毛掸子，跳上餐桌督战',
+        outcome: '我在高处居高临下盯了它二十分钟，确认它不敢飞之后宣布本喵赢了。',
+        effects: { happy: 4, bond: 4 },
+        memory: '站在餐桌制高点成功吓退扫地机器人',
+      },
+      {
+        label: '试探性拍一巴掌，结果它转头朝我冲来',
+        outcome: '吓得我原地垂直起跳一米高，连夜把它列为终身头号宿敌。',
+        effects: { happy: 8, health: -1 },
+        memory: '一巴掌拍醒扫地机器人，吓到原地起飞',
+      },
+    ],
+  },
+  {
+    id: 'teen_dog_bath',
+    stage: 'teen',
+    species: 'dog',
+    tag: '洗澡大战',
+    title: '听见浴室放水声，我有种不好的预感',
+    body: '人类一边笑嘻嘻地说「出去玩呀」，一边把毛巾藏在了身后。',
+    choices: [
+      {
+        label: '瞬间变身液体，死死扒住门框不进去',
+        outcome: '经过三分钟拉锯战还是被洗成了香喷喷的小蒲公英，吹干后气鼓鼓甩了人类一脸水。',
+        effects: { happy: -2, bond: 6 },
+        memory: '洗澡前死扒门框，洗完甩了人类一脸水',
+      },
+      {
+        label: '一脸委屈乖乖任洗，洗完疯狂在沙发蹭干',
+        outcome: '洗完那一刻全身轻盈得像只小绵羊，在客厅里狂奔了足足五圈。',
+        effects: { happy: 10, bond: 10 },
+        memory: '委屈巴巴洗完澡，香喷喷满屋狂奔',
+      },
+    ],
+  },
+  {
+    id: 'teen_dog_shred',
+    stage: 'teen',
+    species: 'dog',
+    tag: '拆家现场',
+    title: '人类出门两个小时，沙发好像在挑衅我',
+    body: '空气里有点无聊，而一卷卫生纸正好滚到了脚边。',
+    choices: [
+      {
+        label: '帮人类把纸巾全部撕成雪花铺满客厅',
+        outcome: '门一开我就立刻歪头眨眼装无辜，人类举着手机气笑了，最后发了一条爆款朋友圈。',
+        effects: { happy: 16, bond: -2 },
+        addFlags: ['chaos_maker'],
+        memory: '把一卷纸巾拆成满屋「雪景」成功出道朋友圈',
+      },
+      {
+        label: '趴在门口盯着缝隙，等熟悉脚步声回来',
+        outcome: '人类一进门就看见我摇成螺旋桨的小尾巴，当场宣布要陪我下楼多玩二十分钟。',
+        effects: { happy: 6, bond: 12 },
+        memory: '乖乖守在门口等回家，换来加长版遛弯',
+      },
+    ],
+  },
+  {
+    id: 'teen_stray_winter',
+    stage: 'teen',
+    species: 'both',
+    requireFlag: 'stray',
+    tag: '流浪日常',
+    title: '寒潮来了，晚上冷得直发抖',
+    body: '旁边一辆刚熄火的汽车发动机盖还暖暖的，楼道口也有阿姨塞了旧棉衣的纸箱。',
+    choices: [
+      {
+        label: '钻进纸箱裹紧旧棉衣熬过寒夜',
+        outcome: '虽然冷得缩成一团，但第二天太阳出来时平安无事，还捡到了好心人放的热水。',
+        effects: { health: -4, happy: -4, bond: 4 },
+        memory: '寒潮夜里窝在楼道旧棉衣纸箱里平安熬到天亮',
+      },
+      {
+        label: '溜进刚熄火的车底取暖',
+        outcome: '差点被早起车主吓破胆，好在车主拍了拍引擎盖才启动，捡回了一条命。',
+        effects: { health: -10, happy: 2 },
+        memory: '躲车底取暖惊险逃生',
+        tip: '冬天室外温度低时，流浪小猫常躲进车轮或发动机舱取暖，开车前拍拍引擎盖能救它们一命。',
+      },
+    ],
+  },
+
+  // ======================== YOUNG (1岁) ========================
+  {
+    id: 'young_neuter',
+    stage: 'young',
+    species: 'both',
+    category: 'health',
+    tag: '人生抉择',
+    title: '一岁了，最近总觉得心里有点莫名躁动',
+    body: '窗外传来同类奇怪的叫声，我开始对着大门嚎叫、到处乱标记地盘。人类纠结了好几天，终于在预约表上停了下来。',
+    choices: [
+      {
+        label: '做个绝育手术，从此安心干饭当宅宝',
+        outcome: '戴了几天耻辱圈有点委屈，拆线后瞬间又是一条活蹦乱跳的快乐毛孩子，情绪也稳多了。',
+        effects: { health: 10, happy: 4, bond: 8 },
+        addFlags: ['neutered'],
+        memory: '一岁完成绝育，告别焦虑和乱标记',
+        tip: '适龄绝育能显著降低母犬/母猫子宫蓄脓、乳腺肿瘤及公犬前列腺等问题风险，绝育后记得控制食量防发胖哦。',
+      },
+      {
+        label: '先不做啦，保持原汁原味继续观察',
+        outcome: '那几个月精力格外旺盛，每次听到楼下动静就想往门外冲，让人类每天都提心吊胆。',
+        effects: { happy: 2, health: -2 },
+        addFlags: ['intact'],
+        memory: '一岁暂时没绝育，差点顺着门缝溜出去谈恋爱',
+        tip: '未绝育的毛孩子发情期容易焦虑、乱尿或跑丢，如果决定不绝育，出门和关窗防护一定要更严实。',
+      },
+    ],
+  },
+  {
+    id: 'young_cat_cardboard',
+    stage: 'young',
+    species: 'cat',
+    tag: '小猫日常',
+    title: '新买的三百块豪华猫窝和快递纸箱同时到位',
+    body: '人类满怀期待地把猫窝拆开，随手把那个空纸箱扔在了地板上。',
+    choices: [
+      {
+        label: '零帧起手，一头扎进空纸箱里安家',
+        outcome: '纸箱真香！三百块的豪华猫窝至今还是家里最好的装饰品。',
+        effects: { happy: 14, bond: 4 },
+        memory: '无视三百块豪华猫窝，坚定选择了免费快递纸箱',
+      },
+      {
+        label: '给个面子躺进新猫窝五分钟',
+        outcome: '人类激动地连拍二十张照片，等她一转头，我又悄咪咪挪回了旁边的塑料袋上。',
+        effects: { happy: 8, bond: 10 },
+        memory: '赏脸在新猫窝里睡了五分钟，哄得人类开心坏了',
+      },
+    ],
+  },
+  {
+    id: 'young_cat_food_habit',
+    stage: 'young',
+    species: 'cat',
+    tag: '吃饭日常',
+    title: '今天饭盆旁边多了一台会冒水的小喷泉',
+    body: '我平时懒得喝静态水，总是咔嚓咔嚓只吃香喷喷的干粮。',
+    choices: [
+      {
+        label: '就爱吃香脆干粮，喷泉先当摆设',
+        outcome: '干粮真香！就是我一天好像只去水碗旁边舔了两口。',
+        effects: { happy: 8, health: -2 },
+        addFlags: ['dry_food_only'],
+        memory: '坚定只吃干粮，每天喝水屈指可数',
+      },
+      {
+        label: '先扒拉两下水花，再大口喝光湿粮汤',
+        outcome: '咕噜咕噜喝完，湿粮拌温水竟然这么上头！',
+        effects: { health: 10, happy: 8, bond: 6 },
+        addFlags: ['good_drinker'],
+        memory: '爱上了流动饮水机和骗水湿粮',
+      },
+    ],
+  },
+  {
+    id: 'young_dog_begging',
+    stage: 'young',
+    species: 'dog',
+    tag: '日常卖萌',
+    title: '人类撕开一包小肉干，全场目光聚焦在我身上',
+    body: '怎么站才最容易多骗到一根肉干？',
+    choices: [
+      {
+        label: '两只后腿直立起来疯狂作揖',
+        outcome: '把家里人逗得前仰后合，一连赏了我三根小肉干，从此我天天站着讨饭。',
+        effects: { happy: 14, bond: 8 },
+        addFlags: ['standing_beg'],
+        memory: '靠直立作揖绝技成功骗到三根肉干',
+      },
+      {
+        label: '四脚着地稳稳坐下，用大眼睛安静盯着',
+        outcome: '这招同样杀伤力满分，肉干到手还被夸「教得真好」！',
+        effects: { health: 4, happy: 8, bond: 10 },
+        memory: '端正坐好稳稳眼神杀，顺利拿下零食',
+      },
+    ],
+  },
+  {
+    id: 'young_dog_walk',
+    stage: 'young',
+    species: 'dog',
+    tag: '遛弯日常',
+    title: '下楼碰到了小区里最拽的那只比熊',
+    body: '空气里突然有点尴尬，我俩站在草坪两端互相对视了五秒。',
+    choices: [
+      {
+        label: '立刻匍匐摇尾巴，发起「陪我玩」邀请',
+        outcome: '两秒钟就打成一片，在草坪上绕圈疯跑到舌头甩出三米长。',
+        effects: { happy: 14, health: 4, bond: 6 },
+        memory: '和小区社交达人比熊一秒拜把子',
+      },
+      {
+        label: '淡定扭头假装闻草，其实偷偷瞄它',
+        outcome: '主打一个不主动不拒绝，最后和平擦肩而过，保住了高冷人设。',
+        effects: { happy: 6, bond: 6 },
+        memory: '遛弯偶遇狗友，高冷扭头保住面子',
+      },
+    ],
+  },
+
+  // ======================== PRIME (2–7岁) ========================
+  // --- Everyday Fun Events ---
+  {
+    id: 'prime_cny_home',
+    stage: 'prime',
+    species: 'both',
+    tag: '过年名场面',
+    title: '过年回老家，七大姑八大姨围成一圈夸我',
+    body: '饭桌底下不断传来神秘的召唤声，还有好几双筷子偷偷夹着油汪汪的年菜伸过来。',
+    choices: [
+      {
+        label: '照单全收，过个年胖了足足两斤',
+        outcome: '圆滚滚回城那天，上秤时人类发出一声惨叫，第二天就默默给我换成了减肥粮。',
+        effects: { happy: 14, health: -5, bond: 6 },
+        addFlags: ['chubby'],
+        memory: '过年被亲戚投喂胖了两斤，回来紧急减肥',
+        tip: '人类饭菜往往高油高盐，还可能混着葱姜蒜等危险调料，逢年过节别让亲戚随意投喂桌边菜。',
+      },
+      {
+        label: '只吃自己带的专属冻干，稳稳控住体重',
+        outcome: '我克制住了诱惑，成了全村最帅最苗条的乖宝宝，还收获了一堆红包零食。',
+        effects: { health: 6, happy: 8, bond: 10 },
+        memory: '在年菜诱惑下守住身材，成了全村最乖的崽',
+      },
+    ],
+  },
+  {
+    id: 'prime_second_pet',
+    stage: 'prime',
+    species: 'both',
+    tag: '家庭巨变',
+    title: '家里突然多了一个毛茸茸的小不点',
+    body: '它占了我的毯子，偷喝我的水，还用那双圆溜溜的眼睛盯着人类撒娇。',
+    choices: [
+      {
+        label: '表面嫌弃哈气/低吼，背地里偷偷给它舔毛',
+        outcome: '三天后我俩就挤在同一块阳光地板上呼呼大睡，真香定律从不迟到。',
+        effects: { happy: 12, bond: 6 },
+        memory: '口嫌体正直，三天就和家里二胎抱团睡在一起',
+      },
+      {
+        label: '吃醋了，每天紧贴着人类寸步不离',
+        outcome: '人类的手忙得像八爪鱼，左手撸我右手哄小的，勉强维持住了家庭和平。',
+        effects: { happy: 4, bond: 12 },
+        memory: '二胎进门后吃醋黏人，牢牢守住正宫地位',
+      },
+    ],
+  },
+  {
+    id: 'prime_shedding',
+    stage: 'prime',
+    species: 'both',
+    tag: '换季日常',
+    title: '春天来了，我决定给家里下场毛毛雪',
+    body: '随便甩一下身子，阳光里就能看见三百根飞舞的毛。人类的黑色卫衣已经阵亡。',
+    choices: [
+      {
+        label: '乖乖趴好，享受梳毛按摩服务',
+        outcome: '梳下来的毛团足足能再拼出半个我，人类顺手给我搓了一顶迷你毛毡帽。',
+        effects: { health: 4, happy: 10, bond: 10 },
+        memory: '换毛季被梳下一大团毛，收获专属毛毡帽',
+      },
+      {
+        label: '一见梳子就跑，打死不配合',
+        outcome: '最后还是被两个人配合按住梳完，虽然不开心了五分钟，但家里空气清新多了。',
+        effects: { happy: -2, health: 2, bond: 4 },
+        memory: '换毛季和梳毛梳大战三百回合',
+      },
+    ],
+  },
+  {
+    id: 'prime_moving',
+    stage: 'prime',
+    species: 'both',
+    tag: '搬家小记',
+    title: '家里突然多了一堆纸箱，我们要搬家啦',
+    body: '熟悉的味道一件件被打包运走，新家窗户很大，但墙角全是陌生气味。',
+    choices: [
+      {
+        label: '先去巡视窗台，发现楼下有个超棒的晒太阳角',
+        outcome: '不出两天我就爱上了新家，每天下午准时霸占飘窗看楼下的小鸟和快递员。',
+        effects: { happy: 12, bond: 8 },
+        addFlags: ['moved'],
+        memory: '搬进新家立刻霸占了阳光最好的大飘窗',
+      },
+      {
+        label: '有点紧张，躲在旧毯子味里慢慢适应',
+        outcome: '人类把没洗的旧垫子铺在最显眼的位置，闻着熟悉味道，很快我也放下心来。',
+        effects: { happy: 2, health: -2, bond: 8 },
+        addFlags: ['moved', 'stressed_recently'],
+        memory: '靠着没洗的旧毯子平稳度过了搬家适应期',
+      },
+    ],
+  },
+  {
+    id: 'prime_cat_takeout',
+    stage: 'prime',
+    species: 'cat',
+    tag: '干饭日常',
+    title: '人类点了一只炸鸡，去阳台接电话的功夫',
+    body: '香到灵魂出窍的炸鸡就在茶几上，距离我的爪子只有十五厘米。',
+    choices: [
+      {
+        label: '伸出小爪子飞速勾走一根，转头假装无事发生',
+        outcome: '还没咬两口就被当场抓获，炸鸡被没收了，换来一顿严肃的「教育」加猫条安抚。',
+        effects: { happy: 10, health: -3, bond: 4 },
+        memory: '试图顺走茶几炸鸡被人类抓了个现行',
+      },
+      {
+        label: '忍住口水，就地瘫倒发出咕噜咕噜的催饭声',
+        outcome: '人类被我的定力感动，专门水煮了一小块无盐鸡胸肉给我加餐！',
+        effects: { health: 6, happy: 10, bond: 10 },
+        memory: '忍住炸鸡诱惑，成功换到无盐水煮鸡胸',
+      },
+    ],
+  },
+  {
+    id: 'prime_cat_keyboard',
+    stage: 'prime',
+    species: 'cat',
+    tag: '居家办公',
+    title: '人类正对着屏幕疯狂敲字开会',
+    body: '那个发烫的扁扁方块看起来温度刚好，简直是为我的屁股量身定做的。',
+    choices: [
+      {
+        label: '一屁股坐上键盘，帮领导发一串「asdfghjkl」',
+        outcome: '屏幕那头的同事突然全笑了，人类一边慌忙撤回一边忍不住摸我脑袋。',
+        effects: { happy: 12, bond: 6 },
+        memory: '开会时一屁股坐上键盘发了条神秘代码',
+      },
+      {
+        label: '在屏幕旁边揣手手当安静监工',
+        outcome: '人类顺手给我开了桌面小暖灯，我俩各自忙各自的，默契拉满。',
+        effects: { happy: 8, bond: 10 },
+        memory: '安静蹲在电脑旁陪人类加班当监工',
+      },
+    ],
+  },
+  {
+    id: 'prime_dog_shiba_stop',
+    stage: 'prime',
+    species: 'dog',
+    preferBreed: ['shiba', 'corgi', 'golden_retriever'],
+    tag: '遛弯名场面',
+    title: '前面那个路口好像要往回走了，我不干！',
+    body: '我决定启动最高级谈判策略：原地刹车，脸皮被项圈挤成一颗大包子。',
+    choices: [
+      {
+        label: '四脚撑地彻底石化，谁拖都不动',
+        outcome: '路过的大爷笑得直拍大腿，最后人类只好答应再绕小区多逛半圈。',
+        effects: { happy: 14, bond: 2 },
+        memory: '遛弯原地「石化」拒走，成功多讨半圈散步',
+      },
+      {
+        label: '一听到「回家开肉罐头」立刻弹性起步',
+        outcome: '这波谈判我小亏，但肉罐头真的很香啊！',
+        effects: { happy: 10, bond: 10 },
+        memory: '被一句「回家开罐头」轻松骗回大门',
+      },
+    ],
+  },
+  {
+    id: 'prime_dog_sofa_habit',
+    stage: 'prime',
+    species: 'dog',
+    preferBreed: ['corgi', 'poodle_teddy', 'shiba'],
+    tag: '日常习惯',
+    title: '高高的沙发看起来很舒服，每次我都是助跑起跳',
+    body: '其实人类在旁边摆了个小斜坡，但总觉得直接飞上去更帅气。',
+    choices: [
+      {
+        label: '每天腾空飞上飞下，帅就完事了',
+        outcome: '身轻如燕的快乐！只是每次落地「咚」的一声，让人类隐约有点担心我的腰和腿。',
+        effects: { happy: 10, health: -2 },
+        addFlags: ['sofa_jumper'],
+        memory: '坚持每天助跑飞跳高沙发',
+      },
+      {
+        label: '乖乖走小斜坡上下，稳稳当当',
+        outcome: '走两步就到顶，腿不酸腰不累，零食奖励还拿到了双倍。',
+        effects: { health: 6, happy: 6, bond: 8 },
+        memory: '养成了乖乖走宠物斜坡上下沙发的好习惯',
+      },
+    ],
+  },
+  {
+    id: 'prime_dog_park_fetch',
+    stage: 'prime',
+    species: 'dog',
+    tag: '户外快乐',
+    title: '周末草坪大太阳，人类掏出了网球',
+    body: '风里有青草和烤红薯的味道，今天的我感觉能跑赢电动车。',
+    choices: [
+      {
+        label: '全力冲刺接球，跑完立刻趴草地上笑成表情包',
+        outcome: '玩累了喝上几口凉白开，回来一路上连梦里都在追那颗黄色小球。',
+        effects: { health: 8, happy: 14, bond: 8 },
+        memory: '在周末大草坪接球疯跑，笑成阳光表情包',
+      },
+      {
+        label: '捡到球之后扭头就跑，让人类追我',
+        outcome: '「有本事你来抢啊！」我俩愣是在草坪上上演了二十分钟追逐大片。',
+        effects: { happy: 16, bond: 6 },
+        memory: '叼着网球反向遛人类二十分钟',
+      },
+    ],
+  },
+  {
+    id: 'prime_dog_thunder',
+    stage: 'prime',
+    species: 'dog',
+    tag: '日常陪伴',
+    title: '窗外突然轰隆一声，闪电把客厅照亮了',
+    body: '耳朵瞬间贴住脑袋，这个声音怎么听着像天上有人在摔锅。',
+    choices: [
+      {
+        label: '一路小跑钻进人类被窝发抖',
+        outcome: '被暖暖地裹起来拍背，外面的雷声好像一下子也没那么可怕了。',
+        effects: { happy: 4, bond: 14 },
+        memory: '打雷夜里钻进被窝，被人类一路哄睡',
+      },
+      {
+        label: '冲着窗外汪汪叫两声，替家里把雷吼走',
+        outcome: '等雨停了，我得意地甩了甩尾巴，坚信是自己英勇退敌。',
+        effects: { happy: 8, bond: 6 },
+        memory: '对着打雷的天空勇敢吠叫「守护全家」',
+      },
+    ],
+  },
+  {
+    id: 'prime_cat_sunbeam',
+    stage: 'prime',
+    species: 'cat',
+    tag: '治愈时刻',
+    title: '下午三点，阳台的光块刚好移到地毯中央',
+    body: '毛被晒得暖洋洋的，散发出一股淡淡的「太阳爆米花」香味。',
+    choices: [
+      {
+        label: '摊成一张猫饼，跟着光块一路挪动',
+        outcome: '一下午挪了三次位置，什么烦恼都没了，纯纯粹粹的幸福小猫。',
+        effects: { health: 4, happy: 14, bond: 4 },
+        memory: '在阳台追着光块摊成了一张暖烘烘的猫饼',
+      },
+      {
+        label: '跑去人类腿上踩奶呼噜',
+        outcome: '踩得人类连姿势都不敢换，腿麻了半小时愣是没忍心把我挪开。',
+        effects: { happy: 10, bond: 14 },
+        memory: '在人类腿上踩奶睡了一下午，成功封印两脚兽',
+      },
+    ],
+  },
+
+  // --- Organic, Breed/Habit-Triggered Health Moments (max 1-2 per run) ---
+  {
+    id: 'health_cat_urinary',
+    stage: 'prime',
+    species: 'cat',
+    category: 'health',
+    predisposition: 'urinary',
+    preferFlag: ['dry_food_only', 'stressed_recently', 'moved'],
+    tag: '小插曲',
+    title: '今晚怎么总想跑厕所，蹲了半天却没尿出来',
+    body: '下腹胀胀的有点难受，我进出猫砂盆好几趟，只挤出了一两滴，忍不住小声叫了起来。',
+    choices: [
+      {
+        label: '人类一眼发现不对，连夜抱我去医院',
+        outcome: '医生立刻帮我查了指标、护住心脏再导尿减压。折腾了一夜终于舒坦了，出院后家里换上了主食湿粮和流动水。',
+        effects: { health: -6, happy: -4, bond: 12 },
+        addFlags: ['good_drinker'],
+        removeFlags: ['dry_food_only'],
+        memory: '半夜蹲砂盆没尿，幸好被连夜送医平安脱险',
+        tip: '公猫反复进出猫砂盆、蹲姿叫唤却几乎无尿是急诊信号！可能引发危险的高血钾，必须立刻就医，别在家等天亮。',
+      },
+      {
+        label: '以为只是上火便秘，先在家观察一夜',
+        outcome: '熬到天亮时我已经吐了一次、精神差到抬不起头。幸好再不送就真的危险了，身体元气大伤。',
+        effects: { health: -38, happy: -14, bond: -4 },
+        memory: '蹲砂盆无尿拖到天亮才就医，险些酿成大祸',
+        tip: '猫频繁蹲砂盆没尿 ≠ 便秘。尿道一旦堵死，24–48 小时内毒素和血钾飙升就会危及生命，越早处理越安全。',
+      },
+    ],
+  },
+  {
+    id: 'health_corgi_spine',
+    stage: 'prime',
+    species: 'dog',
+    category: 'health',
+    predisposition: 'spine_ivdd',
+    preferFlag: ['sofa_jumper'],
+    tag: '小插曲',
+    title: '从沙发跳下来那一下，我的腰突然「咯噔」了',
+    body: '平时最爱疯跑的我，今天夹着尾巴缩在角落不想走，后腿好像也有点使不上劲。',
+    choices: [
+      {
+        label: '人类立刻限制活动，平托着带我检查',
+        outcome: '医生说幸好来得及时，做了严格静养和护腰管理，客厅从此多了一条防滑缓坡，腰杆又稳住了。',
+        effects: { health: -4, happy: -4, bond: 10 },
+        removeFlags: ['sofa_jumper'],
+        memory: '跳沙发闪到腰，及时静养并添置了护腰斜坡',
+        tip: '柯基、腊肠等长腰短腿犬种椎间盘压力大，少跳高处、控制体重、抱姿托稳前胸和后臀非常关键。',
+      },
+      {
+        label: '硬撑着继续跳，以为休息一下就好',
+        outcome: '疼得晚上根本不敢翻身，最后还是被抱去医院静养了好几周，再也没敢大意。',
+        effects: { health: -24, happy: -10 },
+        memory: '闪腰硬撑加重了疼痛，躺了整整几周才缓过来',
+        tip: '如果狗狗出现弓背、不愿上下楼梯、后肢打滑甚至拖地，别揉腰或硬拉走，应立刻平稳托抱就医。',
+      },
+    ],
+  },
+  {
+    id: 'health_dog_toxic_food',
+    stage: 'prime',
+    species: 'dog',
+    category: 'health',
+    predisposition: 'toxic_food',
+    tag: '惊魂一刻',
+    title: '趁没人注意，我偷啃了茶几上的黑巧克力蛋糕',
+    body: '味道又苦又甜还有点上头。半小时后人类看见地上的空包装盒，脸瞬间白了。',
+    choices: [
+      {
+        label: '立刻带上包装袋直奔最近的医院',
+        outcome: '医生按体重算完剂量赶紧处理催吐和留观，我虽然难受了半天，但总算平平安安捡回一命！',
+        effects: { health: -8, happy: -6, bond: 10 },
+        memory: '偷吃巧克力蛋糕被连夜送医，有惊无险',
+        tip: '巧克力（可可碱）、葡萄/葡萄干、木糖醇和洋葱对狗都有毒！发现误食先记下时间和重量，别自行灌盐水催吐，马上联系医院。',
+      },
+      {
+        label: '看着精神还行，先喂点酸奶在家等等看',
+        outcome: '半夜我突然狂吐、心跳快得像打鼓，急急忙忙跑急诊抢救了很久，把人类吓哭了。',
+        effects: { health: -36, happy: -14, bond: -4 },
+        memory: '误食巧克力后在家观望，深夜心跳狂飙紧急抢救',
+        tip: '巧克力中毒发作有延迟，刚吃完看着没事不代表安全；越早专业干预，预后越好。',
+      },
+    ],
+  },
+  {
+    id: 'health_foreign_body',
+    stage: 'prime',
+    species: 'both',
+    category: 'health',
+    predisposition: 'foreign_body',
+    preferFlag: ['chewer', 'chaos_maker'],
+    tag: '惊魂一刻',
+    title: '逗猫棒线头/袜子怎么突然少了一截',
+    body: '刚咽下去的时候觉得好像挺好玩，但晚上连吃两顿饭我都吐了出来，肚子摸着也硬邦邦的。',
+    choices: [
+      {
+        label: '乖乖拍片查明位置，听医生安排取出',
+        outcome: '幸好没等到卡出大问题，取完异物后家里所有线头、皮筋和袜子全部进了带锁收纳箱。',
+        effects: { health: -6, happy: -6, bond: 8 },
+        memory: '误吞小物件连夜拍片取出，全家开启收纳模式',
+        tip: '线状物（毛线、逗猫绳、发绳）卡在肠道里非常危险，如果看到尾巴或嘴里露出一截线，千万别硬拽！',
+      },
+      {
+        label: '忍着不吃不喝，躲在床底不想见人',
+        outcome: '拖了两天才去，肠道已经被磨伤发炎，吃了好多苦头才慢慢恢复过来。',
+        effects: { health: -30, happy: -12 },
+        memory: '吞了异物硬熬两天，住院输液才慢慢恢复',
+        tip: '频繁呕吐、不吃不喝、躲起来不动且肚子敏感，是消化道梗阻的常见信号。',
+      },
+    ],
+  },
+  {
+    id: 'health_ragdoll_gut',
+    stage: 'prime',
+    species: 'cat',
+    category: 'health',
+    predisposition: 'sensitive_gut',
+    tag: '小插曲',
+    title: '新换的猫粮真香，我一口气全吃光了',
+    body: '没等明天，我的小肚子就开始咕噜咕噜开演唱会，蹲了两次砂盆都是软乎乎的。',
+    choices: [
+      {
+        label: '乖乖退回旧粮，用七天渐进换粮法',
+        outcome: '慢慢混着吃，第三天便便就又成型啦，我还是那个优雅精致的小仙猫。',
+        effects: { health: 2, happy: 2, bond: 8 },
+        memory: '换粮太急闹肚子，改用七天渐进换粮稳住玻璃胃',
+        tip: '猫狗换粮建议用「7 天换粮法」，每天逐步提高新粮比例，肠胃敏感的布偶等品种更需要慢一点。',
+      },
+      {
+        label: '继续全吃新粮，顺便把罐头也舔干净',
+        outcome: '连着拉了几天软便，屁股毛天天被人类抓去湿巾擦，颜面扫地。',
+        effects: { health: -14, happy: -8 },
+        memory: '强行换粮闹了一周软便，天天被擦屁股',
+        tip: '突然更换饮食很容易打乱肠道菌群；如果伴随持续呕吐、精神萎靡或带血，就需要及时检查。',
+      },
+    ],
+  },
+  {
+    id: 'health_poodle_patella',
+    stage: 'prime',
+    species: 'dog',
+    category: 'health',
+    predisposition: 'patella',
+    preferFlag: ['standing_beg', 'sofa_jumper'],
+    tag: '小插曲',
+    title: '遛弯跑着跑着，我的后腿突然像跳格子一样缩了一下',
+    body: '甩了两下又正常着地了，但好像偶尔转弯时会有点打滑。',
+    choices: [
+      {
+        label: '少直立少跳高，家里铺上防滑地垫',
+        outcome: '换了防滑地垫、控制好体重，跑起来稳稳当当，也没再怎么「跳步」啦。',
+        effects: { health: 4, happy: 4, bond: 8 },
+        removeFlags: ['standing_beg'],
+        memory: '偶尔后腿跳步后铺上防滑垫，告别直立作揖',
+        tip: '小型犬（如泰迪、比熊、博美）跑着突然抬腿「跳步」常见于髌骨脱位；铺防滑垫、减少直立作揖和跳高很有帮助。',
+      },
+      {
+        label: '继续天天直立作揖，光滑地板照样急转弯',
+        outcome: '后来跳步越来越频繁，终于还是得去医院仔细评估关节情况。',
+        effects: { health: -18, happy: -6 },
+        memory: '没重视偶尔跳步，后来关节越来越闹脾气',
+        tip: '早期轻度髌骨问题靠减重和防滑往往能稳定很久，出现持续跛行就需要专业评估了。',
+      },
+    ],
+  },
+  {
+    id: 'health_fold_joint',
+    stage: 'prime',
+    species: 'cat',
+    category: 'health',
+    predisposition: 'joint_ocd',
+    tag: '温柔养护',
+    title: '我最爱像大叔一样瘫坐着，其实有时候关节酸酸的',
+    body: '人类看着照片说好可爱，后来仔细看我最近好像不太爱跳上高衣柜了。',
+    choices: [
+      {
+        label: '添置低矮踏步和软垫，定期请医生评估舒适度',
+        outcome: '不必勉强跳高了，每一步都踩在软软的垫子上，我又恢复了爱粘人的小甜心模样。',
+        effects: { health: 6, happy: 8, bond: 12 },
+        memory: '添置了软垫和低踏步，舒舒服服度过每一天',
+        tip: '折耳猫的软萌折耳与遗传性骨软骨发育不良有关；所谓「大叔坐」往往是在缓解关节压力，日常更需要防滑软垫、体重管理和医生随访。',
+      },
+      {
+        label: '忍着酸痛继续往高处跳，不让人发现',
+        outcome: '猫很擅长忍痛，等人类发现我走路僵硬时，才心疼得赶紧带我去调理。',
+        effects: { health: -16, happy: -8 },
+        memory: '偷偷忍着关节酸痛，后来才开始系统养护',
+        tip: '猫天生会隐藏疼痛，如果突然不爱跳高、梳理毛发减少或动作变慢，值得多留意。',
+      },
+    ],
+  },
+  {
+    id: 'health_obesity_check',
+    stage: 'prime',
+    species: 'both',
+    category: 'health',
+    predisposition: 'obesity',
+    preferFlag: ['chubby'],
+    tag: '体重危机',
+    title: '体检上秤那一刻，整个屋子突然安静了两秒',
+    body: '医生推了推眼镜，温和但坚定地说：「它不是毛蓬松，是真的圆了。」',
+    choices: [
+      {
+        label: '乖乖执行减肥计划：定量称粮 + 每天玩 15 分钟',
+        outcome: '虽然刚开始每天对着空碗哼哼，但三个月后腰线竟然回来了，跑得比去年还快！',
+        effects: { health: 12, happy: 4, bond: 8 },
+        removeFlags: ['chubby'],
+        memory: '被医生揭穿「不是毛蓬」，科学减肥找回小蛮腰',
+        tip: '圆滚滚看着可爱，但肥胖会增加关节负担、心脏压力及猫糖尿病等风险；用电子秤按需喂粮比凭感觉抓一把靠谱得多。',
+      },
+      {
+        label: '用可怜巴巴的眼神成功讨回自助干粮',
+        outcome: '圆是更圆了，只是上沙发都要先深呼吸助跑一下。',
+        effects: { happy: 10, health: -12 },
+        addFlags: ['chubby'],
+        memory: '用眼神击退减肥计划，圆出了新高度',
+        tip: '健康减肥要循序渐进，尤其胖猫不能靠「突然饿肚子」硬减，容易诱发脂肪肝。',
+      },
+    ],
+  },
+  {
+    id: 'health_heart_screen',
+    stage: 'prime',
+    species: 'cat',
+    category: 'health',
+    predisposition: 'heart_screen',
+    tag: '年度体检',
+    title: '每年的例行体检，医生拿出了凉凉的小探头',
+    body: '听诊器在胸口听了挺久，人类在旁边屏住了呼吸。',
+    choices: [
+      {
+        label: '顺手把心脏筛查做了，求个踏踏实实',
+        outcome: '屏幕上一闪一闪地跳动着健康的心跳，医生说一切稳稳的，还给我贴了张乖宝宝贴纸！',
+        effects: { health: 8, happy: 2, bond: 8 },
+        memory: '年度体检顺手完成心脏筛查，全家踏实了',
+        tip: '英短、美短、布偶等品种猫建议定期关注心脏健康筛查，平时也可以记下安静睡觉时的呼吸次数（正常通常每分钟不到 30 次）。',
+      },
+      {
+        label: '能吃能睡没啥事，今年就先免啦',
+        outcome: '我依然照常躺平晒太阳，就是每次狂跑完喘一会儿时，人类会多看我两眼。',
+        effects: { happy: 4, health: -4 },
+        memory: '跳过年度深度体检，继续佛系躺平生活',
+        tip: '很多心脏早期变化平时完全看不出来，等出现张嘴呼吸或突然虚弱时往往已比较严重。',
+      },
+    ],
+  },
+
+  // ======================== SENIOR (8岁+) ========================
+  {
+    id: 'senior_gray_whiskers',
+    stage: 'senior',
+    species: 'both',
+    tag: '时光悄然',
+    title: '镜子里的我，嘴角悄悄长出了一撮小白毛',
+    body: '以前从门口冲到阳台只要两秒，现在喜欢慢悠悠走过去，顺便闻一下路上的每一缕阳光。',
+    choices: [
+      {
+        label: '慢下来也挺好，多陪人类窝在沙发上',
+        outcome: '人类的节奏好像也跟着我放慢了，我们俩一个看书一个打呼，安稳得不像话。',
+        effects: { health: 4, happy: 10, bond: 14 },
+        memory: '嘴角泛白后放慢节奏，成了沙发上的安静小棉袄',
+      },
+      {
+        label: '依然每天叼着老玩具邀请玩一会',
+        outcome: '虽然跑不了几分钟就喘，但眼睛亮晶晶的，仿佛还是当年那个小不点。',
+        effects: { health: 2, happy: 12, bond: 12 },
+        memory: '步入中年依然心怀少年气，叼着老玩具求陪玩',
+      },
+    ],
+  },
+  {
+    id: 'senior_checkup',
+    stage: 'senior',
+    species: 'both',
+    category: 'health',
+    tag: '老年养护',
+    title: '岁数大了，最近总觉得特别容易口渴想喝水',
+    body: '睡觉时间比以前更长，晚上偶尔还会起夜喝两口水。',
+    choices: [
+      {
+        label: '去做了全面老年体检，把饮食调成好消化版本',
+        outcome: '早发现一点小变化就立刻调整好了，换上了易消化的老年粮和多处小水碗，精神头又回来了！',
+        effects: { health: 12, happy: 6, bond: 10 },
+        memory: '按时做了老年体检，换上专属老年护理餐',
+        tip: '7 岁以上的猫狗步入中老年期，如果突然出现「喝水变多、尿变多、体重悄悄掉」，很值得查查肾脏、血糖或甲状腺功能。',
+      },
+      {
+        label: '觉得只是年纪大了爱喝水，没去细查',
+        outcome: '过了几个月胃口慢慢淡了下来，后来才赶紧补查调理，好在有惊无险。',
+        effects: { health: -16, happy: -4 },
+        memory: '忽略了喝水变多的变化，后来才补做老年检查',
+        tip: '年长宠物每年 1–2 次体检，往往能在它们还没有明显难受前把小问题稳住。',
+      },
+    ],
+  },
+  {
+    id: 'senior_cozy_years',
+    stage: 'senior',
+    species: 'both',
+    tag: '温暖岁月',
+    title: '最喜欢的日子，就是在家等那一声钥匙转动',
+    body: '耳朵不像年轻时那么灵了，但地板轻轻震一下，我还是第一个知道你回来了。',
+    choices: [
+      {
+        label: '摇着尾巴/竖起小耳朵，慢慢挪去门口迎你',
+        outcome: '门一开，你蹲下来紧紧抱了我好久，还悄悄把脸埋进我温热的脖子里。',
+        effects: { health: 4, happy: 12, bond: 16 },
+        memory: '哪怕年纪大了，每天依然坚持第一个迎在门口',
+      },
+      {
+        label: '趴在阳光垫子上抬头轻轻叫一声',
+        outcome: '你笑着脱下外套走到我旁边，轻轻揉着我泛白的脑袋，像十多年前一样。',
+        effects: { health: 6, happy: 10, bond: 14 },
+        memory: '在熟悉的阳光垫子上安稳享受被宠爱的晚年',
+      },
+    ],
+  },
+  {
+    id: 'senior_farewell',
+    stage: 'senior',
+    species: 'both',
+    tag: '温暖告别',
+    title: '今天外面阳光特别好，我有点困了',
+    body: '这辈子我吃过最香的饭，追过最亮的阳光，也被最喜欢的人类认真爱过。',
+    choices: [
+      {
+        label: '靠在熟悉的手心里，安心闭上眼睛',
+        outcome: '没有疼痛，没有害怕。这一生很短，但刚好够我把所有的爱都给了你。',
+        effects: { happy: 10, bond: 16 },
+        memory: '在一个暖洋洋的下午，被温柔地陪伴着安然睡去',
+      },
+      {
+        label: '在梦里变回两个月大，又朝你摇起尾巴',
+        outcome: '如果还有平行世界，下次我还想先冲到你脚边蹭一下裤脚。',
+        effects: { happy: 14, bond: 14 },
+        memory: '带着满满的爱奔向了没有病痛的草坪',
+      },
+    ],
+  },
+];
+
+
+/* --- src/engine.js --- */
+// Weighted birth roller & life simulation state machine for 毛孩子平行人生.
+
+
+const TOTAL_BREED_WEIGHT = BREEDS.reduce((sum, b) => sum + b.weight, 0);
+
+// 9 brisk turns: 2m -> 6m -> 1y -> 2y -> 4y -> 6y -> 8y -> 10y -> farewell
+const TURN_PLAN = [
+  { age: '2个月', ageYears: 0.2, stage: 'baby' },
+  { age: '6个月', ageYears: 0.5, stage: 'teen' },
+  { age: '1岁', ageYears: 1, stage: 'young' },
+  { age: '2岁', ageYears: 2, stage: 'prime' },
+  { age: '4岁', ageYears: 4, stage: 'prime' },
+  { age: '6岁', ageYears: 6, stage: 'prime' },
+  { age: '8岁', ageYears: 8, stage: 'prime' },
+  { age: '10岁', ageYears: 10, stage: 'senior' },
+  { age: '晚年', ageYears: 12, stage: 'senior', forceId: 'senior_farewell' },
+];
+
+function clamp(v, min = 0, max = 100) {
+  return Math.max(min, Math.min(max, Math.round(v)));
+}
+
+function pickWeighted(items, weightFn, rng = Math.random) {
+  const weights = items.map((it) => Math.max(0, weightFn(it)));
+  const total = weights.reduce((a, b) => a + b, 0);
+  if (total <= 0) return items[0];
+  let r = rng() * total;
+  for (let i = 0; i < items.length; i += 1) {
+    r -= weights[i];
+    if (r <= 0) return items[i];
+  }
+  return items[items.length - 1];
+}
+function getBreedProbability(breed) {
+  return ((breed.weight / TOTAL_BREED_WEIGHT) * 100).toFixed(1);
+}
+function rollBirth(rng = Math.random) {
+  const breed = pickWeighted(BREEDS, (b) => b.weight, rng);
+  const isStrayFriendly = breed.predispositions.includes('stray_tough');
+  const home = pickWeighted(
+    HOMES,
+    (h) => (isStrayFriendly ? h.weights.strayBreed : h.weights.default),
+    rng
+  );
+  return {
+    breed,
+    home,
+    probabilityPct: getBreedProbability(breed),
+  };
+}
+
+function isEventEligible(ev, state, stage) {
+  if (ev.stage !== stage) return false;
+  if (state.usedEventIds.has(ev.id)) return false;
+  if (ev.species !== 'both' && ev.species !== state.breed.species) return false;
+  if (ev.requireFlag && !state.flags.has(ev.requireFlag)) return false;
+  if (ev.requireNoFlag && state.flags.has(ev.requireNoFlag)) return false;
+  return true;
+}
+
+function isIllnessEvent(ev) {
+  return ev.category === 'health' && ev.stage === 'prime';
+}
+
+function pickEventForTurn(state, turn, rng = Math.random) {
+  if (turn.forceId) {
+    const forced = EVENTS.find((e) => e.id === turn.forceId);
+    if (forced) return forced;
+  }
+
+  let pool = EVENTS.filter((ev) => isEventEligible(ev, state, turn.stage));
+
+  // Senior stage: reserve senior_farewell strictly for the final turn.
+  if (turn.stage === 'senior' && !turn.forceId) {
+    pool = pool.filter((ev) => ev.id !== 'senior_farewell');
+  }
+
+  // Fallback gracefully if a rare combo drains stage pool
+  if (pool.length === 0) {
+    pool = EVENTS.filter(
+      (ev) =>
+        !state.usedEventIds.has(ev.id) &&
+        ev.id !== 'senior_farewell' &&
+        (ev.species === 'both' || ev.species === state.breed.species)
+    );
+  }
+
+  if (turn.stage === 'prime') {
+    const illnessPool = pool.filter(isIllnessEvent);
+    const dailyPool = pool.filter((ev) => !isIllnessEvent(ev));
+
+    // Organic, optional illness trigger — max 2 per run, weighted by breed & habit match
+    const canTriggerIllness = state.illnessCount < 2 && illnessPool.length > 0;
+    const matchedIllnesses = illnessPool.filter((ev) => {
+      const predMatch = !ev.predisposition || state.breed.predispositions.includes(ev.predisposition);
+      const habitMatch = Array.isArray(ev.preferFlag) && ev.preferFlag.some((f) => state.flags.has(f));
+      return predMatch || habitMatch;
+    });
+
+    let triggerChance = 0;
+    if (canTriggerIllness && matchedIllnesses.length > 0) {
+      triggerChance = state.illnessCount === 0 ? 0.14 : 0.04;
+      if (state.flags.has('dry_food_only') && state.breed.species === 'cat') triggerChance += 0.06;
+      if (state.flags.has('sofa_jumper') && state.breed.species === 'dog') triggerChance += 0.06;
+      if (state.flags.has('standing_beg') && state.breed.species === 'dog') triggerChance += 0.04;
+      if (state.flags.has('chubby')) triggerChance += 0.05;
+      if (state.flags.has('science_care')) triggerChance -= 0.04;
+      triggerChance = Math.max(0.05, Math.min(0.28, triggerChance));
+    }
+
+    if (canTriggerIllness && matchedIllnesses.length > 0 && rng() < triggerChance) {
+      return pickWeighted(
+        matchedIllnesses,
+        (ev) => {
+          let w = 10;
+          if (ev.predisposition && state.breed.predispositions.includes(ev.predisposition)) w += 18;
+          if (Array.isArray(ev.preferFlag) && ev.preferFlag.some((f) => state.flags.has(f))) w += 14;
+          return w;
+        },
+        rng
+      );
+    }
+
+    if (dailyPool.length > 0) {
+      return pickWeighted(
+        dailyPool,
+        (ev) => {
+          let w = 10;
+          if (Array.isArray(ev.preferBreed) && ev.preferBreed.includes(state.breed.id)) w += 16;
+          return w;
+        },
+        rng
+      );
+    }
+  }
+
+  // Baby / Teen / Young / Senior: natural everyday mix (mild routine care allowed)
+  return pickWeighted(
+    pool,
+    (ev) => {
+      let w = 10;
+      if (ev.requireFlag && state.flags.has(ev.requireFlag)) w += 12;
+      if (Array.isArray(ev.preferBreed) && ev.preferBreed.includes(state.breed.id)) w += 10;
+      if (ev.id === 'baby_vaccine' || ev.id === 'young_neuter') w = 9;
+      if (ev.id === 'senior_checkup') w = 8;
+      return w;
+    },
+    rng
+  );
+}
+
+function formatFinalLifespan(state, isEarly, rng) {
+  if (isEarly) {
+    return { years: Math.max(1, Math.round(state.currentTurnAgeYears)), label: `${state.age}` };
+  }
+  const [minY, maxY] = state.breed.baseLifespan;
+  let score = (state.stats.health - 60) * 0.055;
+  if (state.flags.has('neutered')) score += 0.7;
+  if (state.flags.has('science_care')) score += 0.6;
+  if (state.flags.has('good_drinker')) score += 0.5;
+  if (state.flags.has('vaccinated')) score += 0.4;
+  if (state.flags.has('stray')) score -= 2.2;
+  if (state.flags.has('chubby')) score -= 0.7;
+  if (state.stats.bond >= 80) score += 0.4;
+
+  const base = minY + (maxY - minY) * (0.35 + rng() * 0.55) + score;
+  const years = Math.max(8, Math.min(20, Math.round(base)));
+  const months = Math.floor(rng() * 11) + 1;
+  return { years, label: `${years} 岁 ${months} 个月` };
+}
+
+function buildEndingTitle(state, isEarly, lifespanYears) {
+  if (isEarly) return '遗憾短暂停留的平行人生';
+  if (state.illnessCount === 0 && state.stats.happy >= 85 && state.stats.bond >= 80) {
+    return '零病痛神仙毛孩子';
+  }
+  if (state.flags.has('rescued')) return '逆风翻盘的被爱小宝';
+  if (state.flags.has('chaos_maker') && state.stats.happy >= 80) return '拆家但被宠上天的喜剧之王';
+  if (state.flags.has('chubby')) return '圆润幸福的干饭大王';
+  if (lifespanYears >= 16) return '长寿满级 · 陪伴天花板';
+  if (state.stats.bond >= 88) return '双向奔赴的灵魂伴侣';
+  if (state.illnessCount >= 1) return '闯关成功 · 平安长大的小勇士';
+  return '被温柔爱过的一生';
+}
+
+function buildEndingTips(state) {
+  if (state.tips.length > 0) {
+    // Keep up to 3 most relevant unique tips collected during this life
+    return {
+      title: '这一世解锁的养宠小提醒',
+      items: state.tips.slice(-3),
+    };
+  }
+  if (state.breed.species === 'cat') {
+    return {
+      title: '养猫家庭可以记住的小事',
+      items: [
+        '这一世顺顺利利！日常让主子多喝水、定期体检，就能把很多小毛病挡在门外。',
+        '公猫如果出现反复蹲砂盆却没尿、一直叫唤，别犹豫立刻去医院。',
+        '家里猫砂盆数量建议 ≥ 猫数 + 1，环境变化时留一块熟悉的旧垫子帮它减压。',
+      ],
+    };
+  }
+  return {
+    title: '养狗家庭可以记住的小事',
+    items: [
+      '这一世平平安安！出门牵好绳、按期驱虫疫苗，是最划算的长寿秘诀。',
+      '巧克力、葡萄/葡萄干、木糖醇和洋葱对狗都有毒，餐桌零食一定要收好。',
+      '长腰或小型犬少跳高沙发、少长时间直立作揖，家里铺块防滑垫很护关节。',
+    ],
+  };
+}
+
+function buildShareText(summary) {
+  const highlights = summary.memories.slice(0, 3).map((m) => `· ${m.age}：${m.text}`).join('\n');
+  return [
+    `我在《毛孩子平行人生》随机投胎成了【${summary.breed.name}】（概率 ${summary.probabilityPct}%）`,
+    `开局：${summary.home.name}｜寿命：${summary.lifespanLabel}`,
+    `称号：「${summary.title}」（超过 ${summary.percentile}% 同类毛孩子）`,
+    highlights,
+    '你这一世会抽到哪只猫或狗？',
+  ].join('\n');
+}
+function createGame(birth, rng = Math.random) {
+  const { breed, home, probabilityPct } = birth;
+  const state = {
+    breed,
+    home,
+    probabilityPct,
+    turnIndex: 0,
+    age: TURN_PLAN[0].age,
+    currentTurnAgeYears: TURN_PLAN[0].ageYears,
+    stats: {
+      health: clamp(78 + (home.initialBonus.health || 0)),
+      happy: clamp(70 + (home.initialBonus.happy || 0)),
+      bond: clamp(58 + (home.initialBonus.bond || 0)),
+    },
+    lastDeltas: {},
+    flags: new Set(home.startFlags || []),
+    usedEventIds: new Set(),
+    illnessCount: 0,
+    memories: [],
+    tips: [],
+    currentEvent: null,
+    pendingOutcome: null,
+    summary: null,
+  };
+
+  function nextEvent() {
+    const turn = TURN_PLAN[state.turnIndex];
+    if (!turn) return finishLife(false);
+    state.age = turn.age;
+    state.currentTurnAgeYears = turn.ageYears;
+    state.pendingOutcome = null;
+    const ev = pickEventForTurn(state, turn, rng);
+    state.usedEventIds.add(ev.id);
+    if (isIllnessEvent(ev)) state.illnessCount += 1;
+    state.currentEvent = ev;
+    return getSnapshot();
+  }
+
+  function finishLife(isEarly) {
+    const { years, label } = formatFinalLifespan(state, isEarly, rng);
+    const percentile = isEarly
+      ? Math.max(8, Math.min(35, Math.round(years * 4)))
+      : Math.max(42, Math.min(99, Math.round(45 + (years - 9) * 5.2 + (state.stats.bond - 60) * 0.25)));
+    const title = buildEndingTitle(state, isEarly, years);
+    const body = isEarly
+      ? `这一世还没来得及看够四季，因为身体没扛住突发状况，生命停在了 ${label}。重来一世，避开那些危险的小插曲，陪我走更远吧。`
+      : `这一世我从${home.name}出发，经历了 ${state.memories.length} 个难忘片段，在满满的爱意里平安走过了 ${label}。`;
+
+    const summary = {
+      breed,
+      home,
+      probabilityPct,
+      isEarly,
+      lifespanYears: years,
+      lifespanLabel: label,
+      percentile,
+      title,
+      body,
+      illnessCount: state.illnessCount,
+      memories: state.memories.slice(0, 6),
+      tips: buildEndingTips(state),
+      stats: { ...state.stats },
+    };
+    summary.shareText = buildShareText(summary);
+    state.summary = summary;
+    state.currentEvent = null;
+    state.pendingOutcome = null;
+    return getSnapshot();
+  }
+
+  function choose(choiceIndex) {
+    if (!state.currentEvent || state.pendingOutcome) return getSnapshot();
+    const choice = state.currentEvent.choices[choiceIndex];
+    if (!choice) return getSnapshot();
+
+    const deltas = {};
+    for (const key of ['health', 'happy', 'bond']) {
+      const delta = choice.effects?.[key] || 0;
+      if (delta !== 0) {
+        const before = state.stats[key];
+        state.stats[key] = clamp(before + delta);
+        deltas[key] = state.stats[key] - before;
+      }
+    }
+    state.lastDeltas = deltas;
+
+    if (Array.isArray(choice.addFlags)) {
+      choice.addFlags.forEach((f) => state.flags.add(f));
+    }
+    if (Array.isArray(choice.removeFlags)) {
+      choice.removeFlags.forEach((f) => state.flags.delete(f));
+    }
+
+    const memText = choice.memory || state.currentEvent.title;
+    state.memories.push({
+      age: state.age,
+      text: memText,
+      isHealth: isIllnessEvent(state.currentEvent),
+    });
+
+    if (choice.tip && !state.tips.includes(choice.tip)) {
+      state.tips.push(choice.tip);
+    }
+
+    state.pendingOutcome = {
+      label: choice.label,
+      text: choice.outcome,
+      deltas,
+      tip: choice.tip || null,
+      fatal: state.stats.health <= 0,
+    };
+
+    return getSnapshot();
+  }
+
+  function advance() {
+    if (!state.pendingOutcome) return getSnapshot();
+    if (state.stats.health <= 0) {
+      return finishLife(true);
+    }
+    state.turnIndex += 1;
+    if (state.turnIndex >= TURN_PLAN.length) {
+      return finishLife(false);
+    }
+    return nextEvent();
+  }
+
+  function getSnapshot() {
+    return {
+      breed: state.breed,
+      home: state.home,
+      probabilityPct: state.probabilityPct,
+      age: state.age,
+      turnIndex: state.turnIndex,
+      totalTurns: TURN_PLAN.length,
+      stats: { ...state.stats },
+      lastDeltas: { ...state.lastDeltas },
+      illnessCount: state.illnessCount,
+      memories: state.memories.slice(),
+      currentEvent: state.currentEvent,
+      pendingOutcome: state.pendingOutcome,
+      summary: state.summary,
+      isHealthTurn: state.currentEvent ? isIllnessEvent(state.currentEvent) : false,
+    };
+  }
+
+  // Boot first turn immediately
+  nextEvent();
+
+  return { choose, advance, getSnapshot };
+}
+
+
+/* --- src/app.js --- */
+// Touch-friendly mobile-first UI for 毛孩子平行人生.
+
+
+const STORAGE_KEY = 'pet_parallel_life_dex_v1';
+const CHOICE_KEYS = ['A', 'B', 'C'];
+
+const els = {
+  topbar: document.getElementById('topbar'),
+  topbarAvatar: document.getElementById('topbar-avatar'),
+  topbarName: document.getElementById('topbar-name'),
+  topbarAge: document.getElementById('topbar-age'),
+  topbarHome: document.getElementById('topbar-home'),
+  collectionCount: document.getElementById('collection-count'),
+  btnCollection: document.getElementById('btn-collection'),
+  btnMute: document.getElementById('btn-mute'),
+  meters: document.getElementById('meters'),
+  viewport: document.getElementById('viewport'),
+  toast: document.getElementById('toast'),
+  sheetBackdrop: document.getElementById('sheet-backdrop'),
+  sheetSub: document.getElementById('sheet-sub'),
+  dexGrid: document.getElementById('dex-grid'),
+  btnCloseSheet: document.getElementById('btn-close-sheet'),
+};
+
+const ICON_SOUND_ON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`;
+const ICON_SOUND_OFF = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+const ICON_TIP = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg>`;
+const ICON_GRID = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`;
+
+// -------- Safe localStorage for Breed Collection --------
+function loadDex() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveDex(dex) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(dex));
+  } catch {
+    // Ignore storage errors inside restricted WebViews.
+  }
+}
+
+let dex = loadDex();
+
+function unlockBreed(breedId, lifespanYears = null) {
+  const prev = dex[breedId] || { unlocked: true, bestAge: 0, runs: 0 };
+  dex[breedId] = {
+    unlocked: true,
+    bestAge: lifespanYears ? Math.max(prev.bestAge || 0, lifespanYears) : prev.bestAge || 0,
+    runs: lifespanYears ? (prev.runs || 0) + 1 : prev.runs || 0,
+  };
+  saveDex(dex);
+  syncDexBadge();
+}
+
+function getUnlockedCount() {
+  return BREEDS.filter((b) => dex[b.id]?.unlocked).length;
+}
+
+function syncDexBadge() {
+  const txt = `${getUnlockedCount()}/${BREEDS.length}`;
+  els.collectionCount.textContent = txt;
+  const landingCount = document.getElementById('landing-dex-count');
+  if (landingCount) landingCount.textContent = txt;
+}
+
+// -------- Subtle Web Audio SFX --------
+let audioCtx = null;
+let muted = false;
+
+function playTone(freq, endFreq, dur, gain = 0.04, type = 'sine', delay = 0) {
+  if (muted) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    const t = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const vol = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t + dur);
+    vol.gain.setValueAtTime(0.0001, t);
+    vol.gain.linearRampToValueAtTime(gain, t + 0.01);
+    vol.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(vol);
+    vol.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  } catch {
+    // WebView may block audio quietly.
+  }
+}
+
+const sfx = {
+  tap: () => playTone(520, 380, 0.055, 0.04, 'triangle'),
+  tick: () => playTone(680, 620, 0.026, 0.02, 'triangle'),
+  reveal: () => {
+    playTone(392, 0, 0.08, 0.04, 'sine', 0);
+    playTone(523.25, 0, 0.14, 0.045, 'sine', 0.06);
+  },
+  endGood: () => {
+    playTone(523.25, 0, 0.1, 0.045, 'triangle', 0);
+    playTone(659.25, 0, 0.1, 0.045, 'triangle', 0.09);
+    playTone(783.99, 0, 0.22, 0.05, 'triangle', 0.18);
+  },
+  endEarly: () => {
+    playTone(311, 233, 0.22, 0.035, 'sine', 0);
+    playTone(233, 196, 0.28, 0.035, 'sine', 0.16);
+  },
+};
+
+function syncMuteButtons() {
+  const icon = muted ? ICON_SOUND_OFF : ICON_SOUND_ON;
+  els.btnMute.innerHTML = icon;
+  els.btnMute.setAttribute('aria-pressed', String(muted));
+  const landingMute = document.getElementById('landing-btn-mute');
+  if (landingMute) {
+    landingMute.innerHTML = icon;
+    landingMute.setAttribute('aria-pressed', String(muted));
+  }
+}
+
+// -------- Helpers --------
+let toastTimer = null;
+function showToast(msg) {
+  els.toast.textContent = msg;
+  els.toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    els.toast.hidden = true;
+  }, 2100);
+}
+
+function esc(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function formatDelta(val) {
+  return val > 0 ? `+${val}` : `${val}`;
+}
+
+function renderDeltaPills(deltas) {
+  const labels = { health: '健康', happy: '开心', bond: '羁绊' };
+  const items = Object.entries(deltas || {})
+    .filter(([, v]) => v !== 0)
+    .map(([k, v]) => {
+      const cls = v > 0 ? 'soft-pill soft-pill--sage' : 'soft-pill soft-pill--rose';
+      return `<span class="${cls}">${labels[k]} ${formatDelta(v)}</span>`;
+    })
+    .join('');
+  return items ? `<div class="delta-row">${items}</div>` : '';
+}
+
+function renderMeters(stats, deltas = {}) {
+  const defs = [
+    { key: 'health', label: '健康' },
+    { key: 'happy', label: '开心' },
+    { key: 'bond', label: '羁绊' },
+  ];
+  els.meters.innerHTML = defs
+    .map((m) => {
+      const val = stats[m.key] ?? 0;
+      const d = deltas[m.key] || 0;
+      const fillClass =
+        m.key === 'health' && val <= 35 ? 'meter__fill meter__fill--health-low' : `meter__fill meter__fill--${m.key}`;
+      const deltaHtml =
+        d !== 0
+          ? `<span class="meter__delta ${d > 0 ? 'meter__delta--up' : 'meter__delta--down'}">${formatDelta(d)}</span>`
+          : '';
+      return `
+        <div class="meter">
+          <div class="meter__top">
+            <span class="meter__label">${m.label}</span>
+            <span class="meter__val">${val}</span>
+          </div>
+          <div class="meter__track">
+            <div class="${fillClass}" style="width:${val}%"></div>
+          </div>
+          ${deltaHtml}
+        </div>
+      `;
+    })
+    .join('');
+}
+
+// -------- App Screens --------
+let currentBirth = null;
+let game = null;
+let rouletteTimer = null;
+
+function stopRoulette() {
+  if (rouletteTimer) {
+    clearInterval(rouletteTimer);
+    rouletteTimer = null;
+  }
+}
+
+function renderLanding() {
+  stopRoulette();
+  els.topbar.hidden = true;
+  els.viewport.classList.add('viewport--centered');
+
+  const sampleCat = BREEDS.find((b) => b.id === 'orange_cat');
+  const sampleDog = BREEDS.find((b) => b.id === 'corgi');
+  const sampleCat2 = BREEDS.find((b) => b.id === 'ragdoll');
+
+  els.viewport.innerHTML = `
+    <div class="landing fade-up">
+      <div class="landing__top-bar">
+        <button type="button" class="icon-chip" data-action="open-dex">
+          ${ICON_GRID}
+          <span id="landing-dex-count">${getUnlockedCount()}/${BREEDS.length}</span>
+        </button>
+        <button type="button" class="icon-btn" id="landing-btn-mute" data-action="toggle-mute" aria-label="开关音效" aria-pressed="${muted}">
+          ${muted ? ICON_SOUND_OFF : ICON_SOUND_ON}
+        </button>
+      </div>
+      <div class="landing__preview-pair">
+        <div class="preview-bubble preview-bubble--sm">${renderBreedSvg(sampleCat)}</div>
+        <div class="preview-bubble">${renderBreedSvg(sampleDog)}</div>
+        <div class="preview-bubble preview-bubble--sm">${renderBreedSvg(sampleCat2)}</div>
+      </div>
+      <h1 class="landing__title">毛孩子平行人生</h1>
+      <p class="landing__sub">随机投胎成一只常见的猫或狗，用它的视角过完这一辈子，看看你能活到几岁。</p>
+      <div class="landing__meta-row">
+        <span class="soft-pill soft-pill--accent">12 种常见猫狗</span>
+        <span class="soft-pill">日常整活 · 暖心治愈</span>
+        <span class="soft-pill">约 1 分钟一世</span>
+      </div>
+      <button type="button" class="btn-primary" data-action="roll-birth">
+        <span>随机投胎，开始体验</span>
+      </button>
+      <p class="disclaimer-note">虚构互动剧情 · 穿插的养宠小知识仅供日常科普</p>
+    </div>
+  `;
+}
+
+function renderBirthScreen(animate = true) {
+  stopRoulette();
+  els.topbar.hidden = true;
+  els.viewport.classList.add('viewport--centered');
+
+  currentBirth = rollBirth();
+  const { breed, home, probabilityPct } = currentBirth;
+
+  els.viewport.innerHTML = `
+    <div class="birth-card fade-up">
+      <div class="birth-prob" id="birth-prob">本世投胎中…</div>
+      <div class="birth-portrait is-rolling" id="birth-portrait">${renderBreedSvg(breed)}</div>
+      <h2 class="birth-title" id="birth-title">${esc(breed.name)}</h2>
+      <p class="birth-tagline" id="birth-tagline">${esc(breed.tagline)}</p>
+      <div class="trait-row" id="birth-traits">
+        ${breed.traits.map((t) => `<span class="soft-pill">${esc(t)}</span>`).join('')}
+      </div>
+      <div class="home-box" id="birth-home">
+        <div class="home-box__top">
+          <span>开局环境：${esc(home.name)}</span>
+          <span class="soft-pill ${home.stray ? 'soft-pill--amber' : 'soft-pill--sage'}" style="padding:2px 8px;font-size:10.5px;">${home.stray ? '困难开局' : '有家真好'}</span>
+        </div>
+        <p class="home-box__desc">${esc(home.desc)}</p>
+      </div>
+      <div class="btn-pair">
+        <button type="button" class="btn-secondary" data-action="roll-birth">换一世重抽</button>
+        <button type="button" class="btn-primary" id="btn-start-life" data-action="start-life">就这辈子，出发！</button>
+      </div>
+    </div>
+  `;
+
+  if (!animate) {
+    document.getElementById('birth-prob').textContent = `本世概率 ${probabilityPct}%`;
+    document.getElementById('birth-portrait').classList.remove('is-rolling');
+    unlockBreed(breed.id);
+    return;
+  }
+
+  let tick = 0;
+  const maxTicks = 8;
+  const portraitEl = document.getElementById('birth-portrait');
+  const titleEl = document.getElementById('birth-title');
+  const probEl = document.getElementById('birth-prob');
+
+  rouletteTimer = setInterval(() => {
+    if (tick >= maxTicks) {
+      stopRoulette();
+      portraitEl.innerHTML = renderBreedSvg(breed);
+      portraitEl.classList.remove('is-rolling');
+      titleEl.textContent = breed.name;
+      probEl.textContent = `本世概率 ${probabilityPct}% · ${breed.speciesLabel}`;
+      unlockBreed(breed.id);
+      sfx.reveal();
+      return;
+    }
+    const fake = BREEDS[(tick * 3 + Math.floor(Math.random() * 5)) % BREEDS.length];
+    portraitEl.innerHTML = renderBreedSvg(fake);
+    titleEl.textContent = fake.name;
+    probEl.textContent = `本世概率 ${getBreedProbability(fake)}%`;
+    sfx.tick();
+    tick += 1;
+  }, 65);
+}
+
+function renderLifeView(snap) {
+  stopRoulette();
+  els.topbar.hidden = false;
+  els.viewport.classList.remove('viewport--centered');
+
+  els.topbarAvatar.innerHTML = renderBreedSvg(snap.breed);
+  els.topbarName.textContent = `我 · ${snap.breed.name}`;
+  els.topbarAge.textContent = snap.age;
+  els.topbarHome.textContent = snap.home.shortName;
+  syncDexBadge();
+  renderMeters(snap.stats, snap.pendingOutcome ? snap.lastDeltas : {});
+
+  const recentMemories = snap.pendingOutcome ? snap.memories.slice(-4, -1) : snap.memories.slice(-4);
+  const memoriesHtml = recentMemories.length
+    ? `<div class="history-feed">
+         ${recentMemories
+           .map(
+             (m) => `
+           <div class="memory-item ${m.isHealth ? 'memory-item--health' : ''}">
+             <span class="memory-item__age">${esc(m.age)}</span>
+             <span class="memory-item__text">${esc(m.text)}</span>
+           </div>`
+           )
+           .join('')}
+       </div>`
+    : '';
+
+  const ev = snap.currentEvent;
+  const isHealth = snap.isHealthTurn;
+
+  let actionArea = '';
+  if (snap.pendingOutcome) {
+    const o = snap.pendingOutcome;
+    const tipHtml = o.tip
+      ? `<div class="tip-box"><span class="tip-box__icon">${ICON_TIP}</span><span><strong>小知识：</strong>${esc(o.tip)}</span></div>`
+      : '';
+    const ctaText = o.fatal
+      ? '查看这一世的结局'
+      : snap.turnIndex >= snap.totalTurns - 1
+      ? '翻开这一世的档案'
+      : '继续长大 →';
+    actionArea = `
+      <div class="outcome-card fade-up">
+        <p class="outcome-text">${esc(o.text)}</p>
+        ${renderDeltaPills(o.deltas)}
+        ${tipHtml}
+        <button type="button" class="btn-primary" data-action="advance">${ctaText}</button>
+      </div>
+    `;
+  } else {
+    actionArea = `
+      <div class="choices fade-up">
+        ${ev.choices
+          .map(
+            (c, idx) => `
+          <button type="button" class="choice-btn" data-action="choose" data-index="${idx}">
+            <span class="choice-btn__dot">${CHOICE_KEYS[idx] || idx + 1}</span>
+            <span class="choice-btn__label">${esc(c.label)}</span>
+          </button>`
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  els.viewport.innerHTML = `
+    ${memoriesHtml}
+    <article class="event-card ${isHealth ? 'event-card--health' : ''} fade-up">
+      <div class="event-card__head">
+        <span class="event-age">${esc(snap.age)} · 第 ${snap.turnIndex + 1}/${snap.totalTurns} 幕</span>
+        <span class="event-tag ${isHealth ? 'event-tag--health' : ''}">${esc(ev.tag)}</span>
+      </div>
+      <h2 class="event-title">${esc(ev.title)}</h2>
+      <p class="event-body">${esc(ev.body)}</p>
+    </article>
+    ${actionArea}
+  `;
+
+  els.viewport.scrollTop = els.viewport.scrollHeight;
+}
+
+function renderSummaryView(snap) {
+  const s = snap.summary;
+  unlockBreed(s.breed.id, s.lifespanYears);
+
+  els.topbar.hidden = false;
+  els.viewport.classList.remove('viewport--centered');
+  els.topbarAvatar.innerHTML = renderBreedSvg(s.breed);
+  els.topbarName.textContent = `我 · ${s.breed.name}`;
+  els.topbarAge.textContent = s.lifespanLabel;
+  els.topbarHome.textContent = s.home.shortName;
+  renderMeters(s.stats, {});
+
+  if (s.isEarly) sfx.endEarly();
+  else sfx.endGood();
+
+  const memoriesHtml = s.memories
+    .map(
+      (m) => `
+      <div class="memory-item ${m.isHealth ? 'memory-item--health' : ''}">
+        <span class="memory-item__age">${esc(m.age)}</span>
+        <span class="memory-item__text">${esc(m.text)}</span>
+      </div>`
+    )
+    .join('');
+
+  const tipsHtml = s.tips.items.map((t) => `<li>${esc(t)}</li>`).join('');
+
+  els.viewport.innerHTML = `
+    <div class="summary-hero ${s.isEarly ? 'summary-hero--early' : ''} fade-up">
+      <div class="summary-avatar">${renderBreedSvg(s.breed)}</div>
+      <span class="soft-pill ${s.isEarly ? 'soft-pill--rose' : 'soft-pill--accent'}">${esc(s.title)}</span>
+      <div class="summary-lifespan">${esc(s.lifespanLabel)}</div>
+      <span class="soft-pill soft-pill--sage">超过了 ${s.percentile}% 的同类毛孩子</span>
+      <p class="summary-body">${esc(s.body)}</p>
+    </div>
+
+    <div class="summary-section fade-up">
+      <h3 class="summary-section__title">
+        <span>这一世的名场面</span>
+        <span class="soft-pill" style="padding:2px 8px;font-size:10.5px;">图鉴 ${getUnlockedCount()}/${BREEDS.length}</span>
+      </h3>
+      <div class="history-feed">${memoriesHtml}</div>
+    </div>
+
+    <div class="summary-tips fade-up">
+      <div class="summary-tips__title">${esc(s.tips.title)}</div>
+      <ul class="summary-tips__list">${tipsHtml}</ul>
+    </div>
+
+    <div class="summary-actions fade-up">
+      <button type="button" class="btn-primary" data-action="copy-share">复制战绩发评论区</button>
+      <button type="button" class="btn-secondary" data-action="roll-birth">投胎下一世（收集新图鉴）</button>
+    </div>
+    <p class="disclaimer-note">虚构互动剧情 · 养宠小知识参考常见小动物护理常识</p>
+  `;
+
+  els.viewport.scrollTop = 0;
+}
+
+// -------- Collection Sheet --------
+function openDex() {
+  const unlocked = getUnlockedCount();
+  els.sheetSub.textContent = `已解锁 ${unlocked} / ${BREEDS.length} 个常见猫狗品种`;
+  els.dexGrid.innerHTML = BREEDS.map((b) => {
+    const info = dex[b.id];
+    const isOpen = Boolean(info?.unlocked);
+    const meta = isOpen
+      ? info.bestAge
+        ? `最长 ${info.bestAge} 岁`
+        : `概率 ${getBreedProbability(b)}%`
+      : '未解锁';
+    return `
+      <div class="dex-card ${isOpen ? '' : 'dex-card--locked'}">
+        <div class="dex-card__pic">${renderBreedSvg(b)}</div>
+        <div class="dex-card__name">${isOpen ? esc(b.shortName) : '???'}</div>
+        <div class="dex-card__meta">${esc(meta)}</div>
+      </div>
+    `;
+  }).join('');
+  els.sheetBackdrop.hidden = false;
+}
+
+function closeDex() {
+  els.sheetBackdrop.hidden = true;
+}
+
+// -------- Share Clipboard Fallback --------
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast('已复制战绩，快去评论区晒一世！');
+      return;
+    }
+  } catch {
+    // Fallback below
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('已复制战绩，快去评论区晒一世！');
+  } catch {
+    showToast('当前环境不支持自动复制，可以直接截图分享哦');
+  }
+}
+
+// -------- Event Delegation --------
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+
+  if (action === 'toggle-mute') {
+    muted = !muted;
+    syncMuteButtons();
+    if (!muted) sfx.tap();
+    return;
+  }
+
+  if (action === 'open-dex') {
+    sfx.tap();
+    openDex();
+    return;
+  }
+
+  if (action === 'roll-birth') {
+    sfx.tap();
+    renderBirthScreen(true);
+    return;
+  }
+
+  if (action === 'start-life') {
+    if (rouletteTimer) {
+      stopRoulette();
+      unlockBreed(currentBirth.breed.id);
+    }
+    sfx.tap();
+    game = createGame(currentBirth);
+    renderLifeView(game.getSnapshot());
+    return;
+  }
+
+  if (action === 'choose') {
+    const idx = Number(btn.dataset.index);
+    sfx.tap();
+    const snap = game.choose(idx);
+    renderLifeView(snap);
+    return;
+  }
+
+  if (action === 'advance') {
+    sfx.tap();
+    const snap = game.advance();
+    if (snap.summary) renderSummaryView(snap);
+    else renderLifeView(snap);
+    return;
+  }
+
+  if (action === 'copy-share') {
+    sfx.tap();
+    const snap = game?.getSnapshot();
+    if (snap?.summary?.shareText) {
+      copyText(snap.summary.shareText);
+    }
+  }
+});
+
+els.btnCollection.addEventListener('click', () => {
+  sfx.tap();
+  openDex();
+});
+
+els.btnCloseSheet.addEventListener('click', () => {
+  sfx.tap();
+  closeDex();
+});
+
+els.sheetBackdrop.addEventListener('click', (e) => {
+  if (e.target === els.sheetBackdrop) closeDex();
+});
+
+els.btnMute.addEventListener('click', () => {
+  muted = !muted;
+  syncMuteButtons();
+  if (!muted) sfx.tap();
+});
+
+// Boot
+syncMuteButtons();
+syncDexBadge();
+renderLanding();
+
+})();</script>
+</body>
+</html>
