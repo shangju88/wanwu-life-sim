@@ -4,7 +4,7 @@ import { SPECIES, renderSpeciesSvg } from './data/species.js';
 import { createGame, getSpeciesProbability, rollBirth } from './engine.js';
 
 const RUN_COUNT_KEY = 'all_creatures_run_count_v1';
-const CHOICE_KEYS = ['A', 'B', 'C'];
+const CHOICE_KEYS = ['A', 'B', 'C', 'D'];
 
 const els = {
   app: document.getElementById('app'),

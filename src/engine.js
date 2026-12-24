@@ -95,12 +95,11 @@ export function rollBirth(rng = Math.random) {
 }
 
 function getResolvedChoices(ev, species) {
-  const base = Array.isArray(ev.choices) ? ev.choices.slice() : [];
+  const base = Array.isArray(ev.choices) ? ev.choices.slice(0, 4) : [];
   const exclusive = ev.speciesChoices?.[species.id];
-  if (!exclusive) return base.slice(0, 3);
-  // Keep up to 2 base options plus the species-exclusive signature option (max 3 total).
-  if (base.length >= 3) {
-    return [base[0], base[1], { ...exclusive, isExclusive: true }];
+  if (!exclusive) return base;
+  if (base.length >= 4) {
+    return [base[0], base[1], base[2], { ...exclusive, isExclusive: true }];
   }
   return [...base, { ...exclusive, isExclusive: true }];
 }

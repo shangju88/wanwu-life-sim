@@ -34,6 +34,7 @@ git worktree add ../animal-life-sim-v02 v0.2-pets-12breeds
 当前归档：
 - `v0.2-pets-12breeds`：`releases/v0.2-pets-12breeds.html`（12 品种猫狗版《毛孩子平行人生》）
 - `v0.3-all-creatures-22species`：`releases/v0.3-all-creatures-22species.html`（22 物种版《万物平行人生》）
+- `v0.4-abcd-all-events`：`releases/v0.4-abcd-all-events.html`（全量 92 事件升级完整 ABCD 四选项与物种专属动作）
 
 ## 重新打包
 

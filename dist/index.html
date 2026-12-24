@@ -821,7 +821,7 @@ button:focus-visible {
 .choices {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .choice-btn {
@@ -830,7 +830,7 @@ button:focus-visible {
   background: var(--card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 13px 13px;
+  padding: 11px 12px;
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -1814,6 +1814,7 @@ const EVENTS = [
       { label: '钻进沙发底，暗中观察三天', outcome: '我缩在角落里瞪大眼睛看了一晚上，直到对方放下碗退开三步，才偷偷跑出来舔了一口。', effects: { health: 2, happy: -2, bond: 4 }, addFlags: ['shy'], memory: '刚到新家先在沙发底蹲了半天观察局势' },
       { label: '晃着小尾巴直接凑上去嗅裤脚', outcome: '这一嗅直接把人类萌化了，当天晚上我就喜提了全场最软的小窝。', effects: { happy: 10, bond: 12 }, addFlags: ['social'], memory: '见面第一天就用嗅裤脚征服了新家' },
       { label: '先找到饭碗舔两口，吃饱再谈感情', outcome: '人类笑得不行，直呼「这娃一看就很好养活」，马上又给添了勺小加餐。', effects: { health: 6, happy: 8, bond: 8 }, memory: '到家第一件事是精准锁定饭碗干饭' },
+      { label: '蹲在门口装雕塑，用大眼睛进行全场审查', outcome: '我高冷审视了五分钟才勉为其难走过去，人类感动得像通过了面试。', effects: { happy: 6, bond: 10 }, memory: '刚到新家先高冷面试新铲屎官' },
     ],
     speciesChoices: {
       ragdoll: { badge: '布偶专属', label: '就地翻出软乎乎肚皮求抱抱', outcome: '仙女猫直接把人看愣了，当晚全家人排队抢着吸毛。', effects: { happy: 12, bond: 14 }, memory: '见面就翻肚皮求抱，一秒拿下全家偏爱' },
@@ -1831,7 +1832,12 @@ const EVENTS = [
     choices: [
       { label: '壮着胆子走过去蹭一下手', outcome: '她吓了一跳，然后转身买了一小盒无盐鸡肉，还掏出手机给朋友发消息说捡到小可爱了。', effects: { health: 8, happy: 10, bond: 18 }, addFlags: ['indoor', 'rescued'], removeFlags: ['stray'], memory: '雨夜在便利店门口求贴贴，被好心人带回家' },
       { label: '先缩进纸箱躲雨，等天晴再说', outcome: '熬到雨停浑身湿漉漉的，好在小区阿姨每天都会来投喂一顿。', effects: { health: -6, happy: -4, bond: 6 }, addFlags: ['street_smart'], memory: '在旧纸箱里扛过了人生第一场大雨' },
+      { label: '隔着玻璃门喵喵/汪汪求助，等她主动过来', outcome: '清亮的小叫声瞬间击中路人软肋，她拿伞遮着我一步步带我去避雨。', effects: { health: 4, happy: 8, bond: 14 }, addFlags: ['indoor', 'rescued'], removeFlags: ['stray'], memory: '隔着便利店玻璃求助，成功等来属于自己的伞' },
+      { label: '绕到店后避风处观察，等关门后再找落脚点', outcome: '稳稳避开积水和车流，第二天早上遇到常来巡查的救助志愿者。', effects: { health: 2, happy: 2, bond: 10 }, addFlags: ['street_smart'], memory: '雨夜机警避开积水，成功熬到救助支援' },
     ],
+    speciesChoices: {
+      lihua_cat: { badge: '狸花专属', label: '先敏捷巡查屋檐退路，再挑最靠谱的人类靠近', outcome: '既有江湖警惕性又懂把握机会，被爱猫阿姨直接接回家封为镇宅小虎。', effects: { health: 6, happy: 12, bond: 16 }, addFlags: ['indoor', 'rescued'], removeFlags: ['stray'], memory: '江湖小狸花审时度势，精准选中新家' },
+    },
   },
   {
     id: 'baby_vaccine',
@@ -1844,6 +1850,8 @@ const EVENTS = [
     choices: [
       { label: '配合打完疫苗和驱虫，回家讨罐头', outcome: '刚叫了一声「嗷」，针就已经打完了！回家立刻多吃了一勺好吃的。', effects: { health: 12, happy: -2, bond: 6 }, addFlags: ['vaccinated'], memory: '老老实实打完幼年疫苗，顺便骗到一顿加餐', tip: '幼犬幼猫按期完成核心疫苗和体内外驱虫，能挡掉细小、猫瘟等高风险传染病。' },
       { label: '缩进主人怀里发抖，但也乖乖打完了', outcome: '虽然耳朵压成了飞机耳，但人类一直抱着我哄到打完，安心指数悄悄涨了。', effects: { health: 10, happy: 2, bond: 10 }, addFlags: ['vaccinated'], memory: '窝在怀里打完了人生第一针', tip: '刚打完疫苗 7 天内尽量别洗澡、少去草丛或和其他不明健康状况的毛孩子扎堆。' },
+      { label: '先疯狂和医生示好分散注意，趁机打完针', outcome: '光顾着舔医生手背了，针头拔出来我才反应过来：这就完事啦？', effects: { health: 12, happy: 8, bond: 10 }, addFlags: ['vaccinated'], memory: '靠社牛技能蒙混过关，无痛完成第一针' },
+      { label: '对着体检台上的听诊器好奇闻个不停', outcome: '一不留神就顺顺当当打完疫苗，还收获了一枚「勇敢小宝宝」贴纸。', effects: { health: 12, happy: 6, bond: 8 }, addFlags: ['vaccinated'], memory: '研究听诊器走神，喜提勇敢宝宝贴纸' },
     ],
   },
   {
@@ -1857,7 +1865,13 @@ const EVENTS = [
     choices: [
       { label: '当场刨两下，一秒学会定点上厕所', outcome: '人类激动得好像我刚考上了重点大学，马上掏出手机录了三十秒视频。', effects: { happy: 6, bond: 10 }, memory: '一秒学会用猫砂盆，被夸成天才小猫' },
       { label: '先在沙子里打个滚，当成游乐场', outcome: '滚成一只小灰猫后人类笑哭了，给我擦完小爪子，后来也顺利学会啦。', effects: { happy: 10, bond: 6 }, memory: '把猫砂盆当成沙滩滚了一身灰' },
+      { label: '刨出半盆沙铺满地板，顺手藏起小玩具', outcome: '自制客厅沙漠景观完工！人类一边扫沙一边念叨「你真是建筑系毕业的」。', effects: { happy: 14, bond: 2 }, memory: '把猫砂刨出半盆当沙漠寻宝乐园' },
+      { label: '认真埋完之后还对着盆沿疯狂空刨三分钟', outcome: '仪式感必须做到满分，旁边地板都被我擦出了镜面效果！', effects: { happy: 10, bond: 8 }, memory: '上完厕所执着空刨盆沿三分钟，仪式感拉满' },
     ],
+    speciesChoices: {
+      lihua_cat: { badge: '狸花专属', label: '嫌弃地踩在盆沿四脚腾空拉完，洁癖又精准', outcome: '高难度体操动作惊呆全家——一粒沙没沾爪，直接封神喵界平衡大师！', effects: { happy: 12, bond: 12 }, memory: '踩着猫砂盆沿完成体操级无尘如厕' },
+      british_silver: { badge: '银渐层专属', label: '蹲得太久差点在猫砂盆里打起瞌睡', outcome: '圆滚滚的背影稳如泰山，出来后又继续摊平休息。', effects: { happy: 10, bond: 8 }, memory: '用猫砂盆都能顺便小憩三秒' },
+    },
   },
   {
     id: 'baby_dog_slippers',
@@ -1870,7 +1884,13 @@ const EVENTS = [
     choices: [
       { label: '抱起来一顿猛啃，边边咬出花边', outcome: '人类下班看见光荣阵亡的拖鞋，叹着气给我换了耐咬的磨牙玩具。', effects: { happy: 12, bond: -2 }, addFlags: ['chewer'], memory: '换牙期啃光了家里第一只海绵拖鞋' },
       { label: '乖乖叼走角落里的橡胶小骨头', outcome: '换来一颗香喷喷的小零食和五分钟疯狂摸头，这买卖太值了！', effects: { happy: 8, bond: 10 }, memory: '忍住了拖鞋诱惑，喜提小零食夸奖' },
+      { label: '把两只拖鞋分别藏到床底和阳台', outcome: '人类第二天出门找了十分钟鞋，最后顺着我得意的眼神破案。', effects: { happy: 14, bond: 4 }, memory: '把人类拖鞋分两处藏成寻宝游戏' },
+      { label: '把拖鞋当枕头枕着打呼噜，主打深情陪伴', outcome: '人类当场拍了十张照片发家庭群，这双鞋光荣升职成我的专属枕头。', effects: { happy: 10, bond: 12 }, memory: '枕着拖鞋香香睡觉，靠深情保住拖鞋性命' },
     ],
+    speciesChoices: {
+      golden_retriever: { badge: '金毛专属', label: '叼起拖鞋不咬坏，稳稳送到人类脚边献宝', outcome: '还自带水汪汪眼神杀，直接晋升「家里最贴心小棉袄」。', effects: { happy: 12, bond: 14 }, memory: '把拖鞋完好无损叼回脚边，暖翻人类' },
+      husky: { badge: '二哈专属', label: '把拖鞋叼进水碗里泡了个「豪华SPA」', outcome: '等人类伸脚一踩，一声哀嚎响彻客厅。', effects: { happy: 16, bond: -2 }, memory: '把拖鞋按进水碗泡澡，制造惊悚清晨' },
+    },
   },
   {
     id: 'teen_cat_parkour',
@@ -1883,6 +1903,7 @@ const EVENTS = [
       { label: '全屋折返跑酷，顺便从床头一跃而过', outcome: '床上的两脚兽迷迷糊糊坐起来说了句「祖宗求睡」，而我已经在门框顶上优雅舔毛。', effects: { happy: 14, bond: -3 }, memory: '凌晨三点开启全屋漂移跑酷模式' },
       { label: '叼着毛绒球塞到人类枕头边', outcome: '人类一早醒来枕头旁边多了一只湿漉漉的小老鼠，又好气又好笑。', effects: { happy: 8, bond: 8 }, memory: '半夜给人类枕头边献上「猎物」毛绒球' },
       { label: '对着空白墙角猛盯十秒，营造神秘氛围', outcome: '人类顺着我的眼神看过去吓得拉亮台灯，我满意地打了个哈欠钻回窝睡觉。', effects: { happy: 12, bond: 4 }, memory: '半夜盯空白墙角成功吓醒人类' },
+      { label: '一脚踩在人类脸上精准唤醒服务', outcome: '「干嘛？」「没事，确认一下你还在不在。」然后优雅转身继续跑。', effects: { happy: 14, bond: 6 }, memory: '凌晨三点精准踩脸确认人类呼吸正常' },
     ],
     speciesChoices: {
       orange_cat: { badge: '胖橘专属', label: '冲进厨房研究米袋子怎么拆', outcome: '三更半夜传出「哗啦」一声，被当场抓获嘴角还沾着猫粮碎。', effects: { happy: 14, health: -2, bond: 2 }, memory: '凌晨三点摸黑撬粮仓被抓现行' },
@@ -1899,7 +1920,13 @@ const EVENTS = [
     choices: [
       { label: '尾巴炸成鸡毛掸子，跳上餐桌督战', outcome: '我在高处盯了它二十分钟，确认它不敢飞之后宣布本喵赢了。', effects: { happy: 4, bond: 4 }, memory: '站在餐桌制高点成功吓退扫地机器人' },
       { label: '试探性拍一巴掌，结果它转头朝我冲来', outcome: '吓得我原地垂直起跳一米高，连夜把它列为终身头号宿敌。', effects: { happy: 8, health: -1 }, memory: '一巴掌拍醒扫地机器人，吓到原地起飞' },
+      { label: '胆大包天直接跳上去，搭顺风车巡逻全屋', outcome: '稳稳站在移动圆盘上俯瞰客厅，宛如巡视江山的小陛下！', effects: { happy: 16, bond: 10 }, memory: '站在扫地机器人上霸气巡逻全屋' },
+      { label: '直接用爪子按住它顶上的按钮强行关机', outcome: '屋里瞬间安静了，人类目瞪口呆：「你竟然还会找开关？」', effects: { happy: 14, bond: 12 }, memory: '一爪精准按停扫地机器人，智商震惊人类' },
     ],
+    speciesChoices: {
+      lihua_cat: { badge: '狸花专属', label: '俯低身子一路尾随，把它逼回充电座', outcome: '全程贴地潜行压迫感拉满，成功捍卫家里的食物链顶端地位。', effects: { happy: 16, bond: 8 }, memory: '潜行尾随把扫地机器人一路逼回充电座' },
+      ragdoll: { badge: '布偶专属', label: '懒得跑了，一屁股挡在前面逼它绕道走', outcome: '仙女猫靠颜值与体重成功改变家庭清洁路线。', effects: { happy: 12, bond: 8 }, memory: '淡定躺平逼得扫地机器人连夜改路线' },
+    },
   },
   {
     id: 'teen_dog_bath',
@@ -1912,6 +1939,7 @@ const EVENTS = [
       { label: '瞬间变身液体，死死扒住门框不进去', outcome: '经过三分钟拉锯战还是被洗成了香喷喷的小蒲公英，吹干后气鼓鼓甩了人类一脸水。', effects: { happy: -2, bond: 6 }, memory: '洗澡前死扒门框，洗完甩了人类一脸水' },
       { label: '一脸委屈乖乖任洗，洗完疯狂在沙发蹭干', outcome: '洗完那一刻全身轻盈得像只小绵羊，在客厅里狂奔了足足五圈。', effects: { happy: 10, bond: 10 }, memory: '委屈巴巴洗完澡，香喷喷满屋狂奔' },
       { label: '假装顺从走进浴室，趁机叼走香皂跑路', outcome: '屋里上演了一出「香皂追逐战」，我笑得耳朵都在飞。', effects: { happy: 14, bond: 4 }, memory: '浴室逃生顺走香皂，笑翻全家' },
+      { label: '全身湿透后立刻在浴室原地开启高速「甩水陀螺」', outcome: '人类举着毛巾躲都躲不开，浴室秒变热带雨林。', effects: { happy: 16, bond: 2 }, memory: '洗完澡高速甩水，把浴室变成热带雨林' },
     ],
     speciesChoices: {
       husky: { badge: '二哈专属', label: '在浴室发出杀猪般嚎叫，引来邻居敲门', outcome: '实际上水还没淋到身上！人类尴尬地解释「真没打狗」。', effects: { happy: 14, bond: 2 }, memory: '水还没沾身先嚎到邻居敲门关怀' },
@@ -1929,7 +1957,12 @@ const EVENTS = [
     choices: [
       { label: '把纸巾全部撕成雪花铺满客厅', outcome: '门一开我就立刻歪头装无辜，人类举着手机气笑了，最后发了一条爆款朋友圈。', effects: { happy: 16, bond: -2 }, addFlags: ['chaos_maker'], memory: '把一卷纸巾拆成满屋「雪景」成功出道' },
       { label: '趴在门口盯着缝隙，等脚步声回来', outcome: '人类一进门看见我摇成螺旋桨的小尾巴，当场宣布加长二十分钟遛弯。', effects: { happy: 6, bond: 12 }, memory: '乖乖守在门口等回家，换来加长版遛弯' },
+      { label: '把抱枕叼进自己的窝里，假装在陪人类睡午觉', outcome: '虽然沙发少了个靠垫，但人类回来看到我满眼都是小星星。', effects: { happy: 10, bond: 10 }, memory: '抱走沙发靠垫闻着人类味道安静等回家' },
+      { label: '对着阳台监控摄像头认真表演一段歪头杀', outcome: '人类在公司偷看监控瞬间心化了，提前半小时飞奔回家。', effects: { happy: 12, bond: 14 }, memory: '对着监控摄像头歪头卖萌，召唤人类提前下班' },
     ],
+    speciesChoices: {
+      husky: { badge: '二哈专属', label: '连纸箱带靠垫一起改造出「战损风」客厅', outcome: '一脸骄傲站在废墟中央：「怎么样，这波装修够不够前卫？」', effects: { happy: 18, bond: -4 }, addFlags: ['chaos_maker'], memory: '独自把客厅改造成限量版战损风' },
+    },
   },
   {
     id: 'teen_stray_winter',
@@ -1942,6 +1975,8 @@ const EVENTS = [
     choices: [
       { label: '钻进纸箱裹紧旧棉衣熬过寒夜', outcome: '第二天太阳出来时平安无事，还喝到了好心人放的热水。', effects: { health: -4, happy: -4, bond: 4 }, memory: '寒潮夜里窝在楼道纸箱里平安熬到天亮' },
       { label: '溜进刚熄火的车底取暖', outcome: '早起车主拍了拍引擎盖才启动，吓得我滚了出来，好在捡回一条命。', effects: { health: -10, happy: 2 }, memory: '躲车底取暖惊险逃生', tip: '冬天室外温度低，流浪小猫常躲进车轮或发动机舱取暖，开车前拍拍引擎盖能救它们一命。' },
+      { label: '跟着小区投喂阿姨的脚步挪进半封闭车棚', outcome: '避开了寒风，第二天还多了块干燥纸板当床垫。', effects: { health: 2, happy: 4, bond: 10 }, memory: '跟着投喂阿姨找到遮风避雨的车棚新家' },
+      { label: '和其他流浪同伴背靠背挤在避风墙角取暖', outcome: '大家互相靠着睡了一夜，寒风再硬也没吹透这份体温。', effects: { health: 0, happy: 6, bond: 12 }, memory: '寒潮夜里和流浪伙伴抱团取暖熬到天亮' },
     ],
   },
   {
@@ -1954,6 +1989,8 @@ const EVENTS = [
     choices: [
       { label: '做个绝育手术，从此安心干饭当宅宝', outcome: '戴了几天耻辱圈有点委屈，拆线后瞬间又是一条快乐毛孩子，情绪稳多了。', effects: { health: 10, happy: 4, bond: 8 }, addFlags: ['neutered'], memory: '一岁完成绝育，告别焦虑和乱标记', tip: '适龄绝育能显著降低母犬母猫子宫蓄脓、乳腺肿瘤及公犬前列腺等问题风险，绝育后记得控制食量防胖。' },
       { label: '先不做啦，保持原汁原味继续观察', outcome: '那几个月精力格外旺盛，听到楼下动静就想往门外冲，让人类每天都提心吊胆。', effects: { happy: 2, health: -2 }, addFlags: ['intact'], memory: '一岁暂时没绝育，差点顺着门缝溜出去谈恋爱', tip: '未绝育的毛孩子发情期易焦虑、乱尿或跑丢，出门和关窗防护一定要更严实。' },
+      { label: '先做全面术前体检，确认状态最佳再安排', outcome: '稳稳当当查完血常规和生化才手术，恢复得又快又安心！', effects: { health: 12, happy: 4, bond: 10 }, addFlags: ['neutered', 'science_care'], memory: '稳妥做完术前体检再绝育，恢复得超快', tip: '术前评估有助于提前了解肝肾和凝血等状态，让麻醉和恢复更稳妥。' },
+      { label: '听完医生建议回家认真思考，顺手把窗户纱网全加固', outcome: '不管啥时候做决定，安全防护先一步安排妥当，再也不怕越狱。', effects: { health: 6, happy: 6, bond: 10 }, memory: '先加固全屋防护网，再从容规划人生大事' },
     ],
   },
   {
@@ -1966,7 +2003,12 @@ const EVENTS = [
     choices: [
       { label: '零帧起手，一头扎进空纸箱安家', outcome: '纸箱真香！三百块的豪华猫窝至今还是家里最好的装饰品。', effects: { happy: 14, bond: 4 }, memory: '无视豪华猫窝，坚定选择了免费快递纸箱' },
       { label: '给个面子躺进新猫窝五分钟', outcome: '人类连拍二十张照片，等她一转头，我又悄咪咪挪回了塑料袋上。', effects: { happy: 8, bond: 10 }, memory: '赏脸在新猫窝睡了五分钟，哄开心了人类' },
+      { label: '把猫窝叼进纸箱里，打造双层复式别墅', outcome: '人类愣了两秒当场竖大拇指：「这波软硬兼施我服了。」', effects: { happy: 16, bond: 10 }, memory: '把新猫窝塞进纸箱，DIY出双层复式豪宅' },
+      { label: '直接躺平在快递泡沫袋上发出挑衅呼噜声', outcome: '花零块钱获得的快乐，才是喵界最高级审美。', effects: { happy: 12, bond: 4 }, memory: '跳过猫窝与纸箱，精准爱上免费包装袋' },
     ],
+    speciesChoices: {
+      lihua_cat: { badge: '狸花专属', label: '在纸箱侧面咬出两个「狙击观察窗」', outcome: '趴在箱子里稳稳伏击每一只路过的小拖鞋，战术满分。', effects: { happy: 16, bond: 6 }, memory: '把快递纸箱改造成带观察窗的伏击堡垒' },
+    },
   },
   {
     id: 'young_cat_food_habit',
@@ -1978,6 +2020,8 @@ const EVENTS = [
     choices: [
       { label: '就爱吃香脆干粮，喷泉先当摆设', outcome: '干粮真香！就是一天好像只去水碗旁边舔了两口。', effects: { happy: 8, health: -2 }, addFlags: ['dry_food_only'], memory: '坚定只吃干粮，每天喝水屈指可数' },
       { label: '扒拉两下水花，再大口喝光湿粮汤', outcome: '咕噜咕噜喝完，湿粮拌温水竟然这么上头！', effects: { health: 10, happy: 8, bond: 6 }, addFlags: ['good_drinker'], memory: '爱上了流动饮水机和骗水湿粮' },
+      { label: '只喝水龙头滴下来的活水，人类开着等我', outcome: '喝水仪式感拉满！好在每日饮水量终于达标了。', effects: { health: 8, happy: 12, bond: 10 }, addFlags: ['good_drinker'], memory: '解锁水龙头活水饮用模式，喝水达标' },
+      { label: '专挑人类的保温杯偷喝两口，仿佛那是仙露', outcome: '人类哭笑不得干脆多放了两个玻璃水杯在客厅，骗水大获成功！', effects: { health: 8, happy: 14, bond: 8 }, addFlags: ['good_drinker'], memory: '专偷人类杯子里的水喝，意外喝足每日水量' },
     ],
   },
   {
@@ -1990,6 +2034,8 @@ const EVENTS = [
     choices: [
       { label: '两只后腿直立起来疯狂作揖', outcome: '把家里人逗得前仰后合，一连赏了我三根肉干，从此天天站着讨饭。', effects: { happy: 14, bond: 8 }, addFlags: ['standing_beg'], memory: '靠直立作揖绝技成功骗到三根肉干' },
       { label: '四脚着地稳稳坐下，用大眼睛安静盯着', outcome: '这招同样杀伤力满分，肉干到手还被夸「教得真好」！', effects: { health: 4, happy: 8, bond: 10 }, memory: '端正坐好眼神杀，顺利拿下零食' },
+      { label: '疯狂握手加击掌，把刚学的才艺全演一遍', outcome: '人类一边笑一边连发两根奖励：「这学费交得真值！」', effects: { happy: 12, bond: 14 }, memory: '一口气演完握手击掌全套绝活，成功加餐' },
+      { label: '就地翻肚皮装晕，演一出「饿到走不动道」', outcome: '奥斯卡欠我一座小肉干奖杯！全场笑到没脾气立刻投喂。', effects: { happy: 16, bond: 10 }, memory: '靠翻肚皮装晕演技成功骗走双份零食' },
     ],
   },
   {
@@ -2003,6 +2049,7 @@ const EVENTS = [
       { label: '立刻匍匐摇尾巴，发起「陪我玩」邀请', outcome: '两秒钟就打成一片，绕圈疯跑到舌头甩出三米长。', effects: { happy: 14, health: 4, bond: 6 }, memory: '和小区社交达人比熊一秒拜把子' },
       { label: '淡定扭头假装闻草，其实偷偷瞄它', outcome: '主打不主动不拒绝，保住了高冷人设。', effects: { happy: 6, bond: 6 }, memory: '遛弯偶遇狗友，高冷扭头保住面子' },
       { label: '把牵引绳往旁边大树一绕，拉住人类现场八卦', outcome: '两家铲屎官顺势聊了十分钟养狗经，我也蹭到了两颗小饼干。', effects: { happy: 12, bond: 10 }, memory: '遛弯神助攻人类结交邻里狗友' },
+      { label: '对着对面汪两声假装嗓门大，其实腿悄悄往后挪', outcome: '虚张声势被当场看穿，双方主人笑成一团。', effects: { happy: 10, bond: 8 }, memory: '虚张声势汪两声后秒怂缩回脚边' },
     ],
     speciesChoices: {
       golden_retriever: { badge: '金毛专属', label: '对着对面人类也疯狂摇尾，顺手蹭来一把摸摸', outcome: '「你家狗好乖啊！」收获小区五星好评大暖男称号。', effects: { happy: 14, bond: 12 }, memory: '凭招牌暖男笑容收割全小区路人摸摸' },
@@ -2020,6 +2067,8 @@ const EVENTS = [
     choices: [
       { label: '再接再厉，给人类表演一次空手接逗猫棒', outcome: '弹幕瞬间刷屏「喵届顶流」，当天晚餐喜提一整罐巅峰主食罐！', effects: { happy: 16, bond: 10 }, memory: '推水杯视频意外火遍全网，荣升喵届顶流' },
       { label: '高冷背对镜头甩尾巴，拒绝营业', outcome: '结果大家反而更爱了，说这才是真主子的傲娇气质。', effects: { happy: 12, bond: 8 }, memory: '顶流拒绝营业，反被全网夸傲娇' },
+      { label: '顺手把遥控器也推下桌，梅开二度', outcome: '播放量直接翻倍，网友连夜众筹给人类买防摔壳。', effects: { happy: 18, bond: 4 }, memory: '推完水杯推遥控器，靠物理学梅开二度爆红' },
+      { label: '一本正经坐上键盘准备亲自回复粉丝评论', outcome: '留下一串「66666」和几根胡须，被全网封为最敬业博主。', effects: { happy: 16, bond: 12 }, memory: '火了之后亲自坐键盘回复粉丝评论' },
     ],
   },
   {
@@ -2033,6 +2082,8 @@ const EVENTS = [
     choices: [
       { label: '迎着白色浪花冲刺，一口咬住大海的边边', outcome: '被海水咸得连打了三个喷嚏，结果笑得像条二百斤的大傻狗，人类狂拍了三百张照片。', effects: { happy: 18, health: 4, bond: 12 }, memory: '人生第一次看海，追着浪花拍下了封神大片' },
       { label: '稳稳坐在礁石边和人类一起看日落', outcome: '橘色的光洒在我和人类身上，那一刻我觉得自己就是世界上最幸福的小狗。', effects: { happy: 14, bond: 16 }, memory: '海边安静看日落，定格成一生最温柔的照片' },
+      { label: '在沙滩上疯狂刨坑，试图挖穿地球', outcome: '把自己埋成半只沙雕狗，被抱回家洗了三遍澡才恢复原色。', effects: { happy: 16, health: 2, bond: 8 }, memory: '海边刨坑把自己埋成一只快乐沙雕狗' },
+      { label: '一路捡起海边漂流木当宝剑，威风凛凛巡海', outcome: '路人纷纷让道夸帅，仿佛我才是这片海滩的真舰长。', effects: { happy: 18, bond: 10 }, memory: '海边叼起漂流木威风巡逻，获封沙滩舰长' },
     ],
   },
   {
@@ -2046,6 +2097,7 @@ const EVENTS = [
       { label: '照单全收，过个年胖了足足两斤', outcome: '回城上秤时人类发出一声惨叫，第二天就给我换成了减肥粮。', effects: { happy: 14, health: -5, bond: 6 }, addFlags: ['chubby'], memory: '过年被亲戚投喂胖了两斤，回来紧急减肥', tip: '人类饭菜往往高油高盐，还可能混着葱姜蒜等危险调料，逢年过节别让亲戚随意投喂。' },
       { label: '只吃自带专属冻干，稳稳控住体重', outcome: '我成了全村最帅最苗条的乖宝宝，收获了一堆红包零食。', effects: { health: 6, happy: 8, bond: 10 }, memory: '在年菜诱惑下守住身材，成了全村最乖的崽' },
       { label: '端端正正蹲在姥姥脚边，眼神锁定暖气片和红包', outcome: '成功收获压岁小罐头三份，全桌长辈笑称「这娃最懂礼貌」。', effects: { happy: 12, bond: 12 }, memory: '靠懂礼貌蹭遍长辈夸奖，喜提三份压岁罐头' },
+      { label: '趁亲戚打招呼时，淡定趴在热乎乎的电热毯C位', outcome: '「过年嘛，最重要的就是暖暖和和躺平。」全场长辈宠到不行。', effects: { health: 4, happy: 14, bond: 10 }, memory: '霸占老家电热毯C位，过个暖烘烘的团圆年' },
     ],
     speciesChoices: {
       orange_cat: { badge: '胖橘专属', label: '趁大家打麻将，在饭桌下精准巡逻捡漏', outcome: '一圈牌局下来，我的圆肚子已经能当靠枕了。', effects: { happy: 16, health: -6, bond: 4 }, addFlags: ['chubby'], memory: '麻将桌下巡逻捡漏，过年胖成一颗橘球' },
@@ -2063,6 +2115,7 @@ const EVENTS = [
       { label: '表面嫌弃哈气/低吼，背地里偷偷给它舔毛', outcome: '三天后我俩就挤在同一块阳光地板上呼呼大睡，真香定律从不迟到。', effects: { happy: 12, bond: 6 }, memory: '口嫌体正直，三天就和二胎抱团睡在一起' },
       { label: '吃醋了，每天紧贴着人类寸步不离', outcome: '人类的手忙得像八爪鱼，左手撸我右手哄小的，勉强维持家庭和平。', effects: { happy: 4, bond: 12 }, memory: '二胎进门后吃醋黏人，牢牢守住正宫地位' },
       { label: '大方让出半个窝，带它巡视全屋地盘', outcome: '立刻收获一枚小跟班，我去哪它摇着屁股跟到哪。', effects: { happy: 14, bond: 10 }, memory: '升职成带娃大哥，收获一只小跟班' },
+      { label: '干脆和它飙起跑酷，比赛谁先抢到饭碗', outcome: '屋里瞬间变成了大型游乐场，家里欢笑声直接翻倍。', effects: { happy: 16, health: 4, bond: 6 }, memory: '和家里二胎飙跑酷抢饭碗，快乐双倍' },
     ],
     speciesChoices: {
       scottish_fold: { badge: '折耳专属', label: '安静坐在软垫上打量它，用眼神教规矩', outcome: '温温柔柔的「大家长」气场，小不点很快就乖乖偎了过来。', effects: { happy: 10, bond: 12 }, memory: '温柔大家长上线，小不点乖乖贴身睡觉' },
@@ -2080,6 +2133,7 @@ const EVENTS = [
       { label: '乖乖趴好，享受梳毛按摩服务', outcome: '梳下来的毛团足足能再拼出半个我，人类顺手给我搓了顶毛毡帽。', effects: { health: 4, happy: 10, bond: 10 }, memory: '换毛季被梳下一大团毛，收获专属毛毡帽' },
       { label: '一见梳子就跑，打死不配合', outcome: '最后还是被两个人配合按住梳完，虽然气了五分钟，但舒服多了。', effects: { happy: -2, health: 2, bond: 4 }, memory: '换毛季和梳毛梳大战三百回合' },
       { label: '趁人类拍照，猛甩一身毛下起「五月飞雪」', outcome: '阳光下毛絮漫天飘舞，人类举着粘毛滚筒陷入了沉思。', effects: { happy: 14, bond: 2 }, memory: '猛甩一身毛在客厅制造「五月飞雪」' },
+      { label: '专门钻到刚洗完晾干的深色卫衣上蹭两圈', outcome: '给人类衣服加上「限量版毛绒印花」，主打一个专属陪伴。', effects: { happy: 12, bond: 6 }, memory: '在人类深色卫衣上盖章「限量版毛绒印花」' },
     ],
     speciesChoices: {
       corgi: { badge: '柯基专属', label: '「一年掉两次，一次掉半年」我自豪！', outcome: '家里吸尘器一天出勤三次，仍挡不住我的金黄小绒毛。', effects: { happy: 12, bond: 6 }, memory: '用一团能再拼一只狗的毛量惊呆全家' },
@@ -2097,6 +2151,7 @@ const EVENTS = [
       { label: '巡视窗台，发现绝佳晒太阳角', outcome: '不出两天我就爱上了新家，每天准时霸占飘窗看楼下的小鸟。', effects: { happy: 12, bond: 8 }, addFlags: ['moved'], memory: '搬进新家立刻霸占了阳光最好的大飘窗' },
       { label: '有点紧张，躲在旧毯子味里慢慢适应', outcome: '闻着没洗的旧垫子味，很快我也放下了戒心。', effects: { happy: 2, health: -2, bond: 8 }, addFlags: ['moved', 'stressed_recently'], memory: '靠着旧毯子平稳度过了搬家适应期' },
       { label: '挨个钻进没拆封的搬家纸箱，现场监工', outcome: '每开一个箱子我就蹲进去盖章「已验收」，帮倒忙技术一流。', effects: { happy: 14, bond: 10 }, addFlags: ['moved'], memory: '在搬家纸箱里挨个盖章「已验收」' },
+      { label: '第一时间冲去检查新饭碗位置是否合心意', outcome: '确认粮仓安全转移后立刻放心，开始幸福新篇章。', effects: { health: 4, happy: 12, bond: 8 }, addFlags: ['moved'], memory: '搬家先验收粮仓位置，确认万无一失' },
     ],
     speciesChoices: {
       ragdoll: { badge: '布偶专属', label: '先紧跟在人类脚边，确认你在我就安心', outcome: '只要两脚兽在的地方就是家，当天晚上就顺利踩奶睡着了。', effects: { happy: 10, bond: 14 }, addFlags: ['moved'], memory: '搬家黏在人类脚边，一秒确认安全感' },
@@ -2113,7 +2168,12 @@ const EVENTS = [
     choices: [
       { label: '一屁股坐上键盘，发出「asdfghjkl」', outcome: '屏幕那头的同事全笑了，人类慌忙撤回还是忍不住摸了我脑袋。', effects: { happy: 12, bond: 6 }, memory: '开会时一屁股坐上键盘发了神秘代码' },
       { label: '在屏幕旁边揣手手当安静监工', outcome: '人类顺手开了桌面小暖灯，默契拉满。', effects: { happy: 8, bond: 10 }, memory: '安静蹲在电脑旁陪人类加班当监工' },
+      { label: '精准拍下电源键，帮人类强行提前下班', outcome: '屏幕一黑空气安静两秒，人类长叹一口气笑着说「算了，陪你玩」。', effects: { happy: 16, bond: 8 }, memory: '一爪拍下电脑关机键，强行帮人类提前下班' },
+      { label: '突然站起来挡住摄像头，向全组同事献上臀部特写', outcome: '会议秒变吸猫大会，大家一致投票让我当部门吉祥物。', effects: { happy: 14, bond: 10 }, memory: '开会挡镜头强行营业，喜提部门吉祥物称号' },
     ],
+    speciesChoices: {
+      lihua_cat: { badge: '狸花专属', label: '用爪子疯狂追逐屏幕上的鼠标箭头', outcome: '顺便把屏幕擦得一尘不染，就是画面晃得同事以为网不好。', effects: { happy: 16, bond: 8 }, memory: '开会现场飞扑抓鼠标箭头，喜提全组围观' },
+    },
   },
   {
     id: 'prime_dog_shiba_stop',
@@ -2126,6 +2186,8 @@ const EVENTS = [
     choices: [
       { label: '四脚撑地彻底石化，谁拖都不动', outcome: '路过大爷笑得直拍大腿，最后人类只好再绕小区多逛半圈。', effects: { happy: 14, bond: 2 }, memory: '遛弯原地「石化」拒走，成功多讨半圈散步' },
       { label: '一听「回家开肉罐头」立刻弹性起步', outcome: '这波谈判我小亏，但肉罐头真的香啊！', effects: { happy: 10, bond: 10 }, memory: '被一句「回家开罐头」轻松骗回大门' },
+      { label: '直接躺倒翻肚皮：要走可以，抱我走', outcome: '人类被迫体验了一场免费的哑铃深蹲训练。', effects: { happy: 16, bond: 8 }, memory: '遛弯躺平求公主抱回家' },
+      { label: '扭头望向公园方向装失聪，耳朵只转不听', outcome: '演技满分！人类无奈笑着再陪我多闻五分钟花香。', effects: { happy: 14, bond: 6 }, memory: '装失聪成功把遛弯延长五分钟' },
     ],
   },
   {
@@ -2139,6 +2201,8 @@ const EVENTS = [
     choices: [
       { label: '每天腾空飞上飞下，帅就完事了', outcome: '落地「咚」的一声，让人类隐约有点担心我的腰和腿。', effects: { happy: 10, health: -2 }, addFlags: ['sofa_jumper'], memory: '坚持每天助跑飞跳高沙发' },
       { label: '乖乖走小斜坡上下，稳稳当当', outcome: '腿不酸腰不累，零食奖励还拿了双倍。', effects: { health: 6, happy: 6, bond: 8 }, memory: '养成乖乖走宠物斜坡上下沙发的好习惯' },
+      { label: '直接趴沙发旁哼唧，等人类抱我上去', outcome: '零损耗登顶！顺便骗到五分钟揉肚皮服务。', effects: { health: 6, happy: 12, bond: 12 }, memory: '学会撒娇求抱上沙发，零损耗护腰' },
+      { label: '算了，直接躺沙发脚下地板凉快凉快', outcome: '既不费腿也不费腰，佛系避暑才是真智慧。', effects: { health: 8, happy: 8, bond: 6 }, memory: '放弃高沙发，解锁地板凉快躺平法' },
     ],
   },
   {
@@ -2151,6 +2215,8 @@ const EVENTS = [
     choices: [
       { label: '摊成一张猫饼，跟着光块挪动', outcome: '一下午挪了三次位置，纯粹的幸福小猫。', effects: { health: 4, happy: 14, bond: 4 }, memory: '追着阳台光块摊成一张暖烘烘的猫饼' },
       { label: '跑去人类腿上踩奶呼噜', outcome: '人类腿麻了半小时愣是没忍心挪开。', effects: { happy: 10, bond: 14 }, memory: '在人类腿上踩奶呼噜了一整个下午' },
+      { label: '隔着玻璃对着窗外小鸟「咔咔咔」聊天', outcome: '胡须一抖一抖认真得不行，连路过的云都看笑了。', effects: { happy: 14, bond: 8 }, memory: '晒太阳时对着窗外小鸟咔咔咔聊天' },
+      { label: '先舔一遍自己再顺手给人类手背做个SPA', outcome: '倒刺小舌头刷得人类直缩手，嘴里却笑得合不拢。', effects: { happy: 12, bond: 14 }, memory: '晒暖太阳顺便给人类手背做满分配套SPA' },
     ],
   },
 
@@ -2168,6 +2234,8 @@ const EVENTS = [
     choices: [
       { label: '人类发现不对，连夜抱我去医院', outcome: '医生护住心脏再导尿减压，折腾一夜终于舒坦了，回家换上了主食湿粮和流动水。', effects: { health: -6, happy: -4, bond: 12 }, addFlags: ['good_drinker'], removeFlags: ['dry_food_only'], memory: '半夜蹲砂盆没尿，幸好连夜送医平安脱险', tip: '公猫反复进出猫砂盆、蹲姿叫唤却几乎无尿是急诊信号！可能引发危险的高血钾，别在家等天亮。' },
       { label: '以为只是便秘，先在家观察一夜', outcome: '熬到天亮时已经吐了一次、精神差到抬不起头，元气大伤。', effects: { health: -38, happy: -14, bond: -4 }, memory: '蹲砂盆无尿拖到天亮才就医，险些酿成大祸', tip: '猫频繁蹲砂盆没尿 ≠ 便秘。尿道一旦堵死，24–48 小时内毒素和血钾飙升就会危及生命。' },
+      { label: '先拍视频发给24小时医院确认，立刻打车出发', outcome: '医生一看视频马上提醒「直接挂急诊」，抢回了最宝贵的黄金窗口。', effects: { health: -4, happy: -2, bond: 14 }, addFlags: ['good_drinker'], removeFlags: ['dry_food_only'], memory: '拍视频快速确认急诊信号，火速送医化险为夷', tip: '线上预检仅用于确认是否立刻冲急诊，真正疑似尿闭必须到院触诊、查血钾并解除阻塞。' },
+      { label: '抱进安静航空箱先减少应激，同步联系医院备诊', outcome: '少受一路折腾，到院立刻就能上心电监护和检查，脱险非常顺利！', effects: { health: -4, happy: 0, bond: 14 }, addFlags: ['good_drinker'], removeFlags: ['dry_food_only'], memory: '低应激安抚转运提前备诊，顺利化解急症', tip: '怀疑尿闭转运时动作轻柔，避免挤压胀大的腹部。' },
     ],
   },
   {
@@ -2183,6 +2251,8 @@ const EVENTS = [
     choices: [
       { label: '立刻限制活动，平托着带我检查', outcome: '做了严格静养和护腰管理，客厅从此多了一条防滑缓坡。', effects: { health: -4, happy: -4, bond: 10 }, removeFlags: ['sofa_jumper'], memory: '跳沙发闪到腰，及时静养并添置护腰斜坡', tip: '柯基、腊肠等长腰短腿犬种椎间盘压力大，少跳高处、控制体重、平托抱姿很关键。' },
       { label: '硬撑着继续跳，以为休息就好', outcome: '疼得不敢翻身，最后静养了好几周才缓过来。', effects: { health: -24, happy: -10 }, memory: '闪腰硬撑加重了疼痛，躺了几周才缓过来', tip: '若狗狗弓背、不愿上下楼或后肢打滑拖地，别揉腰硬拉走，应平稳托抱就医。' },
+      { label: '先放进平坦航空箱安静固定，再送医院评估', outcome: '途中几乎没晃动腰椎，医生连夸处理非常标准，恢复得又快又稳！', effects: { health: -2, happy: -2, bond: 12 }, removeFlags: ['sofa_jumper'], memory: '平稳固定后送医护腰，恢复又快又稳', tip: '疑似腰椎不适时，用硬底航空箱或平板转运比垂直抱起更安全。' },
+      { label: '先收起所有垫高台阶，顺便预约医生复查步态', outcome: '以后再也不用费劲跳高了，腰背压力一下子小了很多。', effects: { health: 0, happy: 2, bond: 10 }, removeFlags: ['sofa_jumper'], memory: '撤掉跳高路线并复查步态，稳妥护好小腰' },
     ],
   },
   {
@@ -2197,6 +2267,8 @@ const EVENTS = [
     choices: [
       { label: '立刻带上包装袋直奔医院', outcome: '医生按体重算剂量催吐留观，有惊无险捡回一命！', effects: { health: -8, happy: -6, bond: 10 }, memory: '偷吃巧克力蛋糕连夜送医，有惊无险', tip: '巧克力、葡萄/葡萄干、木糖醇和洋葱对狗都有毒！发现误食记下时间和重量，别自行灌盐水催吐，马上联系医院。' },
       { label: '看着还行，先喂点酸奶在家观察', outcome: '半夜突然狂吐心跳狂飙，急急忙忙抢救了很久。', effects: { health: -36, happy: -14, bond: -4 }, memory: '误食巧克力在家观望，深夜心跳狂飙紧急抢救', tip: '巧克力中毒发作有延迟，刚吃完没事不代表安全；越早专业干预，预后越好。' },
+      { label: '先电话报出体重、可可含量和误食时间，按指导飞奔医院', outcome: '医院提前备好接诊，一进门就精准处置，省下了最关键的二十分钟。', effects: { health: -4, happy: -4, bond: 14 }, memory: '提前报清误食剂量再飞奔医院，抢下黄金窗口', tip: '打电话时备好「宠物体重 + 巧克力纯度/克数 + 吞食时间」，能帮医生立刻判断风险。' },
+      { label: '拍下配料表确认无木糖醇等叠加毒素，再火速送医', outcome: '精准排除了多重危险，回家后巧克力全锁进了最高层柜子。', effects: { health: -6, happy: -2, bond: 12 }, memory: '拍配料表直奔医院处置，从此零食全上锁', tip: '不少烘培零食同时含巧克力、坚果或木糖醇，带着原包装去医院最稳妥。' },
     ],
   },
   {
@@ -2212,6 +2284,8 @@ const EVENTS = [
     choices: [
       { label: '乖乖拍片查明位置，听医生安排取出', outcome: '取完异物后家里所有线头、皮筋和袜子全进了带锁收纳箱。', effects: { health: -6, happy: -6, bond: 8 }, memory: '误吞小物件拍片取出，全家开启收纳模式', tip: '线状物（毛线、逗猫绳、发绳）卡在肠道很危险，看到露出线头千万别硬拽！' },
       { label: '忍着不吃不喝，躲在床底不想见人', outcome: '拖了两天才去，肠道磨伤发炎吃了好多苦头。', effects: { health: -30, happy: -12 }, memory: '吞了异物硬熬两天，住院输液才慢慢恢复', tip: '频繁呕吐、不吃不喝、躲起来且肚子敏感，是消化道梗阻的常见信号。' },
+      { label: '把剩下的残骸一起装袋带去给医生对照', outcome: '医生一眼判断出材质和大小，用更轻巧的方式顺利取出！', effects: { health: -4, happy: -4, bond: 12 }, memory: '带上残留物配合拍片，精准微创取出异物', tip: '保留同类残骸或拍照给医生看，有助于判断是否容易在影像上显影。' },
+      { label: '立刻禁食暂缓喂水并直奔医院做胃镜/影像评估', outcome: '处理得又快又干净，没挨大刀就轻松排忧解难！', effects: { health: -4, happy: -2, bond: 12 }, memory: '禁食及时就医评估，顺利化解吞异物危机', tip: '怀疑吞下异物后不要强行喂油或催吐，及时到院判断位置最安全。' },
     ],
   },
   {
@@ -2226,6 +2300,8 @@ const EVENTS = [
     choices: [
       { label: '乖乖退回旧粮，用七天渐进换粮法', outcome: '第三天便便就又成型啦，稳住玻璃胃。', effects: { health: 2, happy: 2, bond: 8 }, memory: '换粮太急闹肚子，改用七天换粮法稳住玻璃胃', tip: '猫狗换粮建议用「7 天换粮法」，每天逐步提高新粮比例。' },
       { label: '继续全吃新粮，顺便舔光罐头', outcome: '连拉几天软便，天天被抓去擦屁股。', effects: { health: -14, happy: -8 }, memory: '强行换粮闹了一周软便，天天被擦屁股', tip: '突然换粮易打乱肠道菌群；若伴随持续呕吐或精神萎靡应及时检查。' },
+      { label: '清淡过渡两天，顺便记录便便状态给医生看', outcome: '稳妥排除了寄生虫等干扰，肠道很快恢复元气。', effects: { health: 6, happy: 4, bond: 10 }, memory: '记录便便状态配合清淡过渡，很快恢复正常', tip: '软便超过 2–3 天、带血或精神变差时，带着新鲜粪便样本去检查最直观。' },
+      { label: '先少量多餐+保证温水，不乱加陌生新零食', outcome: '给肠胃放个小长假，没过几天又精神满满干饭了。', effects: { health: 4, happy: 6, bond: 8 }, memory: '少食多餐暂缓新零食，稳稳养回玻璃胃' },
     ],
   },
   {
@@ -2241,6 +2317,8 @@ const EVENTS = [
     choices: [
       { label: '少直立少跳高，家里铺上防滑地垫', outcome: '换了防滑垫控制体重，跑起来稳稳当当。', effects: { health: 4, happy: 4, bond: 8 }, removeFlags: ['standing_beg'], memory: '后腿跳步后铺上防滑垫，告别直立作揖', tip: '小型犬跑着突然抬腿「跳步」常见于髌骨脱位；铺防滑垫、减少直立和跳高很有帮助。' },
       { label: '继续天天直立作揖、光滑地板急转弯', outcome: '后来跳步越来越频繁，终于去医院评估了关节。', effects: { health: -18, happy: -6 }, memory: '没重视偶尔跳步，后来关节越来越闹脾气', tip: '早期轻度髌骨问题靠减重防滑往往能稳定很久。' },
+      { label: '拍下跑步视频带去体检顺便定级评估', outcome: '医生确认只是轻度情况，给了套温和锻炼方案，安心多了！', effects: { health: 6, happy: 6, bond: 12 }, removeFlags: ['standing_beg'], memory: '录下跳步视频顺便做了关节分级，心中有数', tip: '平时抓拍狗狗间歇性跳步视频给医生看，比到了诊室才想「它刚刚明明抬腿了」管用得多。' },
+      { label: '及时修剪脚底毛增加抓地力，再配合适度慢走', outcome: '地板不打滑了，小腿稳稳当当再也没「跳格子」。', effects: { health: 6, happy: 8, bond: 10 }, memory: '勤剪脚底毛增防滑，跑步瞬间稳稳当当' },
     ],
   },
   {
@@ -2255,6 +2333,8 @@ const EVENTS = [
     choices: [
       { label: '添置低矮踏步和软垫，定期请医生评估', outcome: '每一步都踩在软垫上，恢复了爱粘人的小甜心模样。', effects: { health: 6, happy: 8, bond: 12 }, memory: '添置软垫和低踏步，舒舒服服过每一天', tip: '折耳猫的折耳特征与遗传性骨软骨发育不良有关；所谓「大叔坐」常是在缓解关节压力。' },
       { label: '忍着酸痛继续往高处跳', outcome: '等人类发现走路僵硬时，才心疼得带我去调理。', effects: { health: -16, happy: -8 }, memory: '偷偷忍着关节酸痛，后来才开始养护', tip: '猫很擅长忍痛，突然不爱跳高、动作变慢值得多留意。' },
+      { label: '控制体重并把猫砂盆换成低入口款', outcome: '上下厕所再也不用费劲抬腿了，每天呼噜声都更响亮。', effects: { health: 8, happy: 10, bond: 12 }, memory: '换上低入口猫砂盆并控体重，舒心满满', tip: '给关节敏感的猫换低边砂盆、抬高一点水碗高度，能悄悄改善很多日常舒适度。' },
+      { label: '记录平时上下跳的意愿变化，下次复诊反馈医生', outcome: '细心观察帮我避开了很多不适，感觉被稳稳爱着。', effects: { health: 6, happy: 8, bond: 14 }, memory: '人类细心记录我的活动变化，时刻守护舒适度' },
     ],
   },
   {
@@ -2270,6 +2350,8 @@ const EVENTS = [
     choices: [
       { label: '定量称粮 + 每天玩 15 分钟', outcome: '三个月后腰线竟然回来了，跑得比去年还快！', effects: { health: 12, happy: 4, bond: 8 }, removeFlags: ['chubby'], memory: '被揭穿「不是毛蓬」，科学减肥找回腰线', tip: '肥胖会增加关节、心脏压力及猫糖尿病风险；电子秤定量喂粮最靠谱。' },
       { label: '用可怜眼神讨回自助干粮', outcome: '圆是更圆了，只是上沙发都要先深呼吸助跑。', effects: { happy: 10, health: -12 }, addFlags: ['chubby'], memory: '用眼神击退减肥计划，圆出了新高度', tip: '胖猫不能靠「突然饿肚子」硬减，容易诱发脂肪肝。' },
+      { label: '改用慢食碗/漏食球，干饭同时顺便动起来', outcome: '吃一顿饭像闯了一关游乐场，体重稳稳下降还不馋得慌！', effects: { health: 10, happy: 10, bond: 10 }, removeFlags: ['chubby'], memory: '换上漏食球边玩边吃，开心瘦回健康体型', tip: '把每天口粮分成小份放进益智漏食玩具，既控制进食速度又能消耗精力。' },
+      { label: '先把零食换成低热冻干小碎粒，保留仪式感也控卡', outcome: '每天依然能听到开袋声，但体检数字悄悄漂亮了好多。', effects: { health: 8, happy: 12, bond: 10 }, removeFlags: ['chubby'], memory: '改用低热小零食保留快乐，轻松稳住体重' },
     ],
   },
   {
@@ -2284,6 +2366,8 @@ const EVENTS = [
     choices: [
       { label: '顺手把心脏筛查做了，图个踏实', outcome: '屏幕上一闪一闪地跳着稳稳的心跳，全家放心了。', effects: { health: 8, happy: 2, bond: 8 }, memory: '年度体检顺手做完心脏筛查，稳稳安心', tip: '英短、美短、布偶等品种建议定期关注心脏筛查，平时可留意熟睡呼吸频率（通常 <30 次/分）。' },
       { label: '能吃能睡没啥事，今年先免啦', outcome: '照常躺平晒太阳，只是疯跑喘气时人类会多看两眼。', effects: { happy: 4, health: -4 }, memory: '跳过深度体检，继续佛系躺平生活', tip: '很多心脏早期变化平时完全看不出来，等张嘴呼吸时往往已较严重。' },
+      { label: '回家先学会记录熟睡呼吸次数，半年后再复查', outcome: '既没漏掉风险监控，也少折腾了一趟紧张出门。', effects: { health: 6, happy: 6, bond: 10 }, memory: '开启居家数睡息打卡，稳稳守护小心脏', tip: '数猫安静熟睡时胸口起伏，一次「起+伏」算一次，持续偏快 (>30 次/分) 就要及时去查。' },
+      { label: '让医生先听诊+测血压做基础把关，稳步观察', outcome: '结果平平稳稳，回家还多了顿奖励湿粮！', effects: { health: 6, happy: 8, bond: 8 }, memory: '完成基础听诊与血压把关，稳稳回家加餐' },
     ],
   },
 
@@ -2301,7 +2385,13 @@ const EVENTS = [
     choices: [
       { label: '小步跳上手指，边嗑谷子边歪头打量', outcome: '人类开心得大气都不敢喘，从此我成了家里最受宠的肩头挂件。', effects: { happy: 10, bond: 14 }, memory: '第一天就稳稳跳上手指，升级成肩头小挂件' },
       { label: '先站高处栖木观察两天再说', outcome: '慢热小鸟也有自己的节奏，熟悉环境后反而粘人得很。', effects: { health: 4, happy: 6, bond: 8 }, memory: '高冷观察两天后，终于接纳了新铲屎官' },
+      { label: '先把手指当树枝轻轻啃一口试探结实度', outcome: '确认不咬人之后立刻放松下来，开心啾啾连叫了五声。', effects: { happy: 12, bond: 10 }, memory: '啃一口验收人类手指，正式开启贴贴生活' },
+      { label: '低头整理两根羽毛，假装自己很忙其实偷瞄', outcome: '欲擒故纵拿捏得死死的，人类举着手等了五分钟笑得合不拢嘴。', effects: { happy: 10, bond: 8 }, memory: '矜持理毛偷瞄人类，拿捏住第一印象' },
     ],
+    speciesChoices: {
+      cockatiel: { badge: '玄凤专属', label: '竖起头顶冠羽，献上两坨害羞腮红歪头杀', outcome: '当场把新铲屎官萌到当场下单两大袋滋养丸。', effects: { happy: 14, bond: 16 }, memory: '靠竖冠羽腮红歪头杀一秒收服人类' },
+      budgie: { badge: '虎皮专属', label: '一口气叽里咕噜开麦做自我介绍', outcome: '嗓门小小情绪满满，人类直呼「家里请来个小播音员」。', effects: { happy: 16, bond: 12 }, memory: '刚见面就叽叽喳喳发表入驻演讲' },
+    },
   },
   {
     id: 'bird_teen_mirror',
@@ -2313,6 +2403,8 @@ const EVENTS = [
     choices: [
       { label: '对着镜子唠嗑一小时，吹起成名曲', outcome: '唱到最后嗓子都劈了，人类的耳机完全挡不住我的魔音。', effects: { happy: 14, bond: 4 }, memory: '对着镜子自嗨唠嗑一小时，歌喉震惊全屋' },
       { label: '飞去人类肩膀上轻轻咬耳垂求互动', outcome: '镜子哪有会给我挠头的小手舒服？人类瞬间沦陷。', effects: { happy: 10, bond: 14 }, memory: '放弃镜子里的帅鸟，飞去人类肩头讨挠头' },
+      { label: '用小喙连敲镜子三下，试探对面能不能出来玩', outcome: '发现敲不穿后干脆对着自己表演了一段小雀跃舞步。', effects: { happy: 12, bond: 8 }, memory: '敲镜子打招呼失败，原地跳起了雀跃舞' },
+      { label: '把一颗最爱的谷子贴到镜子上「请它吃」', outcome: '礼貌小鸟人设稳如泰山，把人类感动到狂拍视频。', effects: { happy: 10, bond: 12 }, memory: '把谷子分享给镜子里的帅鸟，暖翻人类' },
     ],
   },
   {
@@ -2325,6 +2417,8 @@ const EVENTS = [
     choices: [
       { label: '眯起眼睛把脑袋埋进手指里讨挠', outcome: '轻轻揉开干枯羽鞘那一刻，舒服得我都快打呼噜了。', effects: { health: 6, happy: 14, bond: 14 }, memory: '换羽变小刺猬，赖在人类手里享受挠头服务' },
       { label: '傲娇炸毛拒绝碰头，自己蹭栖木解决', outcome: '虽然有点小脾气，但几天后又换上一身亮晶晶的新羽毛。', effects: { health: 6, happy: 6, bond: 4 }, memory: '独立度过换羽期，换上一身亮闪闪新毛' },
+      { label: '泡个温水小澡软化羽鞘，再晒太阳理毛', outcome: '洗完舒服得直抖翅膀，新羽毛整齐又蓬松。', effects: { health: 10, happy: 12, bond: 8 }, memory: '换羽期洗个温水澡，轻松长出亮闪闪新毛' },
+      { label: '掉下来的绒毛攒成一堆，被人类收进小玻璃瓶', outcome: '「换羽也要有仪式感！」我成了家里最精致的毛球收藏家。', effects: { happy: 12, bond: 12 }, memory: '换羽小绒毛被收进玻璃瓶，成就感满分' },
     ],
   },
   {
@@ -2338,6 +2432,8 @@ const EVENTS = [
     choices: [
       { label: '完美复刻「滴——滴滴」，准点叫醒全屋', outcome: '人类迷糊抓起手机看了眼「怎么没设闹钟？」，抬头对上我得意的小眼神瞬间笑喷。', effects: { happy: 18, bond: 10 }, memory: '精准模仿手机闹钟，周末六点把人类准时喊醒' },
       { label: '换个温和点的曲子，吹起欢快小口哨', outcome: '不仅没被念叨，还被拍成视频夸成「全网最治愈闹钟」。', effects: { happy: 14, bond: 14 }, memory: '用自编小口哨当起床铃，治愈了整个早晨' },
+      { label: '先模仿微信提示音，成功骗人类秒弹起床', outcome: '看人类抓起手机一脸懵的样子，我差点从栖木上笑滚下来。', effects: { happy: 16, bond: 8 }, memory: '用微信提示音成功骗人类周末早起' },
+      { label: '压低嗓音吹起「微波炉叮——」，全屋以为早饭好了', outcome: '这一招简直是喜剧天才，连室友都跑出房门问谁热牛奶了。', effects: { happy: 18, bond: 6 }, memory: '模仿微波炉叮声，骗出全屋早饭悬案' },
     ],
   },
   {
@@ -2350,6 +2446,8 @@ const EVENTS = [
     choices: [
       { label: '人类立刻开柔光小夜灯，轻声把我哄稳', outcome: '听见熟悉的声音慢慢收起翅膀，从此笼子晚上盖好了遮光布。', effects: { health: 4, happy: 6, bond: 12 }, memory: '夜惊扑腾时被小夜灯和温柔嗓音迅速安抚', tip: '玄凤等鹦鹉容易受突然光影或声响惊吓「夜惊」，夜间留一盏微弱小夜灯能明显减少撞伤。' },
       { label: '在笼子里惊慌乱撞了半分钟才停下来', outcome: '好在没伤到翅膀，只是掉了一地小绒毛，缓了好一会儿。', effects: { health: -10, happy: -8 }, memory: '半夜车灯闪过吓炸笼，掉了一地小绒毛' },
+      { label: '先死死抓住高处栖木不敢动，等光过去再睡', outcome: '虽然心跳快得像小马达，但好在没蹭伤一根飞羽。', effects: { health: 2, happy: -2, bond: 6 }, memory: '夜惊时稳稳抓牢栖木，平安躲过一惊' },
+      { label: '小声发出「啾」的呼唤，等人类隔布回应', outcome: '听到那句熟悉「没事啦，我在呢」，立刻重新埋头羽翼安心睡去。', effects: { health: 4, happy: 8, bond: 14 }, memory: '听到人类轻声回应，一秒安心接着睡' },
     ],
   },
   {
@@ -2364,6 +2462,8 @@ const EVENTS = [
     choices: [
       { label: '人类立刻关火开窗，把我移到通风阳台', outcome: '几分钟后新鲜空气涌进来，胸口终于顺畅了！', effects: { health: -4, happy: -2, bond: 10 }, memory: '厨房油烟飘出，幸好及时转移到通风处脱险', tip: '不粘锅涂层（PTFE）过热释放的气体及浓重油烟、香薰对鸟类呼吸系统极度危险，鸟笼务必远离厨房！' },
       { label: '还在客厅晃悠没挪开，呛得一直喘气', outcome: '越喘越难受，紧急送医吸氧观察了一整晚才稳住。', effects: { health: -32, happy: -12 }, memory: '被过热锅具气味呛到呼吸困难，紧急吸氧脱险', tip: '家里养鹦鹉时，尽量避免使用香薰喷雾、除味剂和空烧不粘锅。' },
+      { label: '先转移去通风房间，同时联系异宠医生确认状态', outcome: '很快恢复清亮呼吸，人类连夜把旧不粘锅换成了铁锅！', effects: { health: -2, happy: 2, bond: 12 }, memory: '发现焦味火速转移并咨询异宠医生，平安无事', tip: '如果鸟儿出现张嘴呼吸、尾羽随呼吸剧烈上下摆动，必须立刻送医。' },
+      { label: '开空气净化器+全面通风换气后再搬回客厅', outcome: '等空气彻底清新才回家，我也重新欢快地唱起了小口哨。', effects: { health: 0, happy: 4, bond: 10 }, memory: '全面换气后再回客厅，平安化解焦味危机' },
     ],
   },
 
@@ -2378,6 +2478,8 @@ const EVENTS = [
     choices: [
       { label: '先安静适应一周，再优雅伸出小脑袋', outcome: '人类忍住了天天开箱撸我的冲动，我顺利吃下了新家第一口饭。', effects: { health: 8, happy: 8, bond: 10 }, memory: '在新躲避屋安心适应一周，顺利开食' },
       { label: '绕着温湿度计巡逻了三圈', outcome: '确认冷区凉爽、热区暖烘烘，五星级爬宠豪宅验收合格！', effects: { health: 6, happy: 10, bond: 6 }, memory: '认真巡检饲养箱温湿度，验收新豪宅' },
+      { label: '先泡进浅水盆里洗了个优雅凉水澡', outcome: '半透明的小身体盘成一颗彩色小圆环，萌得人类狂拍。', effects: { health: 8, happy: 12, bond: 8 }, memory: '在新家浅水盆盘成小圆环泡澡' },
+      { label: '钻进软木树洞只露出粉嫩鼻尖观察外面的世界', outcome: '安静又优雅，直接治好了室友对小爬宠的所有误解。', effects: { health: 6, happy: 10, bond: 12 }, memory: '在树洞口露鼻尖打量，温柔治愈全屋' },
     ],
   },
   {
@@ -2390,6 +2492,8 @@ const EVENTS = [
     choices: [
       { label: '窝进湿润躲避屋静静等蜕皮', outcome: '几天后蹭出一整张完整的透明蛇蜕，新鳞片亮得像打过蜡！', effects: { health: 10, happy: 8, bond: 6 }, memory: '蓝眼期安静躲着，顺利蜕出一张完整新衣', tip: '爬宠「蒙眼」准备蜕皮时视力模糊、易紧张，期间少上手并适当保持躲避屋湿度即可。' },
       { label: '被好奇心爆棚的人类强行掀开打量', outcome: '吓得我立刻嘶了一口气缩成球，后来安静下来还是顺利蜕完啦。', effects: { health: 2, happy: -4, bond: -2 }, memory: '蜕皮前被人强行围观，紧张缩成一团' },
+      { label: '先在水盆边慢慢磨蹭脸颊，等湿度刚刚好再换衣', outcome: '一气呵成蜕皮完成，连小眼睛的护膜都完整褪下来了。', effects: { health: 12, happy: 10, bond: 8 }, memory: '选对湿度轻松完成一次满分蜕皮' },
+      { label: '安静卷在软垫深处养精蓄锐，蜕完再现身惊艳全场', outcome: '换完新衣闪闪发光，简直像从珠宝盒里溜出来的。', effects: { health: 10, happy: 12, bond: 10 }, memory: '蜕皮出关鳞片发光，颜值拉满' },
     ],
   },
   {
@@ -2402,6 +2506,8 @@ const EVENTS = [
     choices: [
       { label: '趴在热区安稳消化满 48 小时', outcome: '肚子顺顺利利平复下来，活力值满满当当！', effects: { health: 10, happy: 8, bond: 6 }, memory: '饭后老老实实在热区躺平消化，舒服极了', tip: '玉米蛇等宠蛇喂食后 48 小时内尽量别上手把玩，以免应激吐食伤胃。' },
       { label: '饭后半小时就被抱出去「炫耀」', outcome: '晃得我胃里翻江倒海，差点把晚饭原封不动还给世界。', effects: { health: -10, happy: -6 }, memory: '刚吃饱就被拎出来把玩，差点吐食' },
+      { label: '钻进躲避屋只露个小尾巴，宣布闭关修炼', outcome: '安静消化完出来晒灯，精神饱满得鳞片都在发光。', effects: { health: 8, happy: 10, bond: 8 }, memory: '饭后闭关修炼两天，出关状态拉满' },
+      { label: '把身子搭在温热石头边伸个长长懒腰', outcome: '肚子暖暖的浑身舒畅，这就是爬宠界最高级下午茶。', effects: { health: 10, happy: 12, bond: 6 }, memory: '饭后靠在暖石上伸长懒腰，惬意满格' },
     ],
   },
   {
@@ -2415,6 +2521,8 @@ const EVENTS = [
     choices: [
       { label: '在玄关鞋柜夹层安营扎寨睡了十天', outcome: '人类翻遍全家急得快哭了，结果换鞋时和我大眼瞪小眼——立刻喜提双层锁扣豪宅！', effects: { happy: 16, bond: 4, health: -2 }, memory: '靠两毫米缝隙越狱十天，最后在鞋柜里被抓现行' },
       { label: '绕着暖呼呼的路由器盘成一圈', outcome: '当天晚上就被巡逻的人类抓了个正着，连夜把箱盖锁得死死的。', effects: { happy: 12, bond: 8 }, memory: '越狱后抱住路由器取暖，当晚就落网了' },
+      { label: '爬到书架顶上的绿萝花盆旁边打盹', outcome: '人类浇花时吓一跳又笑喷，拍照发帖配文「我家面条自己长出来了」。', effects: { happy: 16, bond: 10 }, memory: '越狱藏进绿萝花盆，被人类浇花时抓包' },
+      { label: '顺着墙角绕一圈又自己钻回箱子喝水', outcome: '主打一个「世界很大我先看看，还是家里管饭最香」。', effects: { health: 4, happy: 14, bond: 12 }, memory: '越狱兜风一圈后自己乖乖回家喝水' },
     ],
   },
   {
@@ -2429,6 +2537,8 @@ const EVENTS = [
     choices: [
       { label: '及时检修温控，重新拉稳冷热区温差', outcome: '暖意一回来，我立刻伸着小舌头恢复元气干饭了。', effects: { health: 6, happy: 6, bond: 10 }, memory: '寒潮里温控失灵，及时检修后满血复活', tip: '爬宠是变温动物，饲养箱最好搭配温控器维持冷热区温差，这样它们能自己选最舒服的位置。' },
       { label: '一直低温硬扛，连续两周拒食', outcome: '消化代谢几乎停摆，瘦了一小圈才被发现补救。', effects: { health: -18, happy: -8 }, memory: '冬季箱温偏低硬扛了两周，差点影响消化' },
+      { label: '顺手添置备用温湿度计，实时盯着两端数值', outcome: '从此整个冬天都稳稳维持在舒适区间，再也不怕寒潮突袭。', effects: { health: 10, happy: 8, bond: 12 }, memory: '添置双温湿度计稳稳扛过寒潮' },
+      { label: '挪到房间里避风的恒温角落，暂停喂食稳住状态', outcome: '先稳住温度再恢复小份开食，安然度过了降温周。', effects: { health: 6, happy: 6, bond: 10 }, memory: '降温周移至避风暖角，稳妥恢复开食' },
     ],
   },
 
@@ -2443,6 +2553,8 @@ const EVENTS = [
     choices: [
       { label: '今晚一口气狂飙五公里不带喘', outcome: '人类戴着耳塞都听见「呼噜呼噜」的转轮声，第二天给我换了静音大跑轮。', effects: { happy: 14, health: 4, bond: 6 }, memory: '一晚狂飙跑轮五公里，成功换上静音大跑轮', tip: '金丝熊体型比侏儒仓鼠大，跑轮直径一般建议 ≥ 21–25cm，避免跑步时背骨过度反弯。' },
       { label: '把木屑堆成小山丘挖了一条秘密隧道', outcome: '整只鼠往厚垫料里一钻彻底隐身，人类每天都在找我睡在哪。', effects: { happy: 12, bond: 6 }, memory: '在厚垫料里挖出人生第一条地下豪宅隧道' },
+      { label: '跑一半突然停下来发呆三秒，假装自己是雕塑', outcome: '人类以为卡机了，轻声喊我名字我又猛蹬起飞。', effects: { happy: 14, bond: 10 }, memory: '跑轮中途突然定格装雕塑，逗笑铲屎官' },
+      { label: '顺势把跑轮当成躺椅，摇摇晃晃晃睡着了', outcome: '人类笑到拍照发帖：「这是把健身房改成摇摇椅了？」', effects: { happy: 16, bond: 8 }, memory: '把静音跑轮摇成专属吊床香香入睡' },
     ],
   },
   {
@@ -2456,6 +2568,8 @@ const EVENTS = [
     choices: [
       { label: '塞到脸宽翻倍，摇摇晃晃冲回窝里卸货', outcome: '路过摄像头那一刻我像一颗长了脚的毛茸茸三角饭团，直接承包全家一整年笑点。', effects: { happy: 18, bond: 10 }, memory: '颊囊一口气塞爆脸宽翻倍，萌成三角饭团' },
       { label: '乖乖坐在手心里慢慢嚼完再讨下一颗', outcome: '虽然没憋出大脸盘子，但赢得了人类满手心的温柔夸奖。', effects: { happy: 10, bond: 14 }, memory: '坐在手心斯文嗑瓜子，融化了人类的心' },
+      { label: '把一颗大瓜子横着叼起来试图冲进窄门', outcome: '卡在窝门口试了三次角度才拐进去，聪明但不多！', effects: { happy: 16, bond: 8 }, memory: '横叼瓜子卡窝门三次，靠倔强成功进屋' },
+      { label: '边卸货边左右张望，生怕有空气偷吃我的宝贝', outcome: '小仓鼠防盗意识拉满，整座零食山安安全全。', effects: { health: 4, happy: 12, bond: 10 }, memory: '卸完零食山还四处警戒防空气偷吃' },
     ],
   },
   {
@@ -2470,6 +2584,8 @@ const EVENTS = [
     choices: [
       { label: '果断拒绝合笼，坚持一鼠一笼独享豪宅', outcome: '我继续安心当全宇宙唯一的小霸王，平安快乐每一天！', effects: { health: 8, happy: 12, bond: 8 }, memory: '成功守住一鼠一笼原则，独享整座小窝', tip: '金丝熊是严格独居动物，成年后合笼极易打架重伤甚至致死，千万别凭人类思维给它「找对象作伴」。' },
       { label: '勉强塞进来一只，晚上差点打起来', outcome: '一见面就互相亮牙追咬，幸好人类秒速分笼才没受重伤。', effects: { health: -22, happy: -14 }, memory: '强行合笼差点打架，吓得连夜分笼保平安' },
+      { label: '帮我扩建了更大的基础笼，独居也能住别墅', outcome: '丰容玩具拉满，每天忙碌得根本不想理别的鼠。', effects: { health: 10, happy: 16, bond: 10 }, memory: '升级大空间丰容独居别墅，快乐翻倍' },
+      { label: '干脆再给新来的单开一笼，隔空当礼貌邻居', outcome: '各住各的大豪宅、各转各的大跑轮，天下太平！', effects: { health: 8, happy: 12, bond: 12 }, memory: '和邻居分笼而居，各自享受满分鼠生' },
     ],
   },
   {
@@ -2484,6 +2600,8 @@ const EVENTS = [
     choices: [
       { label: '扑进无尘浴沙里疯狂翻滚干洗', outcome: '三秒钟滚成一颗蓬松大汤圆，毛又软又香完全没应激。', effects: { health: 6, happy: 14, bond: 8 }, memory: '在浴沙盆里滚成蓬松小汤圆，干洗满分', tip: '仓鼠千万不要随便水洗，极易失温和严重应激；日常准备专用浴沙干洗就够了。' },
       { label: '被误抓去冲水洗了个湿漉漉澡', outcome: '冻得直发抖吹了好久，吓得半天不敢出窝。', effects: { health: -18, happy: -12 }, memory: '误被水洗吓到发抖，好久才缓过来' },
+      { label: '先用小爪子蘸点干沙把脸颊搓三遍', outcome: '精致猪猪鼠上线，边干洗还边把沙子扒拉出一半。', effects: { health: 6, happy: 12, bond: 10 }, memory: '学会精致搓脸干洗，毛发蓬松发亮' },
+      { label: '滚完沙子直接往里埋一颗瓜子当「浴后点心」', outcome: '泡完澡顺便加个餐，鼠生享受直接封顶。', effects: { health: 4, happy: 16, bond: 8 }, memory: '在浴沙盆边洗边囤浴后小点心' },
     ],
   },
 
@@ -2498,6 +2616,8 @@ const EVENTS = [
     choices: [
       { label: '安静享受你准备的软食和温暖灯光', outcome: '小小一只也被认真照顾到老，这辈子真的很值。', effects: { health: 6, happy: 12, bond: 14 }, memory: '晚年依然被细腻照顾，享受着稳稳的暖意' },
       { label: '再对你晃晃脑袋，像刚来那天一样', outcome: '你笑着伸手轻轻碰了碰我，眼睛好像有点亮晶晶的。', effects: { happy: 14, bond: 16 }, memory: '哪怕老了也记得最初打招呼的小动作' },
+      { label: '晒着下午斜斜的阳光，稳稳睡一场长觉', outcome: '没有喧嚣，只有熟悉的温度和安心的呼吸声。', effects: { health: 8, happy: 12, bond: 12 }, memory: '在斜阳暖意里安稳享受慢节奏晚年' },
+      { label: '再慢慢走去最喜欢的小窝角落，把回忆都叠整齐', outcome: '短短几年也好、十几年也好，被认真疼过就是满分一生。', effects: { happy: 14, bond: 18 }, memory: '在最爱的小角落里把满满幸福都叠进回忆' },
     ],
   },
   {
@@ -2510,6 +2630,8 @@ const EVENTS = [
     choices: [
       { label: '开心啃一小口安全蔬果，干净清爽', outcome: '吃完心满意足抖了抖毛，精力满格！', effects: { health: 6, happy: 12, bond: 8 }, memory: '享受了洗净沥干的新鲜小蔬果加餐' },
       { label: '顺手把边边角角都藏进窝里炫光', outcome: '第二天人类打扫时才发现我偷偷藏了份「私房菜」。', effects: { happy: 12, health: -2, bond: 6 }, memory: '把零食偷偷藏进窝里，被清理时抓个现行' },
+      { label: '先凑近嗅三秒，挑最脆那片吃光', outcome: '挑食讲究派代表，人类笑着说比自己吃得还精致。', effects: { health: 4, happy: 14, bond: 10 }, memory: '精挑细选最脆蔬果，吃出了米其林仪式感' },
+      { label: '一边啃一边把残渣踩得满地都是，开心最重要', outcome: '虽然扫地任务增加了，但人类看我吃得香也跟着开心。', effects: { happy: 16, bond: 6 }, memory: '把蔬果加餐吃成欢乐小派对现场' },
     ],
   },
   {
@@ -2522,6 +2644,8 @@ const EVENTS = [
     choices: [
       { label: '盘成标准 S 形挂在树枝上假装雕塑', outcome: '人类找了我两分钟才发现我就挂在正中央，直呼「隐身大师」。', effects: { happy: 12, bond: 8 }, memory: '在新沉木上盘成 S 形雕塑，成功隐身两分钟' },
       { label: '顺着树枝一路探索到箱顶再滑下来', outcome: '来回玩了三遍滑梯，今天运动量直接超标！', effects: { health: 6, happy: 14, bond: 6 }, memory: '把新造景沉木当成滑梯玩了一整晚' },
+      { label: '绕过树杈先嗅一遍新气味再决定栖息点', outcome: '谨慎验收完毕，确认这张新床位满分舒适。', effects: { health: 8, happy: 10, bond: 8 }, memory: '仔细巡检新沉木造景，顺利验收新床位' },
+      { label: '趁夜深人静在树杈和躲避屋之间织出新巡逻路线', outcome: '第二天人类醒来发现我正得意趴在最高点看早霞。', effects: { health: 6, happy: 16, bond: 10 }, memory: '解锁沉木夜间新路线，清晨登顶晒早霞' },
     ],
   },
   {
@@ -2534,6 +2658,8 @@ const EVENTS = [
     choices: [
       { label: '把刚蜕下来的完整蛇蜕留给人类做纪念', outcome: '人类兴奋地拍照发朋友圈，说这是最酷的天然「成长日记」。', effects: { health: 8, happy: 10, bond: 12 }, memory: '留下一张完整透明蛇蜕，被当成成长纪念' },
       { label: '趁机钻进量尺卷里探出小脑袋卖萌', outcome: '量身高失败，但拍到了年度最萌大头贴。', effects: { happy: 14, bond: 10 }, memory: '量身高时钻进软尺卷，萌翻铲屎官' },
+      { label: '拉直半截身子给面子配合三秒', outcome: '量出来比去年长了整整一掌，成功升级中号躲避屋！', effects: { health: 8, happy: 12, bond: 10 }, memory: '配合量身高确认长大一大截，喜提大号窝' },
+      { label: '缠在电子秤边缘稳稳当当拍完年度体检照', outcome: '圆润匀称鳞片光滑，收获人类五星好评！', effects: { health: 10, happy: 10, bond: 12 }, memory: '年度称重拍照圆满通过，鳞片状态满分' },
     ],
   },
   {
@@ -2546,6 +2672,8 @@ const EVENTS = [
     choices: [
       { label: '绕客厅盘旋两圈，精准降落在人类头顶', outcome: '直接把人类发型踩成鸟窝，我满意地啾啾宣布「王座占领成功」。', effects: { health: 6, happy: 16, bond: 10 }, memory: '放风盘旋两圈，精准把人类头顶当成王座' },
       { label: '落在书桌边啃两下旧快递纸片解压', outcome: '咔嚓咔嚓撕纸太上头，无聊情绪瞬间清空。', effects: { happy: 14, bond: 6 }, memory: '在书桌边咔嚓撕纸解压，快乐翻倍' },
+      { label: '降落在屏幕顶上当「实时弹幕播报员」', outcome: '人类追剧我看屏，还时不时跟着BGM摇摆脑袋。', effects: { happy: 16, bond: 12 }, memory: '蹲在屏幕顶跟着剧里BGM一起摇摆脑袋' },
+      { label: '绕着房间巡航一圈，精准卡点飞回人类手心要零食', outcome: '「呼叫塔台，准备降落！」一粒谷子稳稳到手。', effects: { health: 6, happy: 14, bond: 14 }, memory: '精准降落手心完成塔台补给' },
     ],
   },
   {
@@ -2558,6 +2686,8 @@ const EVENTS = [
     choices: [
       { label: '扑进水盘疯狂扑棱，水花溅了半张桌子', outcome: '洗完变成一只湿漉漉的小鸡仔，晒太阳理毛蓬松得像颗小云朵。', effects: { health: 8, happy: 16, bond: 8 }, memory: '在浅水盘里疯狂洗澡，晒干后蓬松成云朵' },
       { label: '小心翼翼蘸两下水润湿嘴角就撤', outcome: '保持优雅路线，绝不让自己变落汤鸡。', effects: { health: 4, happy: 10, bond: 8 }, memory: '矜持蘸水洗了个脸，稳稳守住颜值' },
+      { label: '站在水盘边等人类拿小喷壶下「温水细雨」', outcome: '展开翅膀淋了个五星级森林雾浴，爽到哼起小调。', effects: { health: 8, happy: 14, bond: 14 }, memory: '展翅享受人类喷壶雾浴，惬意满分' },
+      { label: '先扑棱湿肚皮，再站到阳台上抖毛彩虹特效', outcome: '阳光穿过水雾折射出小光斑，美得像童话书插画。', effects: { health: 8, happy: 16, bond: 10 }, memory: '水浴抖毛甩出阳光小彩虹，颜值封神' },
     ],
   },
   {
@@ -2570,6 +2700,8 @@ const EVENTS = [
     choices: [
       { label: '用嘴巴一口一口运进角落筑起软堡垒', outcome: '钻进去只露出一只粉红色小鼻子，幸福感直冲天花板。', effects: { health: 8, happy: 14, bond: 8 }, memory: '用无香纸棉筑起软乎乎堡垒，露出粉鼻睡觉' },
       { label: '把垫料推成一道防风墙，严严实实堵住洞口', outcome: '彻底开启「请勿打扰」模式，睡到天昏地暗。', effects: { happy: 12, bond: 4 }, memory: '把洞口堵得严严实实，睡了一场神仙觉' },
+      { label: '挑出最软那撮垫料铺在跑轮后面当午休席', outcome: '跑完步原地躺平无缝衔接睡觉，时间管理大师。', effects: { health: 6, happy: 16, bond: 6 }, memory: '在跑轮后铺出VIP午休垫，无缝衔接睡觉' },
+      { label: '先在纸棉堆里翻个身打滚验收柔软度', outcome: '滚成一团奶油麻薯，人类站在笼外看了足足五分钟。', effects: { happy: 16, bond: 10 }, memory: '在纸棉里滚成奶油麻薯，萌翻围观人类' },
     ],
   },
 
@@ -2588,6 +2720,8 @@ const EVENTS = [
     choices: [
       { label: '小心踩稳妈妈留下的雪地脚印', outcome: '一步没滑，顺利跨过人生第一道险峻山脊。', effects: { health: 8, happy: 8, bond: 10 }, memory: '踩着妈妈的脚印翻越人生第一道雪山岩脊' },
       { label: '顽皮扑住妈妈甩过来的大尾巴玩', outcome: '妈妈无奈舔了舔我的脑袋，但那条尾巴真的太好玩了。', effects: { happy: 14, bond: 12 }, memory: '在悬崖边拿妈妈的大尾巴当毛绒玩具' },
+      { label: '站在高石上对着回音山谷发出一声奶呼呼低吼', outcome: '虽然毫无威慑力，但雪线上的云都被我吼得散开了半朵。', effects: { happy: 16, bond: 8 }, memory: '在雪线高石上对着山谷练习人生第一声低吼' },
+      { label: '趴低身子观察远处岩羊群的移动路线', outcome: '从小就带着雪山猎手的沉着，妈妈眼里满是赞许。', effects: { health: 10, happy: 8, bond: 12 }, memory: '小小年纪就开始伏低身子观察岩羊路线' },
     ],
   },
   {
@@ -2602,6 +2736,8 @@ const EVENTS = [
     choices: [
       { label: '凑近闻了三秒，留下一张绝美「大头贴」', outcome: '几个月后，这张近距离高清红外照片登上纪录片和热搜，全网都在刷「雪山之王营业了」。', effects: { happy: 16, bond: 10 }, memory: '凑近红外相机闻镜头，凭绝美大头贴火遍全网' },
       { label: '歪头盯着镜头优雅走过雪脊', outcome: '雾气缭绕中一个回眸，被摄影师封为年度最佳野生动物画面。', effects: { happy: 14, bond: 14 }, memory: '雪线之上的一个回眸，定格成年度纪录片镜头' },
+      { label: '一巴掌轻轻拍偏镜头，留下神秘毛绒爪印', outcome: '科研人员回收相机笑哭：「雪豹大哥这是嫌角度没拍出下颌线！」', effects: { happy: 18, bond: 8 }, memory: '嫌角度不好轻轻拍偏红外相机，留下爪印签名' },
+      { label: '在镜头正前方淡定打了个大哈欠露出犬齿', outcome: '霸气与萌感同时拉满，直接喜提自然保护区年度宣传封面。', effects: { happy: 16, bond: 12 }, memory: '在红外相机前打哈欠营业，喜提年度封面' },
     ],
   },
   {
@@ -2616,6 +2752,8 @@ const EVENTS = [
     choices: [
       { label: '稳稳叼住尾巴当「天然围脖」捂住口鼻', outcome: '吸进肺里的冷空气瞬间暖了不少，安安静静趴在背风岩洞里睡到雪停。', effects: { health: 10, happy: 12, bond: 8 }, memory: '暴风雪夜叼着大尾巴当围脖，凭实力抗寒' },
       { label: '缩进背风石缝里蜷成一团灰白毛球', outcome: '浑身斑纹与雪岩融为一体，一夜风雪毫发无伤。', effects: { health: 8, happy: 8, bond: 10 }, memory: '借着天然保护色与雪岩融为一体躲过暴风雪' },
+      { label: '踩着厚厚肉垫下到山腰避风松林歇脚', outcome: '松枝替我挡去大半狂风，安稳睡到天色放晴。', effects: { health: 10, happy: 10, bond: 10 }, memory: '风雪夜退至避风林带歇脚，保存满格体力' },
+      { label: '蹲在岩洞口看着雪片纷飞，静听冰原呼吸', outcome: '荒野的寒冷锤炼了我的皮毛，也让我读懂了整座雪山。', effects: { health: 6, happy: 12, bond: 14 }, memory: '在岩洞口静观暴风雪，读懂高原的脾气' },
     ],
   },
   {
@@ -2629,6 +2767,8 @@ const EVENTS = [
     choices: [
       { label: '屏住呼吸耐心潜行，等到最近一瞬再冲刺', outcome: '稳稳拿下了独立后的第一顿大餐，我真正成了这片雪山的王者。', effects: { health: 12, happy: 12, bond: 10 }, memory: '峭壁潜行成功独立捕猎，正式成长为雪山之王' },
       { label: '起跳早了一步，岩羊一溜烟跳上了绝壁', outcome: '虽然扑了个空，但摸清了这片山坡的风向和落脚点，下次绝不失手。', effects: { health: -4, happy: 4, bond: 8 }, memory: '初次独立捕猎失手，但摸清了雪线地形' },
+      { label: '绕到上风口借着碎石声掩护，稳健卡住退路', outcome: '经验值狂飙！不用蛮力也能优雅掌控这片峭壁。', effects: { health: 10, happy: 14, bond: 10 }, memory: '巧用地形卡位，展现教科书级峭壁战术' },
+      { label: '先放弃硬追高处岩羊，去山脚寻觅更容易的补给', outcome: '保存体力才是长久之道，聪明猎手从不做无谓冒险。', effects: { health: 8, happy: 8, bond: 12 }, memory: '果断保存体力换取稳妥补给，懂得高原生存之道' },
     ],
   },
 
@@ -2644,6 +2784,8 @@ const EVENTS = [
     choices: [
       { label: '晃晃悠悠站起来，十分钟就学会跟着小跑', outcome: '这片高原从不怜悯犹豫，而我天生就为奔跑而生。', effects: { health: 10, happy: 8, bond: 12 }, memory: '出生在七月飞雪的卓乃湖畔，十分钟学会奔跑' },
       { label: '先紧贴着妈妈暖烘烘的腹部缓口气', outcome: '等雪停了太阳出来，我也稳稳迈开了第一步。', effects: { health: 6, happy: 10, bond: 14 }, memory: '在妈妈庇护下熬过出生第一场夏雪' },
+      { label: '好奇舔了一口草尖上融化的冰凉雪水', outcome: '高原的第一口甘甜让我瞬间清醒，精力满满站稳蹄子！', effects: { health: 8, happy: 12, bond: 10 }, memory: '舔了一口卓乃湖畔初雪，元气满满开启羊生' },
+      { label: '跟着周围刚出生的小伙伴一起试着蹦跶两步', outcome: '虽然踉踉跄跄摔进草垫，但风里全是新生的欢喜。', effects: { health: 6, happy: 14, bond: 12 }, memory: '和同龄小羊一起踉跄起步，充满新生朝气' },
     ],
   },
   {
@@ -2658,6 +2800,8 @@ const EVENTS = [
     choices: [
       { label: '紧跟领头羊的队列，在壮阔草原上稳步前行', outcome: '成千上万道矫健的身影连成一条银色河流，连远处的镜头都忍不住屏息记录。', effects: { health: 6, happy: 14, bond: 16 }, memory: '加入数万只藏羚羊的万里迁徙，奔赴卓乃湖' },
       { label: '一边赶路一边警惕环顾四周风吹草动', outcome: '平安带着身边的小羊穿过风险地带，走完这一段生命的远征。', effects: { health: 10, happy: 8, bond: 12 }, memory: '护着同伴平安走完数百公里迁徙路' },
+      { label: '在浅水河滩旁短暂停脚饮水再加速跟队', outcome: '清澈河水洗净一路尘土，精神抖擞追上大部队。', effects: { health: 12, happy: 10, bond: 10 }, memory: '迁徙途中在浅滩畅饮雪水，活力满满归队' },
+      { label: '迎着朝阳拉响轻蹄节拍，跑出最美的剪影', outcome: '天边霞光铺满雪域，这一程成了我一生最耀眼的远行。', effects: { health: 8, happy: 16, bond: 14 }, memory: '在雪域朝霞中奔跑迁徙，定格生命高光剪影' },
     ],
   },
   {
@@ -2672,6 +2816,8 @@ const EVENTS = [
     choices: [
       { label: '排成一列，从野生动物专属通道下淡定穿过', outcome: '没有喇叭声，没有惊慌。我们平安跨过青藏铁路，继续奔向远方的湖水。', effects: { health: 8, happy: 14, bond: 16 }, memory: '从青藏铁路野生动物专属通道下平安穿过迁徙路' },
       { label: '先派胆大的领头羊试探一圈，确认安全再全速通过', outcome: '整支羊群像阅兵一样整齐穿过通道，背后是静静守护的巡护灯火。', effects: { health: 10, happy: 10, bond: 14 }, memory: '谨慎观察后带领羊群安全穿过铁路通道' },
+      { label: '护住年幼的小羊紧贴中间队形平稳过洞', outcome: '每一只小羊都安全抵达了对岸绿草坡，一个没掉队！', effects: { health: 10, happy: 12, bond: 18 }, memory: '护着小羊平安穿越通道，全队一个没掉队' },
+      { label: '穿过通道后回头望了一眼安静等待的列车', outcome: '钢铁之路与生命的古道，在这一刻温柔地避让了彼此。', effects: { health: 8, happy: 16, bond: 16 }, memory: '平安过路后回望静止的列车，见证人与自然共生' },
     ],
   },
   {
@@ -2685,6 +2831,8 @@ const EVENTS = [
     choices: [
       { label: '在草坡上安心反刍睡到天亮', outcome: '天亮时车辙早已远去，整片草原安静得像从未有人惊扰。', effects: { health: 8, happy: 10, bond: 14 }, memory: '在巡山守护的车灯远望中安心睡到天亮' },
       { label: '保持警惕抬头望了一眼，慢慢挪回族群中心', outcome: '安全的距离让我们彼此都安心，这就是最好的共存。', effects: { health: 6, happy: 8, bond: 12 }, memory: '保持安全距离，安静走过巡护站旁' },
+      { label: '静静望着山梁上那盏守夜的小灯，心里踏实了不少', outcome: '原来有人顶着高反和严寒，只为守住这片不受打扰的草原。', effects: { health: 8, happy: 12, bond: 16 }, memory: '在星空与巡护灯火间度过安宁的荒原一夜' },
+      { label: '带领同伴移去背风洼地，听着风声稳稳歇脚', outcome: '一夜无惊无险，清晨第一道金光准时洒满羊群。', effects: { health: 10, happy: 8, bond: 12 }, memory: '选好背风洼地休整，迎接清晨金色阳光' },
     ],
   },
 
@@ -2701,6 +2849,8 @@ const EVENTS = [
     choices: [
       { label: '顺便再伸个懒腰，把小耳朵抖得像圆扇子', outcome: '这张「打哈欠到脸部变形」的照片一夜火遍全网，成了全网打工人的精神嘴替！', effects: { happy: 18, bond: 10 }, memory: '在洞口打了个大哈欠，意外火成全网表情包' },
       { label: '鼓起腮帮子快速啃完一截嫩草', outcome: '小小一只干饭认真到像个毛绒团子，治愈了屏幕前无数人。', effects: { health: 8, happy: 14, bond: 10 }, memory: '鼓着腮帮子认真啃草，被拍进纪录片彩蛋' },
+      { label: '站直小短腿踮脚望风，神似草甸迷你哨兵', outcome: '一秒从表情包切换成严肃安保主任，萌感直接翻倍！', effects: { health: 6, happy: 16, bond: 12 }, memory: '踮脚站岗扮迷你哨兵，反差萌火出圈' },
+      { label: '和隔壁小雪雀打了个招呼，共享暖暖晨光', outcome: '洞口边一鼠一鸟同框晒太阳，被誉为高原最治愈邻居。', effects: { happy: 14, bond: 16 }, memory: '和借住旧洞的雪雀同框晒太阳，暖翻观众' },
     ],
   },
   {
@@ -2715,6 +2865,8 @@ const EVENTS = [
     choices: [
       { label: '零帧启动蛇皮走位，「嗖」地钻进 3 号备用洞', outcome: '我在地底下绕了个大圈从背后探头，「略略略」，把方脸先生看愣在了原地。', effects: { health: 8, happy: 16, bond: 10 }, memory: '上演极限蛇皮走位，成功从方脸藏狐嘴边溜走' },
       { label: '先发一声尖尖的「叽！」提醒全场邻居', outcome: '全草甸的鼠兔一秒全部消失回洞，留方脸大叔独自对着草原吹风。', effects: { happy: 14, bond: 16 }, memory: '一嗓子拉响全村警报，全员成功避险' },
+      { label: '原地定格不动假装是一块会呼吸的小石头', outcome: '居然靠保护色稳稳糊弄了三秒，趁他眨眼瞬间闪回洞里！', effects: { health: 6, happy: 14, bond: 10 }, memory: '装成草原小石头骗过眨眼瞬间，极限脱险' },
+      { label: '果断弃掉嘴边嫩草轻装冲刺，留得青山在', outcome: '安全进洞后从仓库里掏出干草继续嚼，一点不亏！', effects: { health: 10, happy: 12, bond: 8 }, memory: '果断丢草轻装冲刺，稳稳守住小命' },
     ],
   },
   {
@@ -2728,6 +2880,8 @@ const EVENTS = [
     choices: [
       { label: '一口气挖出十个通风洞口，帮高原留住雨水', outcome: '其实我可不只是「老鼠」——雪雀住我的旧洞，藏狐靠我吃饭，整片草甸都因我更热闹。', effects: { health: 6, happy: 12, bond: 14 }, memory: '冬天不冬眠勤奋翻土囤草，悄悄滋养整片草甸' },
       { label: '蹲在雪地上啃一口冰脆草根晒太阳', outcome: '零下十几度的阳光洒在圆耳朵上，活着本身就超可爱。', effects: { health: 8, happy: 10, bond: 10 }, memory: '在雪地里晒着冬日暖阳安稳过冬' },
+      { label: '忙着把草籽搬进储藏间，顺手替草原播种', outcome: '明年春天洞口旁边冒出最茂盛的一圈嫩绿，我功不可没！', effects: { health: 8, happy: 12, bond: 16 }, memory: '搬运草籽意外替高原完成春天播种' },
+      { label: '把废弃旧洞整理干净留给雪雀当过冬房', outcome: '小小一个洞口养活了好多高原朋友，生态链优秀员工奖非我莫属。', effects: { health: 4, happy: 14, bond: 18 }, memory: '腾出旧洞给雪雀当避风屋，堪称草原好邻居' },
     ],
   },
 
@@ -2744,6 +2898,8 @@ const EVENTS = [
     choices: [
       { label: '顶着标志性方脸，面无表情直视镜头三秒', outcome: '那一秒全国观众都笑出了眼泪，「打工人的灵魂动物」称号当场焊死在我脸上。', effects: { happy: 16, bond: 12 }, memory: '凭一张「看透红尘」的方脸火成高原顶流表情包' },
       { label: '淡定甩一下大尾巴，继续专注盯梢洞口', outcome: '业务能力与颜值反差感同时拉满，成为草原最稳健的猎手。', effects: { health: 8, happy: 12, bond: 10 }, memory: '淡定营业盯梢两小时，喜提丰盛午餐' },
+      { label: '微微侧脸展示「黄金直角腮帮子」', outcome: '镜头一拉近，方得连尺子都忍不住点头认可！', effects: { happy: 18, bond: 10 }, memory: '侧脸展示黄金直角腮帮子，笑翻纪录片观众' },
+      { label: '假装没看见镜头，慢悠悠走过草坡留下背影', outcome: '越不在意越帅气，全网评论「这狐有高人气质」。', effects: { happy: 14, bond: 14 }, memory: '冷漠背影走过草坡，被赞高原第一高人' },
     ],
   },
   {
@@ -2758,6 +2914,8 @@ const EVENTS = [
     choices: [
       { label: '略微扩建一下门口，当天直接拎包入住', outcome: '零贷款拥有高原学区房，今年带娃的窝终于稳稳搞定了！', effects: { health: 10, happy: 14, bond: 12 }, memory: '成功改造鼠兔二手洞，零成本拎包入住精装房' },
       { label: '顺手把门口踩平整，等另一只方脸来当室友', outcome: '春天一来，洞门口多了一排毛茸茸的迷你小方脸探头晒太阳。', effects: { happy: 16, bond: 16 }, memory: '喜提同款方脸伴侣，春天迎来了迷你小方脸' },
+      { label: '同时验收两处备选洞穴，实现狡狐多窟', outcome: '一套住着舒心、一套靠近草坡方便觅食，稳赚不亏！', effects: { health: 12, happy: 12, bond: 10 }, memory: '轻松拿下两处向阳二手洞，实现高原双房自由' },
+      { label: '蹲在洞口晒太阳验收采光，顺便盯梢午饭动向', outcome: '房门就是餐厅门口，打工人梦想中的极致通勤距离。', effects: { health: 8, happy: 16, bond: 10 }, memory: '喜提「洞口直通食堂」的高原黄金地段' },
     ],
   },
 
@@ -2774,6 +2932,8 @@ const EVENTS = [
     choices: [
       { label: '顶着风雪稳步迈开蹄子，带队走过雪山垭口', outcome: '一步一个脚印稳如泰山，身后的牛群紧紧跟着我的背影冲出了风雪。', effects: { health: 8, happy: 12, bond: 16 }, memory: '披霜踏雪走过零下三十度垭口，护送族群脱险' },
       { label: '把体型小的牛犊护在族群最中间背风处', outcome: '大风刮了一整夜，天亮时每一只牛都平安站了起来。', effects: { health: 6, happy: 10, bond: 18 }, memory: '用厚实身躯替幼崽挡住一夜暴风雪' },
+      { label: '低吼一声稳住阵脚，带着牛群绕往向阳山坳', outcome: '选对避风路线省下大批体力，天亮顺利重逢碧蓝晴空。', effects: { health: 10, happy: 10, bond: 14 }, memory: '机智改道向阳山坳，全群平安迎来晴天' },
+      { label: '抖抖背上的霜雪壳，顶着狂风淡定继续刨草', outcome: '风雪再大也耽误不了吃饭，这就是高原之舟的硬核底气！', effects: { health: 12, happy: 14, bond: 10 }, memory: '暴风雪中淡定刨雪啃草，展现硬核实力' },
     ],
   },
   {
@@ -2787,6 +2947,8 @@ const EVENTS = [
     choices: [
       { label: '慢悠悠轮牧啃最鲜的嫩草，养满一身能量', outcome: '到了秋天我已壮实得像一座小黑山，完全不怕寒冬啦。', effects: { health: 12, happy: 14, bond: 8 }, memory: '夏季轮牧吃得浑身油亮，蓄满过冬能量' },
       { label: '跑到清亮的小溪边痛快喝个饱', outcome: '雪水冰爽甘甜，远处雪峰倒映在水面美得像画。', effects: { health: 8, happy: 14, bond: 10 }, memory: '在雪山脚下的清亮冰川溪畔自在饮水' },
+      { label: '在松软草甸上舒舒服服打个大滚挠后背', outcome: '浑身沾满青草香，仿佛把整个高原夏天都裹在了身上。', effects: { health: 6, happy: 18, bond: 10 }, memory: '在花海草甸打滚挠背，沾满一身高原草香' },
+      { label: '站在坡顶迎风远眺，跟远方同伴默契低鸣', outcome: '辽阔山野回应着我们的声音，自在又踏实。', effects: { health: 8, happy: 12, bond: 16 }, memory: '在坡顶迎风低鸣，与族群共享辽阔夏天' },
     ],
   },
 
@@ -2802,6 +2964,8 @@ const EVENTS = [
     choices: [
       { label: '抱紧竹笋「咔嚓咔嚓」炫出仪式感', outcome: '虽然每天得花十二个小时干饭，但好吃就是最大的快乐！', effects: { health: 10, happy: 14, bond: 10 }, memory: '开启每天十二小时的快乐啃竹生涯' },
       { label: '先在湿润的苔藓坡上滚两圈再吃', outcome: '从白胖团子滚成微微带点泥的「小挖煤」，依然萌得犯规。', effects: { happy: 16, bond: 12 }, memory: '滚成「小挖煤」后抱着竹笋开心干饭' },
+      { label: '学妈妈用伪拇指稳稳剥开最嫩的笋心', outcome: '小小技能点解锁成功，啃起笋来比昨天快了一倍！', effects: { health: 12, happy: 12, bond: 10 }, memory: '解锁伪拇指剥笋技巧，干饭效率翻倍' },
+      { label: '顺手把吃剩的竹叶铺成小枕头躺平晒云', outcome: '边吃边躺的最高境界，不愧是国宝级享乐哲学。', effects: { health: 8, happy: 18, bond: 8 }, memory: '把竹叶铺成枕头躺平晒云，国宝级享受' },
     ],
   },
   {
@@ -2816,6 +2980,8 @@ const EVENTS = [
     choices: [
       { label: '「咚」地滚落草地，淡定抓起竹子继续啃', outcome: '仿佛刚才什么都没发生！只要我不尴尬，尴尬的就是那根树枝。', effects: { happy: 18, health: -1, bond: 12 }, memory: '从树上滚落草地，零秒淡定抓竹子假装无事发生' },
       { label: '就势四脚朝天仰躺在软苔藓上睡午觉', outcome: '厚实脂肪垫缓冲满分，顺手喜提一整下午云朵般的午睡。', effects: { health: 6, happy: 16, bond: 10 }, memory: '顺势摔进苔藓软垫，舒舒服服睡了场午觉' },
+      { label: '顺坡翻出三个标准黑白跟头，优雅停在竹林边', outcome: '直接解锁「滚滚体操队」保送资格，路过小鸟都看傻了。', effects: { happy: 18, bond: 14 }, memory: '顺坡连翻三个黑白跟头，优雅降落竹林边' },
+      { label: '爬起来拍拍不存在的灰，再挑根更结实的大树挑战', outcome: '哪跌倒哪再爬！圆滚滚的胜负欲也是满级的。', effects: { health: 4, happy: 16, bond: 10 }, memory: '拍拍灰再战更粗大树，滚滚从不服输' },
     ],
   },
   {
@@ -2830,6 +2996,8 @@ const EVENTS = [
     choices: [
       { label: '沿着竹林廊道溜达去隔壁山头找新朋友', outcome: '在云雾里听见了另一只滚滚的呼唤，我们的家园变得更大更连贯了。', effects: { health: 8, happy: 14, bond: 16 }, memory: '沿着国家公园生态廊道走去隔壁山头结识同伴' },
       { label: '一边走一边留个气味标记「这片笋归我」', outcome: '顺便验收了全新竹海，春天的嫩笋长得特别旺。', effects: { health: 10, happy: 12, bond: 12 }, memory: '顺利巡视新建竹林廊道，验收满满一山嫩笋' },
+      { label: '在廊道边的清澈溪水里舒舒服服泡个午间澡', outcome: '水花四溅凉爽透顶，连林间的金丝猴都在树上围观。', effects: { health: 12, happy: 16, bond: 12 }, memory: '在廊道溪水里开心泡澡，获金丝猴树上围观' },
+      { label: '踩着落满松针的软路慢慢巡游，享受零打扰山林', outcome: '没有喧闹车声，只有风吹竹叶的沙沙声伴我前行。', effects: { health: 10, happy: 14, bond: 14 }, memory: '独自享受零打扰的新建竹海生态廊道' },
     ],
   },
 
@@ -2844,6 +3012,8 @@ const EVENTS = [
     choices: [
       { label: '提前找到避风的岩凹/草甸洼地蹲守', outcome: '冷风贴着头顶呼啸过去，而我稳稳保存了全部体力。', effects: { health: 8, happy: 4, bond: 8 }, memory: '学会读懂高原云层变化，提前躲过突发风暴' },
       { label: '抓紧雨前最后半小时多吃几口丰盛草食', outcome: '淋了点小雨，好在肚子吃得饱饱的完全不慌。', effects: { health: 4, happy: 8, bond: 6 }, memory: '在阵雨前抓住窗口填饱肚子' },
+      { label: '跟着经验丰富的成年同伴挪向背风坡', outcome: '大自然的生存智慧代代相传，我们稳稳避开了最猛的冰雹。', effects: { health: 10, happy: 6, bond: 12 }, memory: '跟随前辈避开突发冰雹，学会高原求生课' },
+      { label: '等雨停后冲去迎接横跨雪峰的双道彩虹', outcome: '冰凉的水珠映着阳光闪亮，这一刻自由得无以复加。', effects: { health: 6, happy: 16, bond: 12 }, memory: '阵雨过后第一时间遇见横跨雪峰的双彩虹' },
     ],
   },
   {
@@ -2857,6 +3027,7 @@ const EVENTS = [
       { label: '头也不回地转身走向山坡深处', outcome: '我属于荒野，不属于零食袋。留给他们一个潇洒的背影就够了。', effects: { health: 8, happy: 8, bond: 12 }, memory: '面对游客保持野性距离，潇洒转身走回山林', tip: '在野外遇见野生动物时请做到「不靠近、不投喂、不留垃圾」，人类零食反而会伤害它们或改变其觅食习惯。' },
       { label: '远远停在草坡上对望十秒，确认无害后离开', outcome: '他们放下手机安静看着我，人与自然在这一刻达成最温柔的默契。', effects: { health: 6, happy: 10, bond: 14 }, memory: '在安全距离外与人类短暂对望，彼此安静守护' },
       { label: '顺着巡护员常走的背坡安静绕开', outcome: '整片山脊都静悄悄的，没有喧哗，只有高原干净的风声。', effects: { health: 10, happy: 6, bond: 10 }, memory: '机警绕开人类活动线，安静回归荒野' },
+      { label: '低头继续自己的事，用淡定诠释「这里是我的家」', outcome: '安静而礼貌的距离感，让每一次偶遇都停留在最美好的画面。', effects: { health: 8, happy: 12, bond: 14 }, memory: '在人类镜头前保持从容淡定，展现荒野主人的气度' },
     ],
     speciesChoices: {
       tibetan_fox: { badge: '藏狐专属', label: '面无表情白了一眼：拍够了没，我还忙着抓饭', outcome: '这张「无语凝噎」的抓拍直接让摄影师当场笑抖了三脚架。', effects: { happy: 16, bond: 12 }, memory: '对公路游客献上经典「无语方脸」凝视' },
@@ -2875,6 +3046,7 @@ const EVENTS = [
       { label: '放慢步速保存热量，熬过最冷的那半个月', outcome: '等到第一缕春风融化薄雪，我又听见了冰川融水叮咚流动的声音。', effects: { health: 2, happy: 6, bond: 12 }, memory: '稳稳节省体能，熬过了格外漫长的一场寒冬' },
       { label: '翻过一道背阳坡，去低海拔暖谷寻觅补给', outcome: '虽然走得累了点，但顺利发现了大片露头的嫩草和背风林。', effects: { health: 6, happy: 8, bond: 8 }, memory: '顶着大雪迁往暖谷，找到了熬过寒冬的补给' },
       { label: '和同伴背靠背抱团抵挡刺骨寒风', outcome: '风雪再大，身边的体温总能撑过最漫长的冬夜。', effects: { health: 4, happy: 10, bond: 14 }, memory: '寒冬里和同伴抱团取暖，安然迎来春天' },
+      { label: '趁中午太阳最强的一小时出来晒背回温', outcome: '高原阳光直射下来暖得像小火炉，瞬间满血复活！', effects: { health: 8, happy: 12, bond: 10 }, memory: '卡准高原正午阳光晒背回温，安然度寒冬' },
     ],
     speciesChoices: {
       yak: { badge: '牦牛专属', label: '抖抖厚毛上的雪壳，继续淡定刨雪找草', outcome: '别人都在发抖，而我自带羽绒盔甲和恒温系统。', effects: { health: 10, happy: 12, bond: 10 }, memory: '在齐蹄深雪里淡定刨雪啃草，寒冬无压力' },
@@ -2892,6 +3064,7 @@ const EVENTS = [
       { label: '趁着好光景好好养胖一身，准备迎接下一个冬天', outcome: '太阳把毛发晒得蓬松发亮，这就是生命最自在的状态。', effects: { health: 12, happy: 14, bond: 10 }, memory: '在璀璨的高原夏天蓄满力气，光芒万丈' },
       { label: '安静坐在高处俯瞰整片山川云海', outcome: '风吹过千万年不变的雪峰，我只是其中的一小段呼吸，却格外自由。', effects: { health: 8, happy: 16, bond: 16 }, memory: '在高处静看山川云海，感受荒野真正的自由' },
       { label: '趁草色最嫩，追着暖风在草坡上撒欢奔跑', outcome: '连云影都在为我鼓掌，这才是荒原最好的季节。', effects: { health: 10, happy: 16, bond: 12 }, memory: '在碧绿的高原夏天追风奔跑' },
+      { label: '在清澈河滩边安静舔水，顺便照照镜子里的自己', outcome: '毛发蓬松目光清亮，整片倒影里都是自由的模样。', effects: { health: 12, happy: 14, bond: 12 }, memory: '在倒映雪峰的河滩边饮水，定格自在模样' },
     ],
     speciesChoices: {
       tibetan_antelope: { badge: '藏羚羊专属', label: '带着刚出生的小羊，一起踏过第一片花海', outcome: '绿草如茵，远处的雪峰映着新生的希望。', effects: { health: 8, happy: 16, bond: 18 }, memory: '带着新生小羊踏过盛夏的高原花海' },
@@ -2908,6 +3081,8 @@ const EVENTS = [
     choices: [
       { label: '把最好的草坡/岩穴留给年轻的一代', outcome: '看着充满生机的新身影奔向远方，我知道这片山野还会一直热闹下去。', effects: { health: 4, happy: 12, bond: 18 }, memory: '把熟悉的家园留给年轻一代，安心慢下来' },
       { label: '每天晒晒暖阳，守着这片熟悉的山水', outcome: '雪峰依旧洁白，溪水依旧清澈，岁月格外温柔。', effects: { health: 8, happy: 12, bond: 14 }, memory: '在熟悉的山水与暖阳中安稳走过晚年' },
+      { label: '沿记忆里的老路线最后慢慢巡视一遍领地', outcome: '每一块岩石、每一条小溪都像老朋友一样向我点头致意。', effects: { health: 6, happy: 14, bond: 16 }, memory: '晚年沿老路线最后一次慢慢巡游故土' },
+      { label: '偶尔远远望见巡护队经过，安心低头打盹', outcome: '这片山林被越来越多人温柔守护，我可以放心地老去。', effects: { health: 8, happy: 14, bond: 18 }, memory: '在安宁与守护中度过温柔晚年' },
     ],
   },
   {
@@ -2920,6 +3095,8 @@ const EVENTS = [
     choices: [
       { label: '在熟悉的山风里安静闭上眼睛', outcome: '来自荒野，归于山川。我的足迹会和下一场雪融在一起。', effects: { happy: 12, bond: 16 }, memory: '在清澈的高原山风中安然归于自然' },
       { label: '最后望一眼远处蓬勃生长的族群与山林', outcome: '只要这片栖息地还在，我们的故事就会永远继续下去。', effects: { happy: 14, bond: 18 }, memory: '望着蓬勃生机的山野，圆满谢幕' },
+      { label: '沐浴着最后一片金色落日，慢慢合上眼帘', outcome: '雪山染成温柔的玫瑰金，这一生壮阔而无憾。', effects: { happy: 16, bond: 16 }, memory: '在玫瑰金色的落日里安然谢幕' },
+      { label: '把温暖留给新生的春草，随下一阵风远行', outcome: '草甸来年还会绿，雪峰依然在守望新的生命到来。', effects: { happy: 14, bond: 18 }, memory: '化作春风与新草的一部分，守护下一代' },
     ],
   },
 
@@ -2934,6 +3111,8 @@ const EVENTS = [
     choices: [
       { label: '慢下来也挺好，多陪人类窝在沙发上', outcome: '我们一个看书一个打呼，安稳得不像话。', effects: { health: 4, happy: 10, bond: 14 }, memory: '嘴角泛白后放慢节奏，成了沙发上的小棉袄' },
       { label: '依然每天叼着老玩具邀请玩一会', outcome: '眼睛亮晶晶的，仿佛还是当年那个小不点。', effects: { health: 2, happy: 12, bond: 12 }, memory: '年纪大了依然心怀少年气，叼老玩具求陪玩' },
+      { label: '午后晒太阳睡足三个小时，起来照样干饭积极', outcome: '能吃能睡就是福！人类笑着说我越来越有长辈风范了。', effects: { health: 8, happy: 12, bond: 10 }, memory: '开启退休养生模式，睡饱照样积极干饭' },
+      { label: '安静听人类唠叨工作里的烦心事，当最好的树洞', outcome: '不用说话，只要轻轻贴上去，就能接住对方全部疲惫。', effects: { health: 6, happy: 10, bond: 18 }, memory: '成了人类最安心的晚年情绪树洞' },
     ],
   },
   {
@@ -2946,6 +3125,8 @@ const EVENTS = [
     choices: [
       { label: '做了全面老年体检，饮食换成好消化版', outcome: '早发现小变化立刻调整，精神头又回来了！', effects: { health: 12, happy: 6, bond: 10 }, memory: '按时做了老年体检，换上专属老年护理餐', tip: '7 岁以上的猫狗步入中老年期，突然「喝水变多、尿变多、体重悄悄掉」很值得查查肾脏、血糖或甲状腺。' },
       { label: '觉得只是年纪大了，没去细查', outcome: '后来胃口慢慢变淡，赶紧补查调理好在有惊无险。', effects: { health: -16, happy: -4 }, memory: '忽略喝水变多的信号，后来才补做老年检查', tip: '年长宠物每年 1–2 次体检，能在还没明显难受前把小问题稳住。' },
+      { label: '在客厅和卧室各多摆一碗温水，顺便约了复查', outcome: '喝水方便了也不用多跑路，小指标稳稳守住了健康线！', effects: { health: 10, happy: 8, bond: 12 }, memory: '家里多处加摆温水并约妥复查，舒心安稳' },
+      { label: '先记录一周喝水量和体重变化，带着账本找医生', outcome: '数据一目了然，医生轻松定制了超贴心的晚年饮食方案。', effects: { health: 12, happy: 6, bond: 14 }, memory: '带齐饮水体重日记看医生，定制专属晚年方案' },
     ],
   },
   {
@@ -2958,6 +3139,8 @@ const EVENTS = [
     choices: [
       { label: '摇尾巴/竖耳朵，慢慢挪去门口迎你', outcome: '你蹲下来紧紧抱了我好久，像十多年前一样。', effects: { health: 4, happy: 12, bond: 16 }, memory: '哪怕年纪大了，依然坚持第一个迎在门口' },
       { label: '趴在阳光垫子上抬头轻轻叫一声', outcome: '你笑着走到我旁边，轻轻揉着我泛白的脑袋。', effects: { health: 6, happy: 10, bond: 14 }, memory: '在熟悉阳光垫子上安稳享受被宠爱的晚年' },
+      { label: '把下巴轻轻搁在你拖鞋上，等你脱完外套摸头', outcome: '不管过了多少年，这个迎接仪式一天都没落下过。', effects: { health: 4, happy: 14, bond: 18 }, memory: '坚持每天把下巴搁在拖鞋上迎接回家' },
+      { label: '等你在沙发坐定，再稳稳挪上软毯靠着你打盹', outcome: '彼此心跳安静而同步，这就是一生最珍贵的时光。', effects: { health: 6, happy: 14, bond: 16 }, memory: '每天晚饭后靠在人类身边同步打盹' },
     ],
   },
   {
@@ -2970,6 +3153,8 @@ const EVENTS = [
     choices: [
       { label: '靠在熟悉的手心里，安心闭上眼睛', outcome: '没有疼痛，没有害怕。这一生很短，刚好够我把所有的爱都给了你。', effects: { happy: 10, bond: 16 }, memory: '在一个暖洋洋的下午，被温柔陪伴着安然睡去' },
       { label: '在梦里变回小小一只，又朝你摇摇尾巴', outcome: '如果还有平行世界，下次我还想先遇见你。', effects: { happy: 14, bond: 14 }, memory: '带着满满的爱奔向了没有病痛的草坪' },
+      { label: '听着你轻轻喊我名字，发出最后一声满足呼噜/哼唧', outcome: '你的声音陪我走进了最暖的梦乡，再没有比这更安心的告别。', effects: { happy: 12, bond: 18 }, memory: '听着最熟悉的呼唤，心满意足地走进梦乡' },
+      { label: '把全部快乐回忆都打包进梦里，变成一颗小星星', outcome: '以后每个晴朗夜晚，抬头看一眼，我都在闪烁着陪你。', effects: { happy: 16, bond: 16 }, memory: '化作夜空里温柔闪烁的小星星，继续陪伴' },
     ],
   },
 
@@ -2986,6 +3171,8 @@ const EVENTS = [
     choices: [
       { label: '仰天长嚎「嗷呜呜——」，给全小区献歌一曲', outcome: '隔壁两只狗居然也跟着和声了，小区「西伯利亚合唱团」一夜出道。', effects: { happy: 18, bond: 4 }, memory: '跟着笛声领唱，组建小区西伯利亚合唱团' },
       { label: '先压低嗓子哼唧两声，试探人类脸色', outcome: '人类一边捂耳朵一边笑喷，递来磨牙棒成功让我「闭麦」。', effects: { happy: 12, bond: 10 }, memory: '准备开嗓时被磨牙棒成功封印' },
+      { label: '直接和人类开启「你一句我一句」双人辩论赛', outcome: '视频发到网上评论区狂笑：「这哪是吵架，这是辩论赛总决赛！」', effects: { happy: 18, bond: 12 }, memory: '和人类展开史诗级嚎叫辩论赛，笑翻全网' },
+      { label: '跑去阳台冲着天边晚霞优雅吟唱独奏', outcome: '画面悲壮得宛如草原狼王，其实下一秒就跑回客厅讨肉干。', effects: { happy: 16, bond: 8 }, memory: '冲着晚霞演完狼王独奏，转身讨肉干' },
     ],
   },
   {
@@ -3000,6 +3187,8 @@ const EVENTS = [
     choices: [
       { label: '小心翼翼叼起最轻那袋蔬菜，稳稳送到厨房', outcome: '全程没掉一根菜叶！人类感动得直接封我为「年度最佳室友」。', effects: { happy: 16, bond: 18 }, memory: '稳稳帮忙叼外卖到厨房，获评年度最佳室友' },
       { label: '热情扑上去摇尾巴欢迎，差点先闻进外卖袋', outcome: '虽然没帮上忙，但那一秒的笑容直接治好了人类一整天的疲惫。', effects: { happy: 14, bond: 14 }, memory: '靠热泪盈眶式迎接治愈人类加班疲惫' },
+      { label: '顺手把玄关拖鞋码齐，完成五星级迎宾流程', outcome: '暖男业务能力直接满分，当晚额外获赠一颗冻干鸡肉！', effects: { happy: 14, bond: 16 }, memory: '码齐拖鞋完成五星迎宾，获赠冻干鸡肉' },
+      { label: '坐门口眼神帮外卖小哥点了个「超暖好评」', outcome: '连外卖小哥都被我笑化了，夸这只大金毛实在太懂事。', effects: { happy: 16, bond: 12 }, memory: '用暖男笑容征服外卖小哥，喜提小区好口碑' },
     ],
   },
   {
@@ -3014,6 +3203,8 @@ const EVENTS = [
     choices: [
       { label: '眼神锁定，两步蹬墙飞身空中截击', outcome: '落地稳如泰山，嘴角还带着一丝「小场面」的淡定。人类眼里全是崇拜！', effects: { happy: 18, bond: 14 }, memory: '飞身空中截击扑棱蛾子，拯救了站在椅子上的人类' },
       { label: '坐地上优雅拍两下放它飞回窗外', outcome: '主打点到为止、保卫家园，还不忘回头索要一根奖励猫条。', effects: { happy: 14, bond: 12 }, memory: '轻松驱逐入侵飞蛾，顺便骗到一根猫条' },
+      { label: '发出「咔咔咔」神秘声波锁定目标轨迹', outcome: '先用气势威慑三秒再出手，中华小老虎仪式感拉满！', effects: { happy: 16, bond: 10 }, memory: '发出咔咔声波威慑飞蛾，气场拉满' },
+      { label: '故意放它飞两圈当免费陪练，最后精准收官', outcome: '既消耗了多余精力又保住了人类尊严，双赢大师。', effects: { health: 6, happy: 16, bond: 12 }, memory: '把入侵飞蛾当成免费敏捷训练陪练' },
     ],
   },
   {
@@ -3028,6 +3219,8 @@ const EVENTS = [
     choices: [
       { label: '突然清晰吐出一句「宝宝真棒！」惊呆全场', outcome: '全屋人瞬间起立鼓掌，我得意地抖了抖小羽毛又连说了五遍！', effects: { happy: 18, bond: 16 }, memory: '当着客人清晰喊出「宝宝真棒」，赢得全场鼓掌' },
       { label: '一本正经吹出自己编的火星语小段子', outcome: '虽然没人听懂，但大家一致认定我在发表获奖感言。', effects: { happy: 14, bond: 10 }, memory: '用原创火星语成功逗翻一屋客人' },
+      { label: '把「宝宝真棒」混成魔性鬼畜电音循环播放', outcome: '客人们笑到捧腹，说这比相声专场还下饭！', effects: { happy: 18, bond: 12 }, memory: '把学舌金句 remix 成鬼畜电音爆笑全场' },
+      { label: '清清嗓子抢答「恭喜发财」，直接把气氛拉满', outcome: '成功靠吉祥话多骗到一颗新鲜小米穗！', effects: { happy: 16, bond: 14 }, memory: '抢答一句吉祥话，喜提小米穗大奖' },
     ],
   },
   {
@@ -3042,6 +3235,8 @@ const EVENTS = [
     choices: [
       { label: '乖乖缠成一条彩色「活体手镯」陪她看书', outcome: '来访的朋友惊呼「原来小玉米蛇这么温柔好看」，成功打破偏见！', effects: { happy: 16, bond: 16 }, memory: '化身手腕上的彩色小手镯，帮爬宠成功圈粉' },
       { label: '伸出小舌头轻轻嗅嗅袖口，顺势钻进温暖袖子', outcome: '在袖子里探出小脑袋发呆，暖得我都快不想出来了。', effects: { happy: 14, bond: 12 }, memory: '钻进温暖袖口探头卖萌' },
+      { label: '绕过指缝慢悠悠爬成一朵彩色「蝴蝶结」', outcome: '精致花纹配暖光灯，照片一发评论区全在求同款。', effects: { happy: 18, bond: 12 }, memory: '在手心盘成彩色蝴蝶结，收获全网夸好看' },
+      { label: '顺着胳膊爬到肩膀后方当安静小围巾', outcome: '稳稳当当陪着打完一局游戏，温顺指数直接爆表。', effects: { happy: 14, bond: 14 }, memory: '化身安静彩色小围巾陪人类休闲' },
     ],
   },
   {
@@ -3055,6 +3250,8 @@ const EVENTS = [
     choices: [
       { label: '先把四周扫视三圈，再快速啃一口嫩草缩回去', outcome: '机警拉满！第一口高原春草又脆又甜。', effects: { health: 10, happy: 10, bond: 8 }, memory: '第一次探出洞口，警惕又快乐地啃到春草' },
       { label: '站在土包上学大人发出「叽——」的招呼声', outcome: '隔壁洞的小伙伴立刻冒头回应，草甸社交正式开张。', effects: { happy: 14, bond: 12 }, memory: '站在土包上脆生生喊出人生第一声「叽」' },
+      { label: '趁太阳正暖先用小爪子搓搓圆耳朵', outcome: '讲究形象的草原小精灵，第一天亮相必须蓬松可爱！', effects: { happy: 16, bond: 10 }, memory: '第一次出洞先精致搓耳洗脸' },
+      { label: '记牢洞口周围三块备选逃生通道位置', outcome: '稳妥小机灵上线，从出生第一天就点满生存技能。', effects: { health: 12, happy: 8, bond: 10 }, memory: '第一天出洞就熟记三条逃生路线' },
     ],
   },
   {
@@ -3068,6 +3265,8 @@ const EVENTS = [
     choices: [
       { label: '一秒进入「看破红尘」表情管理状态', outcome: '妈妈满意地点点头：这孩子脸够方、定力足，将来准能吃上热乎鼠兔。', effects: { health: 8, happy: 12, bond: 12 }, memory: '从小掌握「方脸淡定」绝学，获妈妈高度认可' },
       { label: '忍不住偷追一只高原蝴蝶滚进草窝', outcome: '童年就该开心一会儿，长大再练绝世方脸神功也不迟！', effects: { happy: 16, bond: 10 }, memory: '顶着迷你小方脸在草甸里追蝴蝶打滚' },
+      { label: '跟着爸爸蹲在水坑边照镜子检查脸型方不方', outcome: '水面倒影非常对称，家族颜值稳稳在线！', effects: { happy: 14, bond: 12 }, memory: '照水坑验收对称方脸，对家族颜值很满意' },
+      { label: '学大人悄悄贴地爬行练抓草籽', outcome: '小小猎手基本功扎实，已经有了草原明星潜质。', effects: { health: 10, happy: 10, bond: 10 }, memory: '贴地潜行练习扑草籽，基本功满分' },
     ],
   },
   {
@@ -3081,6 +3280,8 @@ const EVENTS = [
     choices: [
       { label: '紧贴着妈妈身侧稳稳踩过浅滩', outcome: '水花溅在厚毛上，一步不差跟上了大部队！', effects: { health: 10, happy: 10, bond: 16 }, memory: '紧贴妈妈身侧成功迈过人生第一条冰川溪流' },
       { label: '撒开小蹄子欢快蹦过浅水区', outcome: '溅了一身水珠在阳光下亮晶晶的，连牧民都笑着夸我壮实。', effects: { health: 8, happy: 14, bond: 12 }, memory: '蹦蹦跳跳跨过冰河，活力拉满' },
+      { label: '先试探性低头舔一口冰凉雪水，再稳步过河', outcome: '清甜雪水瞬间补充能量，壮实小牛犊气场初显！', effects: { health: 12, happy: 10, bond: 12 }, memory: '喝口冰川甜水再过河，能量满满' },
+      { label: '绕到水流更缓的鹅卵石滩从容渡河', outcome: '年纪虽小已经会挑安全路线，妥妥未来的领头牛苗子！', effects: { health: 10, happy: 12, bond: 14 }, memory: '机智绕行缓水滩渡河，展现领头牛天赋' },
     ],
   },
 ];
@@ -3179,12 +3380,11 @@ function rollBirth(rng = Math.random) {
 }
 
 function getResolvedChoices(ev, species) {
-  const base = Array.isArray(ev.choices) ? ev.choices.slice() : [];
+  const base = Array.isArray(ev.choices) ? ev.choices.slice(0, 4) : [];
   const exclusive = ev.speciesChoices?.[species.id];
-  if (!exclusive) return base.slice(0, 3);
-  // Keep up to 2 base options plus the species-exclusive signature option (max 3 total).
-  if (base.length >= 3) {
-    return [base[0], base[1], { ...exclusive, isExclusive: true }];
+  if (!exclusive) return base;
+  if (base.length >= 4) {
+    return [base[0], base[1], base[2], { ...exclusive, isExclusive: true }];
   }
   return [...base, { ...exclusive, isExclusive: true }];
 }
@@ -3601,7 +3801,7 @@ function createGame(birth, rng = Math.random) {
 
 
 const RUN_COUNT_KEY = 'all_creatures_run_count_v1';
-const CHOICE_KEYS = ['A', 'B', 'C'];
+const CHOICE_KEYS = ['A', 'B', 'C', 'D'];
 
 const els = {
   app: document.getElementById('app'),

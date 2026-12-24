@@ -814,7 +814,7 @@ button:focus-visible {
 .choices {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .choice-btn {
@@ -823,7 +823,7 @@ button:focus-visible {
   background: var(--card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 13px 13px;
+  padding: 11px 12px;
   display: flex;
   align-items: flex-start;
   gap: 10px;
