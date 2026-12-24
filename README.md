@@ -14,6 +14,25 @@ open /Users/shangju/Antigravity/animal-life-sim/dist/index.html
 open /Users/shangju/Antigravity/animal-life-sim/releases/v0.2-pets-12breeds.html
 ```
 
+## 线上分发测试（GitHub Pages / 腾讯云 EdgeOne Pages）
+
+### GitHub Pages（免费，已配好自动部署工作流）
+
+本仓库已内置 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)，每次推送到 `main` 都会自动把 `dist/` 发布到 GitHub Pages：
+
+1. 在 GitHub 新建一个公开（Public）空仓库。
+2. 在本地关联远程并推送代码与标签：
+   ```bash
+   cd /Users/shangju/Antigravity/animal-life-sim
+   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+   git push -u origin main --tags
+   ```
+3. 打开仓库 **Settings → Pages**，把 **Source** 选为 **GitHub Actions**，等待约 1 分钟即可通过 `https://<你的用户名>.github.io/<仓库名>/` 在手机和电脑上直接打开试玩。
+
+### 国内免费直传（访问更快）
+
+**腾讯云 EdgeOne Pages（已整合为 EdgeOne Makers）** 提供个人永久免费套餐，超额只会当月暂停不会自动扣费；注册登录后直接拖拽 `dist/` 目录即可生成可分享的 HTTPS 链接，适合发给国内朋友真机试玩。
+
 ## 版本存档与回退（Git + releases/）
 
 每次大改前都会存档一份独立可玩的单文件到 `releases/` 并打 Git Tag，随时可查看或回退：
