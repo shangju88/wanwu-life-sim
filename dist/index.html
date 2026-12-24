@@ -834,7 +834,126 @@ button:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  animation: choiceStagger 320ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
   transition: transform 110ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+
+@keyframes choiceStagger {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- Scene Micro-Animation Banner ---------------- */
+.scene-fx {
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-fx svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.scene-fx--sparkle { background: #fff6dc; border-color: #ecd18a; }
+.scene-fx--alert { background: #fceceb; border-color: #e9bcbc; }
+.scene-fx--snow { background: #e8f1f5; border-color: #c2d7e1; }
+.scene-fx--rain { background: #e5eef2; border-color: #bdd0da; }
+.scene-fx--food { background: #fdf1e4; border-color: #ebd0b0; }
+.scene-fx--sun { background: #fff4dd; border-color: #ebd29b; }
+.scene-fx--sleep { background: #e8eaf2; border-color: #c6cbde; }
+.scene-fx--run { background: #e9f3ee; border-color: #bed9cd; }
+.scene-fx--play { background: #f5eff8; border-color: #d8c6e2; }
+
+.fx-pulse { transform-origin: center; animation: fxPulse 1.8s ease-in-out infinite; }
+.fx-pulse-slow { transform-origin: center; animation: fxPulse 2.8s ease-in-out infinite; }
+.fx-pulse-d { transform-origin: center; animation: fxPulse 1.8s ease-in-out 0.6s infinite; }
+@keyframes fxPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+
+.fx-ecg {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: fxEcg 2.2s linear infinite;
+}
+@keyframes fxEcg {
+  0% { stroke-dashoffset: 280; opacity: 0.4; }
+  60% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.25; }
+}
+
+.fx-snow-1 { animation: fxFall 3.2s linear infinite; }
+.fx-snow-2 { animation: fxFall 3.8s linear 1.1s infinite; }
+.fx-snow-3 { animation: fxFall 2.9s linear 0.6s infinite; }
+@keyframes fxFall {
+  from { transform: translate(0, -10px); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translate(-18px, 34px); opacity: 0.15; }
+}
+
+.fx-rain-1 { animation: fxRain 1.15s linear infinite; }
+.fx-rain-2 { animation: fxRain 1.25s linear 0.4s infinite; }
+.fx-rain-3 { animation: fxRain 1.05s linear 0.7s infinite; }
+@keyframes fxRain {
+  from { transform: translate(4px, -12px); opacity: 0; }
+  25% { opacity: 0.85; }
+  to { transform: translate(-8px, 32px); opacity: 0; }
+}
+
+.fx-steam-1 { animation: fxSteam 2.4s ease-out infinite; }
+.fx-steam-2 { animation: fxSteam 2.4s ease-out 0.8s infinite; }
+.fx-steam-3 { animation: fxSteam 2.4s ease-out 1.6s infinite; }
+@keyframes fxSteam {
+  0% { transform: translateY(6px); opacity: 0; }
+  35% { opacity: 0.85; }
+  100% { transform: translateY(-9px); opacity: 0; }
+}
+
+.fx-paw-1 { animation: fxPaw 1.6s ease-in-out infinite; }
+.fx-paw-2 { animation: fxPaw 1.6s ease-in-out 0.4s infinite; }
+.fx-paw-3 { animation: fxPaw 1.6s ease-in-out 0.8s infinite; }
+.fx-paw-4 { animation: fxPaw 1.6s ease-in-out 1.2s infinite; }
+@keyframes fxPaw {
+  0%, 100% { transform: translateY(2px); opacity: 0.35; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+
+.fx-bubble-1 { animation: fxFloat 2.6s ease-in-out infinite; }
+.fx-bubble-2 { animation: fxFloat 3.1s ease-in-out 0.7s infinite; }
+.fx-bubble-3 { animation: fxFloat 2.3s ease-in-out 1.2s infinite; }
+@keyframes fxFloat {
+  0%, 100% { transform: translateY(4px) scale(0.95); opacity: 0.55; }
+  50% { transform: translateY(-4px) scale(1.08); opacity: 1; }
+}
+
+.fx-spin { transform-origin: 180px 18px; animation: fxSpin 14s linear infinite; }
+@keyframes fxSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Avatar feedback reaction */
+.topbar__avatar.is-happy { animation: avatarHop 480ms var(--ease-out); }
+.topbar__avatar.is-wobble { animation: avatarWobble 480ms ease-in-out; }
+@keyframes avatarHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-4px) scale(1.06); }
+}
+@keyframes avatarWobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
 }
 
 .choice-btn:hover {
@@ -950,7 +1069,22 @@ button:focus-visible {
 
 .summary-hero--early {
   border-color: #e4b4b4;
-  background: #fff9f9;
+  background: #fff7f7;
+}
+
+.summary-hero--legend {
+  border-color: #e6c263;
+  background: #fffaf0;
+}
+
+.summary-hero--bittersweet {
+  border-color: #c8c4d8;
+  background: #f6f5fa;
+}
+
+.summary-hero--ne {
+  border-color: var(--border-strong);
+  background: #f8f5ef;
 }
 
 .summary-avatar {
@@ -1974,7 +2108,7 @@ const EVENTS = [
     body: '旁边一辆刚熄火的汽车发动机盖还暖暖的，楼道口也有阿姨塞了旧棉衣的纸箱。',
     choices: [
       { label: '钻进纸箱裹紧旧棉衣熬过寒夜', outcome: '第二天太阳出来时平安无事，还喝到了好心人放的热水。', effects: { health: -4, happy: -4, bond: 4 }, memory: '寒潮夜里窝在楼道纸箱里平安熬到天亮' },
-      { label: '溜进刚熄火的车底取暖', outcome: '早起车主拍了拍引擎盖才启动，吓得我滚了出来，好在捡回一条命。', effects: { health: -10, happy: 2 }, memory: '躲车底取暖惊险逃生', tip: '冬天室外温度低，流浪小猫常躲进车轮或发动机舱取暖，开车前拍拍引擎盖能救它们一命。' },
+      { label: '溜进刚熄火的车底取暖', outcome: '早起车主拍了拍引擎盖才启动，吓得我滚了出来，好在捡回一条命。', fatalChance: 0.42, fatalKind: 'accident', fatalReason: '寒冬凌晨躲在刚熄火的发动机舱里，没能赶在启动前逃出来', fatalOutcome: '天刚蒙蒙亮引擎突然轰鸣，我连反应的时间都没有……冬天钻车底取暖，真的是一场赌命。', effects: { health: -12, happy: 2 }, memory: '躲车底取暖惊险逃生', tip: '冬天室外温度低，流浪小猫常躲进车轮或发动机舱取暖，开车前拍拍引擎盖能救它们一命。' },
       { label: '跟着小区投喂阿姨的脚步挪进半封闭车棚', outcome: '避开了寒风，第二天还多了块干燥纸板当床垫。', effects: { health: 2, happy: 4, bond: 10 }, memory: '跟着投喂阿姨找到遮风避雨的车棚新家' },
       { label: '和其他流浪同伴背靠背挤在避风墙角取暖', outcome: '大家互相靠着睡了一夜，寒风再硬也没吹透这份体温。', effects: { health: 0, happy: 6, bond: 12 }, memory: '寒潮夜里和流浪伙伴抱团取暖熬到天亮' },
     ],
@@ -2233,7 +2367,7 @@ const EVENTS = [
     body: '下腹胀胀的有点难受，我进出猫砂盆好几趟只挤出一两滴，忍不住小声叫了起来。',
     choices: [
       { label: '人类发现不对，连夜抱我去医院', outcome: '医生护住心脏再导尿减压，折腾一夜终于舒坦了，回家换上了主食湿粮和流动水。', effects: { health: -6, happy: -4, bond: 12 }, addFlags: ['good_drinker'], removeFlags: ['dry_food_only'], memory: '半夜蹲砂盆没尿，幸好连夜送医平安脱险', tip: '公猫反复进出猫砂盆、蹲姿叫唤却几乎无尿是急诊信号！可能引发危险的高血钾，别在家等天亮。' },
-      { label: '以为只是便秘，先在家观察一夜', outcome: '熬到天亮时已经吐了一次、精神差到抬不起头，元气大伤。', effects: { health: -38, happy: -14, bond: -4 }, memory: '蹲砂盆无尿拖到天亮才就医，险些酿成大祸', tip: '猫频繁蹲砂盆没尿 ≠ 便秘。尿道一旦堵死，24–48 小时内毒素和血钾飙升就会危及生命。' },
+      { label: '以为只是便秘，先在家观察一夜', outcome: '熬到天亮时已经吐了一次、精神差到抬不起头，元气大伤。', fatalChance: 0.55, fatalKind: 'illness', fatalReason: '急性尿道阻塞拖延整夜，重度高血钾引发心脏骤停', fatalOutcome: '熬到后半夜，体内急剧升高的血钾击垮了心脏。其实如果早几个小时进急诊导尿，我本来能活下来的。', effects: { health: -38, happy: -14, bond: -4 }, memory: '蹲砂盆无尿拖到天亮才就医，险些酿成大祸', tip: '猫频繁蹲砂盆没尿 ≠ 便秘。尿道一旦堵死，24–48 小时内毒素和血钾飙升就会危及生命。' },
       { label: '先拍视频发给24小时医院确认，立刻打车出发', outcome: '医生一看视频马上提醒「直接挂急诊」，抢回了最宝贵的黄金窗口。', effects: { health: -4, happy: -2, bond: 14 }, addFlags: ['good_drinker'], removeFlags: ['dry_food_only'], memory: '拍视频快速确认急诊信号，火速送医化险为夷', tip: '线上预检仅用于确认是否立刻冲急诊，真正疑似尿闭必须到院触诊、查血钾并解除阻塞。' },
       { label: '抱进安静航空箱先减少应激，同步联系医院备诊', outcome: '少受一路折腾，到院立刻就能上心电监护和检查，脱险非常顺利！', effects: { health: -4, happy: 0, bond: 14 }, addFlags: ['good_drinker'], removeFlags: ['dry_food_only'], memory: '低应激安抚转运提前备诊，顺利化解急症', tip: '怀疑尿闭转运时动作轻柔，避免挤压胀大的腹部。' },
     ],
@@ -2266,7 +2400,7 @@ const EVENTS = [
     body: '又苦又甜还有点上头。半小时后人类看见空包装盒，脸瞬间白了。',
     choices: [
       { label: '立刻带上包装袋直奔医院', outcome: '医生按体重算剂量催吐留观，有惊无险捡回一命！', effects: { health: -8, happy: -6, bond: 10 }, memory: '偷吃巧克力蛋糕连夜送医，有惊无险', tip: '巧克力、葡萄/葡萄干、木糖醇和洋葱对狗都有毒！发现误食记下时间和重量，别自行灌盐水催吐，马上联系医院。' },
-      { label: '看着还行，先喂点酸奶在家观察', outcome: '半夜突然狂吐心跳狂飙，急急忙忙抢救了很久。', effects: { health: -36, happy: -14, bond: -4 }, memory: '误食巧克力在家观望，深夜心跳狂飙紧急抢救', tip: '巧克力中毒发作有延迟，刚吃完没事不代表安全；越早专业干预，预后越好。' },
+      { label: '看着还行，先喂点酸奶在家观察', outcome: '半夜突然狂吐心跳狂飙，急急忙忙抢救了很久。', fatalChance: 0.48, fatalKind: 'illness', fatalReason: '误食黑巧克力未及时干预，可可碱毒性引发急性心律失常', fatalOutcome: '毒性的发作比想象中来得更猛。后半夜我的心跳快得像失控的鼓点，最终没能等来天亮。', effects: { health: -36, happy: -14, bond: -4 }, memory: '误食巧克力在家观望，深夜心跳狂飙紧急抢救', tip: '巧克力中毒发作有延迟，刚吃完没事不代表安全；越早专业干预，预后越好。' },
       { label: '先电话报出体重、可可含量和误食时间，按指导飞奔医院', outcome: '医院提前备好接诊，一进门就精准处置，省下了最关键的二十分钟。', effects: { health: -4, happy: -4, bond: 14 }, memory: '提前报清误食剂量再飞奔医院，抢下黄金窗口', tip: '打电话时备好「宠物体重 + 巧克力纯度/克数 + 吞食时间」，能帮医生立刻判断风险。' },
       { label: '拍下配料表确认无木糖醇等叠加毒素，再火速送医', outcome: '精准排除了多重危险，回家后巧克力全锁进了最高层柜子。', effects: { health: -6, happy: -2, bond: 12 }, memory: '拍配料表直奔医院处置，从此零食全上锁', tip: '不少烘培零食同时含巧克力、坚果或木糖醇，带着原包装去医院最稳妥。' },
     ],
@@ -2283,7 +2417,7 @@ const EVENTS = [
     body: '晚上连吃两顿饭我都吐了出来，肚子摸着也硬邦邦的。',
     choices: [
       { label: '乖乖拍片查明位置，听医生安排取出', outcome: '取完异物后家里所有线头、皮筋和袜子全进了带锁收纳箱。', effects: { health: -6, happy: -6, bond: 8 }, memory: '误吞小物件拍片取出，全家开启收纳模式', tip: '线状物（毛线、逗猫绳、发绳）卡在肠道很危险，看到露出线头千万别硬拽！' },
-      { label: '忍着不吃不喝，躲在床底不想见人', outcome: '拖了两天才去，肠道磨伤发炎吃了好多苦头。', effects: { health: -30, happy: -12 }, memory: '吞了异物硬熬两天，住院输液才慢慢恢复', tip: '频繁呕吐、不吃不喝、躲起来且肚子敏感，是消化道梗阻的常见信号。' },
+      { label: '忍着不吃不喝，躲在床底不想见人', outcome: '拖了两天才去，肠道磨伤发炎吃了好多苦头。', fatalChance: 0.36, fatalKind: 'illness', fatalReason: '线状异物滞留引发严重肠梗阻与感染', fatalOutcome: '沉默地硬熬了两天后，肠道已经撑不住了。如果能早一天拍片处理，一切本不该这样结束。', effects: { health: -30, happy: -12 }, memory: '吞了异物硬熬两天，住院输液才慢慢恢复', tip: '频繁呕吐、不吃不喝、躲起来且肚子敏感，是消化道梗阻的常见信号。' },
       { label: '把剩下的残骸一起装袋带去给医生对照', outcome: '医生一眼判断出材质和大小，用更轻巧的方式顺利取出！', effects: { health: -4, happy: -4, bond: 12 }, memory: '带上残留物配合拍片，精准微创取出异物', tip: '保留同类残骸或拍照给医生看，有助于判断是否容易在影像上显影。' },
       { label: '立刻禁食暂缓喂水并直奔医院做胃镜/影像评估', outcome: '处理得又快又干净，没挨大刀就轻松排忧解难！', effects: { health: -4, happy: -2, bond: 12 }, memory: '禁食及时就医评估，顺利化解吞异物危机', tip: '怀疑吞下异物后不要强行喂油或催吐，及时到院判断位置最安全。' },
     ],
@@ -2461,7 +2595,7 @@ const EVENTS = [
     body: '好像是锅烧得太烫忘了关小火，空气里一股说不清的刺鼻味。',
     choices: [
       { label: '人类立刻关火开窗，把我移到通风阳台', outcome: '几分钟后新鲜空气涌进来，胸口终于顺畅了！', effects: { health: -4, happy: -2, bond: 10 }, memory: '厨房油烟飘出，幸好及时转移到通风处脱险', tip: '不粘锅涂层（PTFE）过热释放的气体及浓重油烟、香薰对鸟类呼吸系统极度危险，鸟笼务必远离厨房！' },
-      { label: '还在客厅晃悠没挪开，呛得一直喘气', outcome: '越喘越难受，紧急送医吸氧观察了一整晚才稳住。', effects: { health: -32, happy: -12 }, memory: '被过热锅具气味呛到呼吸困难，紧急吸氧脱险', tip: '家里养鹦鹉时，尽量避免使用香薰喷雾、除味剂和空烧不粘锅。' },
+      { label: '还在客厅晃悠没挪开，呛得一直喘气', outcome: '越喘越难受，紧急送医吸氧观察了一整晚才稳住。', fatalChance: 0.58, fatalKind: 'accident', fatalReason: '吸入过热不粘锅涂层释放的有害气体导致急性呼吸衰竭', fatalOutcome: '小小一双肺叶根本扛不住高温涂层烟雾，我张着嘴努力吸了几口气，却再也没有睁开眼。', effects: { health: -32, happy: -12 }, memory: '被过热锅具气味呛到呼吸困难，紧急吸氧脱险', tip: '家里养鹦鹉时，尽量避免使用香薰喷雾、除味剂和空烧不粘锅。' },
       { label: '先转移去通风房间，同时联系异宠医生确认状态', outcome: '很快恢复清亮呼吸，人类连夜把旧不粘锅换成了铁锅！', effects: { health: -2, happy: 2, bond: 12 }, memory: '发现焦味火速转移并咨询异宠医生，平安无事', tip: '如果鸟儿出现张嘴呼吸、尾羽随呼吸剧烈上下摆动，必须立刻送医。' },
       { label: '开空气净化器+全面通风换气后再搬回客厅', outcome: '等空气彻底清新才回家，我也重新欢快地唱起了小口哨。', effects: { health: 0, happy: 4, bond: 10 }, memory: '全面换气后再回客厅，平安化解焦味危机' },
     ],
@@ -2583,7 +2717,7 @@ const EVENTS = [
     body: '我可是天生霸道的独居选手，家里突然多只陌生鼠我真的会炸毛。',
     choices: [
       { label: '果断拒绝合笼，坚持一鼠一笼独享豪宅', outcome: '我继续安心当全宇宙唯一的小霸王，平安快乐每一天！', effects: { health: 8, happy: 12, bond: 8 }, memory: '成功守住一鼠一笼原则，独享整座小窝', tip: '金丝熊是严格独居动物，成年后合笼极易打架重伤甚至致死，千万别凭人类思维给它「找对象作伴」。' },
-      { label: '勉强塞进来一只，晚上差点打起来', outcome: '一见面就互相亮牙追咬，幸好人类秒速分笼才没受重伤。', effects: { health: -22, happy: -14 }, memory: '强行合笼差点打架，吓得连夜分笼保平安' },
+      { label: '勉强塞进来一只，晚上差点打起来', outcome: '一见面就互相亮牙追咬，幸好人类秒速分笼才没受重伤。', fatalChance: 0.35, fatalKind: 'accident', fatalReason: '强行合笼引发严重领地争斗重伤', fatalOutcome: '夜深后领地冲突瞬间失控，等人类听见声音冲过来时，一切都已经来不及了。', effects: { health: -22, happy: -14 }, memory: '强行合笼差点打架，吓得连夜分笼保平安' },
       { label: '帮我扩建了更大的基础笼，独居也能住别墅', outcome: '丰容玩具拉满，每天忙碌得根本不想理别的鼠。', effects: { health: 10, happy: 16, bond: 10 }, memory: '升级大空间丰容独居别墅，快乐翻倍' },
       { label: '干脆再给新来的单开一笼，隔空当礼貌邻居', outcome: '各住各的大豪宅、各转各的大跑轮，天下太平！', effects: { health: 8, happy: 12, bond: 12 }, memory: '和邻居分笼而居，各自享受满分鼠生' },
     ],
@@ -3362,7 +3496,7 @@ const EVENTS = [
     body: '空气瞬间绷紧，我压低呼吸，每一块肌肉都做好了起跑准备。',
     choices: [
       { label: '立刻靠拢族群收紧阵型，把幼羊护在最里圈', outcome: '整齐有序的队形让狼无从下手，僵持片刻后它转身退去。', effects: { health: 10, happy: 8, bond: 18 }, memory: '危机时刻收紧队形护幼，成功击退高原狼' },
-      { label: '率先向外侧全速斜冲，拉开安全距离甩开追击', outcome: '时速拉满让对手望尘莫及，稳稳带队脱险！', effects: { health: 8, happy: 12, bond: 12 }, memory: '借爆发速度斜冲拉开距离，全员顺利脱险' },
+      { label: '率先向外侧全速斜冲，拉开安全距离甩开追击', outcome: '时速拉满让对手望尘莫及，稳稳带队脱险！', fatalChance: 0.22, fatalKind: 'wild', fatalReason: '在荒原追逐中体力耗尽，没能甩开高原狼', fatalOutcome: '稀薄的空气灼烧着肺部，这一次风没有站在我这边——自然法则冷峻而真实。', effects: { health: 8, happy: 12, bond: 12 }, memory: '借爆发速度斜冲拉开距离，全员顺利脱险' },
       { label: '借着河滩碎石坡折返变速，打乱对手节拍', outcome: '高原短跑冠军的灵活性直接教对手做「狼」。', effects: { health: 12, happy: 10, bond: 10 }, memory: '利用河滩折返变速，聪明甩开高原狼试探' },
       { label: '先发出一声警惕响鼻拉响全场信号', outcome: '全群一秒齐刷刷起跑，零伤亡冲上开阔高地！', effects: { health: 8, happy: 10, bond: 16 }, memory: '一声响鼻警示全群，零伤亡转移至高地' },
     ],
@@ -3412,7 +3546,7 @@ const EVENTS = [
       { label: '拉响「叽！」尖声警报，顺势闪电钻进主洞', outcome: '整片草甸一秒寂静！虽然心跳爆表，但全村无一失手。', effects: { health: 10, happy: 14, bond: 18 }, memory: '大鵟俯冲瞬间拉响全村警报并闪电入洞脱险' },
       { label: '一个急刹绕过矮草丛，从背后备用口闪现进屋', outcome: '空中猎手只抓起一撮干草，我已经在洞里呼呼喘气偷笑。', effects: { health: 8, happy: 18, bond: 10 }, memory: '急刹绕草极限闪避大鵟俯冲，教科书级走位' },
       { label: '果断贴地钻进旁边石头缝隙屏住呼吸', outcome: '靠着毛色和石块完美融为一体，成功骗过锐利鹰眼。', effects: { health: 10, happy: 12, bond: 12 }, memory: '藏进石缝屏息隐身，躲过空中突袭' },
-      { label: '拼尽全力直线冲刺十米，最后一瞬滑铲进洞', outcome: '简直是草原动作大片主角！等太阳偏西我又淡定出来晒背。', effects: { health: 6, happy: 16, bond: 12 }, memory: '最后一瞬滑铲进洞躲过大鵟，上演动作大片' },
+      { label: '拼尽全力直线冲刺十米，最后一瞬滑铲进洞', outcome: '简直是草原动作大片主角！等太阳偏西我又淡定出来晒背。', fatalChance: 0.25, fatalKind: 'wild', fatalReason: '开阔草坡直线冲刺时没能躲过大鵟俯冲', fatalOutcome: '天空的影子比我更快半秒。草原上的食物链残酷却公平，我的生命成了另一只猛禽继续飞翔的力量。', effects: { health: 6, happy: 16, bond: 12 }, memory: '最后一瞬滑铲进洞躲过大鵟，上演动作大片' },
     ],
   },
   {
@@ -3618,11 +3752,158 @@ const EVENTS = [
       { label: '闻着雨后泥土与竹笋清香，踏踏实实睡个香觉', outcome: '不被打扰的深山美梦，是最温柔的幸福。', effects: { health: 10, happy: 16, bond: 16 }, memory: '伴着竹笋清香安然入睡，享有深山美梦' },
     ],
   },
+
+  // =========================================================================
+  // SENIOR ILLNESS, AGING CARE & ALTERNATE FAREWELL (v0.7)
+  // =========================================================================
+  {
+    id: 'senior_cat_ckd',
+    stage: 'senior',
+    groups: ['cat'],
+    category: 'health',
+    scene: 'alert',
+    tag: '晚年健康',
+    title: '水碗见底得越来越快，我的背脊也悄悄瘦了下来',
+    body: '尿团比以前大了一整圈，体检报告上肾脏相关的箭头悄悄亮了起来。',
+    choices: [
+      { label: '改吃肾脏处方湿粮并遵医嘱补液，稳住每一天', outcome: '虽然每周多了一点护理小仪式，但胃口慢慢回暖，又能稳稳晒太阳打呼噜了。', effects: { health: -6, happy: 6, bond: 14 }, addFlags: ['chronic_care'], memory: '晚年查出慢性肾病，按医嘱处方粮+补液稳稳慢行', tip: '慢性肾病是老猫常见慢病，早发现、重在保证饮水、营养支持和规律复查，往往能陪很久。' },
+      { label: '觉得老了爱喝水很正常，先放着不管', outcome: '没过半年就吃不下饭吐了几次，等再送去时指标已经高得吓人。', fatalChance: 0.42, fatalKind: 'illness', fatalReason: '老年慢性肾病未及时干预，最终走向肾功能衰竭', fatalOutcome: '消瘦和口渴其实是身体最后的呼救。我慢慢不再起身去饭碗边，安静地停在了这个秋天。', effects: { health: -34, happy: -12 }, addFlags: ['chronic_care'], memory: '忽略老猫多饮消瘦信号，肾功能急转直下', tip: '7 岁以上猫咪建议定期查肌酐、尿素氮、尿比重和 SDMA，早一步发现就能多留住不少好时光。' },
+      { label: '家里多摆三处温水碗，定期复查肾功与血压', outcome: '细水长流的照顾让我舒服极了，血压指标稳稳达标。', effects: { health: -2, happy: 8, bond: 16 }, addFlags: ['chronic_care'], memory: '家里多处摆温水碗并按期复查，稳住肾脏与血压' },
+      { label: '以舒适度优先，温和加餐哄我开心吃下每一口', outcome: '人类再不逼我吃讨厌的东西，只要我愿意多舔两口就满眼星光。', effects: { health: -8, happy: 12, bond: 16 }, addFlags: ['chronic_care'], memory: '以舒适度优先温柔护理，开心度过慢病晚年' },
+    ],
+  },
+  {
+    id: 'senior_cat_arthritis',
+    stage: 'senior',
+    groups: ['cat'],
+    category: 'health',
+    scene: 'sun',
+    tag: '岁月悄悄',
+    title: '以前一步跃上衣柜，现在在床沿犹豫了三秒',
+    body: '阴雨天关节好像有点发僵，我也没年轻时那么爱梳理后背的毛了。',
+    choices: [
+      { label: '添置小台阶和发热软垫，请医生评估舒缓方案', outcome: '踩上软台阶那一刻舒服极了，当天晚上又重新爬上了人类的床尾！', effects: { health: -2, happy: 10, bond: 16 }, addFlags: ['chronic_care'], memory: '晚年骨关节发僵，添台阶+专业镇痛重回床尾', tip: '老猫骨关节炎非常普遍但极易被当成「变懒」，犹豫起跳、不爱理毛、乱排泄都可能是疼痛信号。' },
+      { label: '觉得只是老了变懒，一切照旧不调整', outcome: '每次跳下来都要默默忍受膝盖发酸，慢慢活动越来越少。', effects: { health: -20, happy: -10 }, addFlags: ['chronic_care'], memory: '关节疼痛被当成变懒，晚年越来越少走动' },
+      { label: '把猫砂盆换成低入口款，并稍微垫高食盆水碗', outcome: '不用低头费力也不必抬高腿跨盆，日常幸福感直线回升。', effects: { health: 2, happy: 12, bond: 14 }, memory: '换上低入口砂盆和抬高食盆，晚年舒服满分' },
+      { label: '改成地面温和陪玩，用轻声梳毛帮我打理后背', outcome: '既不伤关节又享受了贴贴服务，呼噜声响得像小拖拉机。', effects: { health: 0, happy: 14, bond: 16 }, memory: '改用地面温和互动与轻柔梳毛，舒心养老' },
+    ],
+  },
+  {
+    id: 'senior_dog_heart',
+    stage: 'senior',
+    groups: ['dog'],
+    category: 'health',
+    scene: 'alert',
+    tag: '晚年健康',
+    title: '晚上躺下总忍不住干咳几声，遛两百米就想歇',
+    body: '听诊器在胸口放了很久，医生轻声说：小心脏跑了这么多年，需要帮它减减负了。',
+    choices: [
+      { label: '做完心超评估，每天按点吃护心药并控盐', outcome: '两周后夜里的干咳明显少了，又能跟着人类在傍晚微风里慢走一圈。', effects: { health: -6, happy: 8, bond: 16 }, addFlags: ['chronic_care'], memory: '查出老年心脏问题，按点服药稳稳陪着晚风散步', tip: '老年犬夜间或激动时「干咳/清嗓」、运动耐力下降需排查心脏病；切忌自行停药或乱加人药。' },
+      { label: '当成普通着凉感冒，多喝温水硬扛', outcome: '喘息越来越重，半夜突然呼吸急促紧急吸氧抢救。', fatalChance: 0.45, fatalKind: 'illness', fatalReason: '老年心脏病引发急性肺水肿，错过抢救时机', fatalOutcome: '那个闷热的凌晨，胸口沉重得再也吸不上气。其实如果早点听诊服药，本可以舒服地多陪很久。', effects: { health: -36, happy: -14 }, addFlags: ['chronic_care'], memory: '老年心咳误当感冒，深夜喘息险象环生', tip: '学会在家数宠物安静熟睡时的呼吸频率，持续超过每分钟 30 次就要立刻去复查。' },
+      { label: '把长跑改成早晚十分钟慢走，回家记录熟睡呼吸', outcome: '慢下来的散步一样闻得到花香，心里格外踏实。', effects: { health: -2, happy: 10, bond: 14 }, addFlags: ['chronic_care'], memory: '改成早晚慢走并打卡数睡息，温柔守护小心脏' },
+      { label: '稳住健康体重、避开酷暑大中午出门', outcome: '少了酷热和大喘气，晚年的每一个清晨都轻盈安稳。', effects: { health: 0, happy: 8, bond: 14 }, memory: '避开闷热午后控制体重，护心细节拉满' },
+    ],
+  },
+  {
+    id: 'senior_dog_cataract',
+    stage: 'senior',
+    groups: ['dog'],
+    category: 'health',
+    scene: 'sleep',
+    tag: '岁月悄悄',
+    title: '黑眼珠蒙上了一层淡淡蓝雾，转弯偶尔轻撞桌角',
+    body: '世界慢慢变得像磨砂玻璃一样模糊，好在你喊我名字的声音依然清澈。',
+    choices: [
+      { label: '先带去区分是老年晶状体核硬化还是白内障', outcome: '搞清楚原因心里踏实多了，再也没盲目瞎担心！', effects: { health: -2, happy: 6, bond: 14 }, addFlags: ['chronic_care'], memory: '眼泛蓝雾及时查清原因，稳稳安心护理', tip: '老狗眼睛发蓝灰可能是无痛的老年核硬化，也可能是真白内障，检查后针对性防护最靠谱。' },
+      { label: '家里家具位置固定不动，桌角全部贴上软防撞条', outcome: '闭着眼睛都能背出全屋地图，从此一步都没再磕碰过！', effects: { health: 2, happy: 10, bond: 16 }, memory: '全屋贴满防撞条固定布局，盲走也超有安全感' },
+      { label: '在食盆、门口和窝边铺不同触感地垫方便认路', outcome: '脚掌一踩就知道到哪啦，信心满满继续当快乐老狗。', effects: { health: 0, happy: 12, bond: 18 }, memory: '靠不同触感地垫和熟悉声音安心认路' },
+      { label: '没太在意，周末又兴致勃勃大换家具位置', outcome: '我迷迷糊糊撞到了茶几腿，委屈得原地坐了半分钟。', effects: { health: -16, happy: -10 }, memory: '视力下降后家具乱挪，委屈磕到了桌角' },
+    ],
+  },
+  {
+    id: 'senior_pet_dental',
+    stage: 'senior',
+    groups: ['cat', 'dog'],
+    category: 'health',
+    scene: 'alert',
+    tag: '晚年健康',
+    title: '啃干粮开始往外掉渣，只敢用左边牙慢慢嚼',
+    body: '嘴角偶尔沾着一点口水，其实我不是挑食，是牙龈真的隐隐作痛。',
+    choices: [
+      { label: '术前体检合格后安排专业洁牙、处理问题坏牙', outcome: '醒来两天就重新大口干饭，连脾气都变回当年爱撒娇的样子！', effects: { health: 6, happy: 12, bond: 14 }, memory: '老年处理完坏牙，重获大口干饭自由', tip: '牙周病疼痛会让猫狗「想吃却不敢吃」，忽视还可能影响心脏和肾脏；年纪不是不能治疗的唯一禁区，关键看术前评估。' },
+      { label: '以为老了掉牙很正常，硬着头皮接着啃干粮', outcome: '吃得越来越少、人也悄悄瘦了一圈，夜里总是舔嘴发呆。', effects: { health: -22, happy: -12 }, addFlags: ['chronic_care'], memory: '忽视老年牙痛强行啃干粮，瘦了一圈' },
+      { label: '先改成温热好舔的软食泥，约医生细查口腔', outcome: '终于不用一边忍痛一边吞饭了，饭碗天天舔得锃亮！', effects: { health: 0, happy: 10, bond: 14 }, addFlags: ['chronic_care'], memory: '改换温热软食排查口腔，舒服吃好每一顿' },
+      { label: '顺便学着用宠物专用软刷定期轻护牙齿', outcome: '虽然有点不情愿，但口气清新多了，贴贴也不被嫌弃啦。', effects: { health: 4, happy: 8, bond: 12 }, memory: '开启轻柔口腔护理，晚年口气清新贴贴满分' },
+    ],
+  },
+  {
+    id: 'senior_pet_lump',
+    stage: 'senior',
+    groups: ['cat', 'dog'],
+    category: 'health',
+    scene: 'alert',
+    tag: '健康排查',
+    title: '帮我揉肚皮时，人类的手指突然停在一个小包块上',
+    body: '只有黄豆那么大，不疼也不痒，屋里的空气一下子安静了下来。',
+    choices: [
+      { label: '尽早去医院做细针穿刺检查，早定性早安心', outcome: '虚惊一场——是颗乖乖的良性小包块！全家悬着的心啪嗒落地。', effects: { health: 4, happy: 8, bond: 14 }, memory: '摸到小包块及时检查，虚惊一场安心回家', tip: '中老年宠物皮下包块无法单靠「摸着软硬」判断良恶性，早期穿刺往往几分钟就能有清晰方向。' },
+      { label: '觉得不疼不痒先放着不管，半年后再说', outcome: '包块悄悄长大不少，后来不得不做更大范围的处理。', fatalChance: 0.28, fatalKind: 'illness', fatalReason: '体表肿物拖延未查，错过早期干预窗口', fatalOutcome: '本可以很早弄清的小硬块，拖到最后耗尽了我的体力。早一点点去看，结局也许会不一样。', effects: { health: -28, happy: -10 }, addFlags: ['chronic_care'], memory: '小包块拖了半年才查，吃了更多苦头' },
+      { label: '拍照记录尺寸和位置，两周内按期复查对比', outcome: '细心追踪没放过任何变化，医生稳稳帮我守住健康关。', effects: { health: 2, happy: 8, bond: 14 }, memory: '拍照打卡记录包块变化，理性复查很安心' },
+      { label: '评估确认合适后趁小尽早处理，恢复快疤痕小', outcome: '拆线后立刻生龙活虎，从此少了一块心病！', effects: { health: 2, happy: 10, bond: 12 }, addFlags: ['chronic_care'], memory: '趁小及时处理硬块，恢复迅速无忧' },
+    ],
+  },
+  {
+    id: 'senior_exotic_aging',
+    stage: 'senior',
+    groups: ['bird', 'snake', 'hamster'],
+    category: 'health',
+    scene: 'alert',
+    tag: '晚年护理',
+    title: '年纪大了，我抓栖木/蜕皮/跑轮的劲儿都不如从前了',
+    body: '小身体最诚实，一点点温差和坡度变化都显得格外重要。',
+    choices: [
+      { label: '带去靠谱异宠专科温和评估，按需调理环境', outcome: '拿到了专属晚年养护建议，舒服地继续享受每一天。', effects: { health: -2, happy: 8, bond: 14 }, addFlags: ['chronic_care'], memory: '晚年去异宠专科评估，定制了舒适小环境' },
+      { label: '降低栖木/换厚软垫/调大躲避屋，减少磕碰损耗', outcome: '脚下软绵绵的再也不打滑，安全感直接拉满。', effects: { health: 2, happy: 10, bond: 14 }, memory: '全面改造适老软垫环境，步步安心' },
+      { label: '换成易消化温软食，少量多次慢慢补能量', outcome: '胃口安稳下来了，精神头比上个月明显亮了不少。', effects: { health: 0, happy: 10, bond: 12 }, addFlags: ['chronic_care'], memory: '改用易消化温食少量多餐，舒心养老' },
+      { label: '觉得小动物老了都这样，完全不改变照顾方式', outcome: '磕磕碰碰有点疲惫，身体元气悄悄流失了不少。', fatalChance: 0.32, fatalKind: 'illness', fatalReason: '老年小宠身体机能衰弱，未及时调整适宜环境与护理', fatalOutcome: '小小的身体熬过了好几个季节，却没能再撑过这一次冷暖交替。', effects: { health: -26, happy: -12 }, addFlags: ['chronic_care'], memory: '晚年未能及时调整适老环境，元气受损' },
+    ],
+  },
+  {
+    id: 'wild_senior_tooth',
+    stage: 'senior',
+    groups: ['wildlife'],
+    category: 'health',
+    scene: 'snow',
+    tag: '荒野暮年',
+    title: '牙齿磨平了一半，今年的暴风雪又格外冷',
+    body: '老年的荒野没有温室，嚼一口干草、追一次猎物都要使出十成力气。',
+    choices: [
+      { label: '退往低海拔背风暖谷，找嫩草与安全补给', outcome: '顺应年岁退一步，反而稳稳撑过了这个严酷冬天。', effects: { health: -4, happy: 8, bond: 14 }, addFlags: ['chronic_care'], memory: '老年机智退守暖谷，平安撑过严酷寒冬' },
+      { label: '依靠族群默契照应，稳稳跟在队伍安全位置', outcome: '老将压阵、青壮迎风，生命就是这样彼此托举着前行。', effects: { health: -2, happy: 10, bond: 18 }, addFlags: ['chronic_care'], memory: '在族群默契托举中稳稳走过迟暮之冬' },
+      { label: '放慢节奏精打细算体力，专挑容易到口的补给', outcome: '不争一时之勇，稳妥留住了再看一次春天的机会。', effects: { health: -6, happy: 8, bond: 12 }, addFlags: ['chronic_care'], memory: '精打细算体力，成功换来下一个春天' },
+      { label: '硬拼一场高风险暴风雪远行，绝不低头', outcome: '凭着一腔倔强硬生生闯了过来，但浑身元气已消耗殆尽。', fatalChance: 0.45, fatalKind: 'wild', fatalReason: '暮年体衰仍强行闯过极端暴风雪', fatalOutcome: '暴风雪呼啸了两天两夜，我的脚步终于慢了下来，安静地融进了这片洁白的高原。', effects: { health: -32, happy: 4, bond: 10 }, memory: '暮年倔强硬闯暴风雪，元气大伤' },
+    ],
+  },
+  {
+    id: 'senior_farewell_gentle_care',
+    stage: 'senior',
+    groups: ['cat', 'dog', 'bird', 'snake', 'hamster'],
+    scene: 'sleep',
+    tag: '慢病相伴',
+    title: '桌角摆着最后一张复查单，我轻轻靠在了你腿边',
+    body: '谢谢你陪着我走过变慢、变白、变脆弱的每一天，从没嫌我麻烦。',
+    choices: [
+      { label: '不强求多撑一天痛苦，在你怀里安然睡去', outcome: '没有冰冷器械，只有你温热的手心和轻轻的告别。这一生，我很圆满。', effects: { happy: 12, bond: 20 }, memory: '被温柔护着体面告别，没有痛苦只有爱' },
+      { label: '吃最后一小口最爱的小零食，心满意足闭眼', outcome: '嘴角还留着最熟悉的香味，像从前每一次回家那样。', effects: { happy: 16, bond: 18 }, memory: '带着最爱零食的香味，心满意足走进梦乡' },
+      { label: '最后一次用力蹭蹭你的掌心，记住彼此体温', outcome: '我们都红了眼眶，但相遇这件事本身就已经赢了所有告别。', effects: { happy: 10, bond: 20 }, memory: '用尽全力蹭了最后一次掌心，郑重道别' },
+      { label: '在熟悉的阳光小窝里，听着你的呼吸慢慢入眠', outcome: '没有害怕，只有稳稳的幸福。谢谢你照顾我到最后。', effects: { happy: 14, bond: 18 }, memory: '在最熟悉的阳光小窝里被爱意包裹着睡去' },
+    ],
+  },
 ];
 
 
 /* --- src/engine.js --- */
-// Weighted birth roller & multi-realm life simulation engine for 万物平行人生.
+// Weighted birth roller & multi-ending life simulation engine for 万物平行人生.
 
 
 const TOTAL_SPECIES_WEIGHT = SPECIES.reduce((sum, s) => sum + s.weight, 0);
@@ -3645,9 +3926,9 @@ const TURN_PLANS = {
     { age: '2岁', ageYears: 2, stage: 'prime' },
     { age: '4岁', ageYears: 4, stage: 'prime' },
     { age: '6岁', ageYears: 6, stage: 'prime' },
-    { age: '8岁', ageYears: 8, stage: 'prime' },
+    { age: '8岁', ageYears: 8, stage: 'senior' },
     { age: '9岁', ageYears: 9, stage: 'senior' },
-    { age: '晚年', ageYears: 11, stage: 'senior', farewell: true },
+    { age: '晚年', ageYears: 10.5, stage: 'senior', farewell: true },
   ],
   standard: [
     { age: '2个月', ageYears: 0.2, stage: 'baby' },
@@ -3656,9 +3937,9 @@ const TURN_PLANS = {
     { age: '2岁', ageYears: 2, stage: 'prime' },
     { age: '4岁', ageYears: 4, stage: 'prime' },
     { age: '6岁', ageYears: 6, stage: 'prime' },
-    { age: '8岁', ageYears: 8, stage: 'prime' },
-    { age: '10岁', ageYears: 10, stage: 'senior' },
-    { age: '晚年', ageYears: 14, stage: 'senior', farewell: true },
+    { age: '9岁', ageYears: 9, stage: 'senior' },
+    { age: '11岁', ageYears: 11, stage: 'senior' },
+    { age: '晚年', ageYears: 13, stage: 'senior', farewell: true },
   ],
 };
 
@@ -3735,21 +4016,27 @@ function isEventEligible(ev, state, stage) {
 }
 
 function isIllnessEvent(ev) {
-  return ev.category === 'health' && ev.stage === 'prime';
+  return ev.category === 'health' && (ev.stage === 'prime' || ev.stage === 'senior');
+}
+
+function isFarewellId(id) {
+  return id === 'senior_farewell' || id === 'senior_farewell_gentle_care' || id === 'wild_senior_farewell';
 }
 
 function pickEventForTurn(state, turn, rng = Math.random) {
   if (turn.farewell) {
-    const targetId = state.species.realm === 'wildlife' ? 'wild_senior_farewell' : 'senior_farewell';
-    const forced = EVENTS.find((e) => e.id === targetId);
+    let targetId = 'senior_farewell';
+    if (state.species.realm === 'wildlife') {
+      targetId = 'wild_senior_farewell';
+    } else if (state.flags.has('chronic_care') || state.stats.health < 65) {
+      targetId = 'senior_farewell_gentle_care';
+    }
+    const forced = EVENTS.find((e) => e.id === targetId) || EVENTS.find((e) => e.id === 'senior_farewell');
     if (forced) return forced;
   }
 
   let pool = EVENTS.filter(
-    (ev) =>
-      isEventEligible(ev, state, turn.stage) &&
-      ev.id !== 'senior_farewell' &&
-      ev.id !== 'wild_senior_farewell'
+    (ev) => isEventEligible(ev, state, turn.stage) && !isFarewellId(ev.id)
   );
 
   // Graceful fallback within the same species group if a stage pool is thin
@@ -3757,8 +4044,7 @@ function pickEventForTurn(state, turn, rng = Math.random) {
     pool = EVENTS.filter(
       (ev) =>
         !state.usedEventIds.has(ev.id) &&
-        ev.id !== 'senior_farewell' &&
-        ev.id !== 'wild_senior_farewell' &&
+        !isFarewellId(ev.id) &&
         Array.isArray(ev.groups) &&
         ev.groups.includes(state.species.group) &&
         (!Array.isArray(ev.speciesIds) || ev.speciesIds.includes(state.species.id)) &&
@@ -3774,12 +4060,11 @@ function pickEventForTurn(state, turn, rng = Math.random) {
         ev.groups.includes(state.species.group) &&
         (!Array.isArray(ev.speciesIds) || ev.speciesIds.includes(state.species.id)) &&
         (!Array.isArray(ev.excludeSpeciesIds) || !ev.excludeSpeciesIds.includes(state.species.id)) &&
-        ev.id !== 'senior_farewell' &&
-        ev.id !== 'wild_senior_farewell'
+        !isFarewellId(ev.id)
     );
   }
 
-  // Pet & Exotic organic optional illness trigger (never forced every run)
+  // Pet & Exotic organic optional illness trigger during prime
   if (turn.stage === 'prime' && state.species.realm !== 'wildlife') {
     const illnessPool = pool.filter(isIllnessEvent);
     const dailyPool = pool.filter((ev) => !isIllnessEvent(ev));
@@ -3792,13 +4077,13 @@ function pickEventForTurn(state, turn, rng = Math.random) {
 
     let triggerChance = 0;
     if (canTriggerIllness && matchedIllnesses.length > 0) {
-      triggerChance = state.illnessCount === 0 ? 0.12 : 0.04;
-      if (state.flags.has('dry_food_only') && state.species.group === 'cat') triggerChance += 0.05;
-      if (state.flags.has('sofa_jumper') && state.species.group === 'dog') triggerChance += 0.05;
+      triggerChance = state.illnessCount === 0 ? 0.16 : 0.06;
+      if (state.flags.has('dry_food_only') && state.species.group === 'cat') triggerChance += 0.06;
+      if (state.flags.has('sofa_jumper') && state.species.group === 'dog') triggerChance += 0.06;
       if (state.flags.has('standing_beg') && state.species.group === 'dog') triggerChance += 0.04;
-      if (state.flags.has('chubby')) triggerChance += 0.04;
+      if (state.flags.has('chubby')) triggerChance += 0.05;
       if (state.flags.has('science_care')) triggerChance -= 0.03;
-      triggerChance = Math.max(0.05, Math.min(0.26, triggerChance));
+      triggerChance = Math.max(0.06, Math.min(0.32, triggerChance));
     }
 
     if (canTriggerIllness && matchedIllnesses.length > 0 && rng() < triggerChance) {
@@ -3819,6 +4104,23 @@ function pickEventForTurn(state, turn, rng = Math.random) {
     }
   }
 
+  // Senior stage: ~36% chance per senior turn (~55% across 2 turns) to encounter aging/chronic-care
+  if (turn.stage === 'senior' && state.seniorIllnessCount === 0) {
+    const seniorIllnessPool = pool.filter(isIllnessEvent);
+    if (seniorIllnessPool.length > 0 && rng() < 0.36) {
+      return pickWeighted(
+        seniorIllnessPool,
+        (ev) => {
+          let w = 10;
+          if (Array.isArray(ev.speciesIds) && ev.speciesIds.includes(state.species.id)) w += 20;
+          if (ev.groups.length === 1) w += 10;
+          return w;
+        },
+        rng
+      );
+    }
+  }
+
   return pickWeighted(
     pool,
     (ev) => {
@@ -3836,7 +4138,26 @@ function pickEventForTurn(state, turn, rng = Math.random) {
   );
 }
 
-function formatFinalLifespan(state, isEarly, rng) {
+function classifyEndingTier(state, isEarly) {
+  if (isEarly) {
+    if (state.species.realm === 'wildlife') return 'be_wild';
+    if (state.endingKind === 'accident') return 'be_accident';
+    return 'be_illness';
+  }
+  const { health, happy, bond } = state.stats;
+  if (health < 68 || (state.flags.has('chronic_care') && health < 80)) {
+    return 'bittersweet';
+  }
+  if (health >= 86 && happy >= 88 && bond >= 86 && state.highlightCount >= 1 && !state.flags.has('chronic_care')) {
+    return 'legend';
+  }
+  if (health >= 76 && happy >= 78 && bond >= 76) {
+    return 'he';
+  }
+  return 'ne';
+}
+
+function formatFinalLifespan(state, isEarly, tier, rng) {
   if (isEarly) {
     return { years: Math.max(1, Math.round(state.currentTurnAgeYears)), label: state.age };
   }
@@ -3844,52 +4165,92 @@ function formatFinalLifespan(state, isEarly, rng) {
 
   if (state.species.lifespanClass === 'short') {
     const minM = Math.max(12, Math.round(minY * 12));
-    const maxM = Math.round(maxY * 12) + 5;
-    const bonusM = Math.round((state.stats.health - 65) * 0.12);
-    const totalM = Math.max(minM, Math.min(maxM, Math.round(minM + (maxM - minM) * (0.35 + rng() * 0.55) + bonusM)));
+    const maxM = Math.round(maxY * 12);
+    const tierShift = tier === 'legend' ? 3 : tier === 'he' ? 1 : tier === 'bittersweet' ? -4 : -2;
+    const bonusM = Math.round((state.stats.health - 70) * 0.1) + tierShift;
+    const totalM = Math.max(10, Math.min(maxM + 3, Math.round(minM + (maxM - minM) * (0.25 + rng() * 0.6) + bonusM)));
     const y = Math.floor(totalM / 12);
     const m = totalM % 12;
     return { years: y, label: m > 0 ? `${y} 岁 ${m} 个月` : `${y} 岁` };
   }
 
-  let score = (state.stats.health - 62) * 0.05;
-  if (state.flags.has('neutered')) score += 0.6;
-  if (state.flags.has('science_care')) score += 0.6;
-  if (state.flags.has('good_drinker')) score += 0.5;
-  if (state.flags.has('vaccinated')) score += 0.4;
-  if (state.flags.has('stray')) score -= 2.0;
-  if (state.flags.has('chubby')) score -= 0.6;
-  if (state.stats.bond >= 80) score += 0.4;
+  // More realistic bell-curve around species midpoint instead of always hitting max lifespan.
+  let score = (state.stats.health - 76) * 0.06;
+  if (tier === 'legend') score += 1.4;
+  else if (tier === 'bittersweet') score -= 1.6;
+  else if (tier === 'ne') score -= 0.7;
+  if (state.flags.has('neutered')) score += 0.4;
+  if (state.flags.has('science_care')) score += 0.4;
+  if (state.flags.has('good_drinker')) score += 0.3;
+  if (state.flags.has('stray')) score -= 1.8;
+  if (state.flags.has('chubby')) score -= 0.5;
+  if (state.stats.bond >= 88) score += 0.3;
 
-  const base = minY + (maxY - minY) * (0.35 + rng() * 0.55) + score;
-  const years = Math.max(minY, Math.min(maxY + 2, Math.round(base)));
+  const base = minY + (maxY - minY) * (0.22 + rng() * 0.58) + score;
+  const years = Math.max(Math.max(4, minY - 2), Math.min(maxY + 1, Math.round(base)));
   const months = Math.floor(rng() * 11) + 1;
   return { years, label: `${years} 岁 ${months} 个月` };
 }
 
-function buildEndingTitle(state, isEarly, lifespanYears) {
-  if (isEarly) return '遗憾短暂停留的平行人生';
-  if (state.species.realm === 'wildlife') {
-    if (state.highlightCount >= 2) return '登上纪录片封面的荒野传奇';
-    if (state.stats.bond >= 85 && state.stats.health >= 78) return '自由驰骋 · 山野长寿之灵';
-    return '与雪域山川共呼吸的一生';
+function buildEndingTitle(state, tier) {
+  const isWild = state.species.realm === 'wildlife';
+  switch (tier) {
+    case 'be_wild':
+      return '归于风雪的荒野法则';
+    case 'be_accident':
+      return '没能躲过的那个意外';
+    case 'be_illness':
+      return '遗憾停在那个深夜';
+    case 'legend':
+      return isWild ? '登上纪录片封面的荒野传奇' : '封神全网的顶流传奇';
+    case 'bittersweet':
+      return isWild ? '带伤走完风霜的坚韧老将' : '带着岁月勋章慢慢告别';
+    case 'ne':
+      return isWild ? '安静走完四季的荒野行者' : '普普通通却被认真爱过的一生';
+    case 'he':
+    default:
+      if (isWild) return '自由驰骋 · 山野长寿之灵';
+      if (state.flags.has('rescued')) return '逆风翻盘的被爱小宝';
+      if (state.illnessCount === 0 && state.stats.health >= 85) return '零病痛神仙毛孩子';
+      if (state.illnessCount >= 1 || state.seniorIllnessCount >= 1) return '熬过风雨、相守到老的奇迹';
+      return '被温柔爱过的一生';
   }
-  if (state.illnessCount === 0 && state.stats.happy >= 85 && state.stats.bond >= 80) {
-    return '零病痛神仙毛孩子';
+}
+
+function buildEndingBody(state, tier, label) {
+  const isWild = state.species.realm === 'wildlife';
+  const cause = state.endingCause;
+  switch (tier) {
+    case 'be_wild':
+      return `自然从不承诺童话。${cause || '在高原最残酷的一次考验里'}，我的脚步停在了 ${label}。风雪覆盖了足迹，但族群还在继续向前。`;
+    case 'be_accident':
+      return `${cause || '一场来不及反应的小意外'}，让这一世停在了 ${label}。有些风险看似微不足道，却足以改写一整段陪伴。`;
+    case 'be_illness':
+      return `${cause || '没能熬过那场来势汹汹的急症'}，这一世遗憾定格在了 ${label}。如果早一点读懂身体的求救信号，也许我们还能一起看更多个春天。`;
+    case 'bittersweet':
+      return isWild
+        ? `老年的风雪和磨平的牙齿让每一步都不容易，但我依然稳稳走完了 ${label}，带着满身荒野的勋章安然谢幕。`
+        : `晚年多了几张化验单和每天准时的照顾，可每一次摸头和温水碗都在告诉我「别怕，我陪着你」。我们互相守候，慢慢走完了 ${label}。`;
+    case 'ne':
+      return isWild
+        ? `没有惊天动地的镜头，只有日复一日的风霜与草芽。我平平稳稳地在${state.home.name}走过了 ${label}。`
+        : `没有全网爆红的大场面，就是每天准点吃饭、晒太阳、等门开。我安稳普通地在${state.home.name}走过了 ${label}。`;
+    case 'legend':
+      return isWild
+        ? `这一世我从${state.home.name}出发，活成了纪录片里耀眼的自由灵魂，风霜与高光并存地走完 ${label}。`
+        : `这一世我从${state.home.name}出发，不仅被爱意满满包围，还留下了闪闪发光的高光名场面，快乐走完 ${label}。`;
+    case 'he':
+    default:
+      return isWild
+        ? `这一世我从${state.home.name}出发，走过了 ${state.memories.length} 个风霜与高光并存的季节，在自由山野里走完 ${label}。`
+        : `这一世我从${state.home.name}出发，经历了 ${state.memories.length} 个难忘片段，在满满的爱意里平安走过了 ${label}。`;
   }
-  if (state.flags.has('rescued')) return '逆风翻盘的被爱小宝';
-  if (state.flags.has('chaos_maker') && state.stats.happy >= 80) return '拆家但被宠上天的喜剧之王';
-  if (state.flags.has('chubby')) return '圆润幸福的干饭大王';
-  if (state.highlightCount >= 1 && state.stats.happy >= 88) return '活成表情包顶流的一生';
-  if (lifespanYears >= state.species.baseLifespan[1]) return '长寿满级 · 陪伴天花板';
-  if (state.illnessCount >= 1) return '闯关成功 · 平安长大的小勇士';
-  return '被温柔爱过的一生';
 }
 
 function buildEndingTips(state) {
   if (state.tips.length > 0) {
     return {
-      title: '这一世解锁的养宠小提醒',
+      title: state.endingTier?.startsWith('be_') ? '这一世最值得记住的提醒' : '这一世解锁的养宠小提醒',
       items: state.tips.slice(-3),
     };
   }
@@ -3898,7 +4259,7 @@ function buildEndingTips(state) {
     return {
       title: '养猫家庭可以记住的小事',
       items: [
-        '这一世顺顺利利！日常多喝水、定期体检，能把很多小毛病挡在门外。',
+        '日常多喝水、定期体检，7 岁后每年关注肾功、体重与关节变化。',
         '公猫如果反复蹲砂盆却几乎没尿、一直叫唤，别犹豫立刻去医院。',
         '家里猫砂盆数量建议 ≥ 猫数 + 1，换环境时保留一块旧垫子帮助减压。',
       ],
@@ -3908,7 +4269,7 @@ function buildEndingTips(state) {
     return {
       title: '养狗家庭可以记住的小事',
       items: [
-        '这一世平平安安！出门牵好绳、按期驱虫疫苗，是最划算的长寿秘诀。',
+        '出门牵好绳、按期驱虫疫苗，老年期留意夜间干咳和散步耐力变化。',
         '巧克力、葡萄/葡萄干、木糖醇和洋葱对狗都有毒，零食一定收好。',
         '长腰或小型犬少跳高沙发、少长时间直立作揖，铺块防滑垫很护关节。',
       ],
@@ -3947,7 +4308,7 @@ function buildShareText(summary) {
     return [
       `我在《万物平行人生》随机投胎成了【${summary.species.name}】（概率 ${summary.probabilityPct}%）`,
       `出生地：${summary.home.name}｜寿命：${summary.lifespanLabel}`,
-      `称号：「${summary.title}」`,
+      `结局：「${summary.title}」`,
       highlights,
       summary.conservation.appeal,
     ].join('\n');
@@ -3955,9 +4316,9 @@ function buildShareText(summary) {
   return [
     `我在《万物平行人生》随机投胎成了【${summary.species.name}】（概率 ${summary.probabilityPct}%）`,
     `开局：${summary.home.name}｜寿命：${summary.lifespanLabel}`,
-    `称号：「${summary.title}」（超过 ${summary.percentile}% 同类生灵）`,
+    `结局：「${summary.title}」（超过 ${summary.percentile}% 同类生灵）`,
     highlights,
-    '你这一世会抽到哪种动物？',
+    '你这一世会抽到什么结局？',
   ].join('\n');
 }
 function createGame(birth, rng = Math.random) {
@@ -3983,7 +4344,11 @@ function createGame(birth, rng = Math.random) {
     flags: new Set(home.startFlags || []),
     usedEventIds: new Set(),
     illnessCount: 0,
+    seniorIllnessCount: 0,
     highlightCount: 0,
+    endingCause: null,
+    endingKind: 'illness',
+    endingTier: null,
     memories: [],
     tips: [],
     currentEvent: null,
@@ -4000,7 +4365,10 @@ function createGame(birth, rng = Math.random) {
     state.pendingOutcome = null;
     const ev = pickEventForTurn(state, turn, rng);
     state.usedEventIds.add(ev.id);
-    if (isIllnessEvent(ev)) state.illnessCount += 1;
+    if (isIllnessEvent(ev)) {
+      if (ev.stage === 'senior') state.seniorIllnessCount += 1;
+      else state.illnessCount += 1;
+    }
     if (ev.highlight) state.highlightCount += 1;
     state.currentEvent = ev;
     state.resolvedChoices = getResolvedChoices(ev, state.species);
@@ -4008,32 +4376,38 @@ function createGame(birth, rng = Math.random) {
   }
 
   function finishLife(isEarly) {
-    const { years, label } = formatFinalLifespan(state, isEarly, rng);
+    const tier = classifyEndingTier(state, isEarly);
+    state.endingTier = tier;
+    const { years, label } = formatFinalLifespan(state, isEarly, tier, rng);
     const [minY, maxY] = state.species.baseLifespan;
-    const ratio = maxY > minY ? (years - minY) / (maxY - minY) : 0.7;
+    const ratio = maxY > minY ? Math.max(0, Math.min(1, (years - minY) / (maxY - minY))) : 0.5;
     const percentile = isEarly
-      ? Math.max(8, Math.min(35, Math.round(years * 4)))
-      : Math.max(45, Math.min(99, Math.round(52 + ratio * 38 + (state.stats.bond - 60) * 0.2)));
-    const title = buildEndingTitle(state, isEarly, years);
-    const body = isEarly
-      ? `这一世还没来得及看够四季，因为身体没扛住突发状况，生命停在了 ${label}。再抽一世，也许就是完全不同的风景。`
-      : state.species.realm === 'wildlife'
-      ? `这一世我从${home.name}出发，走过了 ${state.memories.length} 个风霜与高光并存的季节，在自由山野里走完 ${label}。`
-      : `这一世我从${home.name}出发，经历了 ${state.memories.length} 个难忘片段，在满满的爱意里平安走过了 ${label}。`;
+      ? Math.max(6, Math.min(34, Math.round(years * 3.5 + 4)))
+      : tier === 'legend'
+      ? Math.max(88, Math.min(99, Math.round(88 + ratio * 11)))
+      : tier === 'bittersweet'
+      ? Math.max(38, Math.min(72, Math.round(40 + ratio * 30)))
+      : tier === 'ne'
+      ? Math.max(42, Math.min(78, Math.round(44 + ratio * 32)))
+      : Math.max(62, Math.min(94, Math.round(64 + ratio * 28)));
+    const title = buildEndingTitle(state, tier);
+    const body = buildEndingBody(state, tier, label);
 
     const summary = {
       species,
       home,
       probabilityPct,
       isEarly,
+      endingTier: tier,
       lifespanYears: years,
       lifespanLabel: label,
       percentile,
       title,
       body,
       illnessCount: state.illnessCount,
+      seniorIllnessCount: state.seniorIllnessCount,
       highlightCount: state.highlightCount,
-      memories: state.memories.slice(0, 6),
+      memories: state.memories.slice(-6),
       conservation: species.conservation || null,
       tips: species.realm === 'wildlife' ? null : buildEndingTips(state),
       stats: { ...state.stats },
@@ -4081,12 +4455,28 @@ function createGame(birth, rng = Math.random) {
       state.tips.push(choice.tip);
     }
 
+    // Check realistic fatal risk (high-risk choices or depleted health)
+    const healthDrop = choice.effects?.health || 0;
+    let isFatal = false;
+    if (state.stats.health <= 0) {
+      isFatal = true;
+    } else if (state.stats.health <= 18 && healthDrop <= -16) {
+      isFatal = true;
+    } else if (typeof choice.fatalChance === 'number' && choice.fatalChance > 0 && rng() < choice.fatalChance) {
+      isFatal = true;
+    }
+
+    if (isFatal) {
+      state.endingCause = choice.fatalReason || state.currentEvent.title;
+      state.endingKind = choice.fatalKind || (state.species.realm === 'wildlife' ? 'wild' : 'illness');
+    }
+
     state.pendingOutcome = {
       label: choice.label,
-      text: choice.outcome,
+      text: isFatal && choice.fatalOutcome ? choice.fatalOutcome : choice.outcome,
       deltas,
       tip: choice.tip || null,
-      fatal: state.stats.health <= 0,
+      fatal: isFatal,
     };
 
     return getSnapshot();
@@ -4094,7 +4484,7 @@ function createGame(birth, rng = Math.random) {
 
   function advance() {
     if (!state.pendingOutcome) return getSnapshot();
-    if (state.stats.health <= 0) {
+    if (state.pendingOutcome.fatal || state.stats.health <= 0) {
       return finishLife(true);
     }
     state.turnIndex += 1;
@@ -4116,6 +4506,7 @@ function createGame(birth, rng = Math.random) {
       stats: { ...state.stats },
       lastDeltas: { ...state.lastDeltas },
       illnessCount: state.illnessCount,
+      seniorIllnessCount: state.seniorIllnessCount,
       highlightCount: state.highlightCount,
       memories: state.memories.slice(),
       currentEvent: state.currentEvent,
@@ -4267,6 +4658,112 @@ function formatDelta(val) {
 
 function setRealm(realm) {
   els.app.dataset.realm = realm || 'pet';
+}
+
+// Lightweight scene-matched geometric SVG+CSS micro-animations
+function inferSceneKey(ev) {
+  if (ev.scene) return ev.scene;
+  if (ev.highlight) return 'sparkle';
+  const hay = `${ev.id} ${ev.tag || ''} ${ev.title || ''}`;
+  if (/health|urinary|toxic|fumes|lump|ckd|heart|dental|foreign|spine|patella/.test(hay)) return 'alert';
+  if (/winter|blizzard|storm|snow|寒潮|暴风雪|雪|冰/.test(hay)) return 'snow';
+  if (/rain|stream|river|bath|雨|溪|洗澡|水浴|水盘/.test(hay)) return 'rain';
+  if (/food|snack|cny|bamboo|paper|chocolate|干饭|过年|竹笋|瓜子|拖鞋/.test(hay)) return 'food';
+  if (/parkour|sprint|migration|walk|fetch|beach|run|迁徙|跑|遛弯|海|冲刺/.test(hay)) return 'run';
+  if (/farewell|sleep|senior_cozy|gray_whiskers|晚年|告别|困了|蓝雾|夜/.test(hay)) return 'sleep';
+  if (/sun|summer|meadow|grass|晒太阳|夏天|暖阳|草/.test(hay)) return 'sun';
+  return 'play';
+}
+
+function renderSceneAnim(ev) {
+  const key = inferSceneKey(ev);
+  let svg = '';
+  switch (key) {
+    case 'sparkle':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <path class="fx-pulse" d="M68 8 L71 15 L78 18 L71 21 L68 28 L65 21 L58 18 L65 15 Z" fill="#E3AA24"/>
+        <path class="fx-pulse-d" d="M180 4 L184 14 L194 18 L184 22 L180 32 L176 22 L166 18 L176 14 Z" fill="#DF9A16"/>
+        <path class="fx-pulse" d="M292 8 L295 15 L302 18 L295 21 L292 28 L289 21 L282 18 L289 15 Z" fill="#E3AA24"/>
+        <circle class="fx-pulse-slow" cx="126" cy="18" r="3" fill="#F0C75E"/>
+        <circle class="fx-pulse-slow" cx="234" cy="18" r="3" fill="#F0C75E"/>
+      </svg>`;
+      break;
+    case 'alert':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <path class="fx-ecg" d="M16 19 H104 L112 19 L118 13 L126 26 L134 6 L142 30 L149 19 H214 L222 19 L228 13 L236 26 L244 8 L252 28 L259 19 H344" stroke="#C84B4B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+      break;
+    case 'snow':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <g class="fx-snow-1" fill="#5D8FA8"><circle cx="72" cy="10" r="3"/><circle cx="212" cy="6" r="2.6"/><circle cx="318" cy="12" r="2.8"/></g>
+        <g class="fx-snow-2" fill="#82B0C4"><circle cx="128" cy="8" r="2.4"/><circle cx="268" cy="10" r="3"/></g>
+        <g class="fx-snow-3" fill="#4A7E96"><circle cx="172" cy="12" r="2.2"/><circle cx="40" cy="6" r="2.5"/></g>
+      </svg>`;
+      break;
+    case 'rain':
+      svg = `<svg viewBox="0 0 360 36" fill="none" stroke="#53869D" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <g class="fx-rain-1"><line x1="66" y1="6" x2="60" y2="18"/><line x1="186" y1="4" x2="180" y2="16"/><line x1="300" y1="6" x2="294" y2="18"/></g>
+        <g class="fx-rain-2"><line x1="118" y1="8" x2="112" y2="20"/><line x1="242" y1="6" x2="236" y2="18"/></g>
+        <g class="fx-rain-3"><line x1="152" y1="4" x2="146" y2="16"/><line x1="330" y1="8" x2="324" y2="20"/></g>
+      </svg>`;
+      break;
+    case 'food':
+      svg = `<svg viewBox="0 0 360 36" fill="none" stroke="#CE7D3A" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="fx-steam-1" d="M132 28 C126 22 138 16 132 10"/>
+        <path class="fx-steam-2" d="M180 28 C174 21 186 15 180 9"/>
+        <path class="fx-steam-3" d="M228 28 C222 22 234 16 228 10"/>
+        <circle cx="96" cy="20" r="2.5" fill="#E3A869" stroke="none" class="fx-pulse"/>
+        <circle cx="264" cy="20" r="2.5" fill="#E3A869" stroke="none" class="fx-pulse-d"/>
+      </svg>`;
+      break;
+    case 'run':
+      svg = `<svg viewBox="0 0 360 36" fill="#2F856B" aria-hidden="true">
+        <g class="fx-paw-1"><circle cx="96" cy="21" r="4"/><circle cx="91" cy="14" r="1.7"/><circle cx="96" cy="12" r="1.7"/><circle cx="101" cy="14" r="1.7"/></g>
+        <g class="fx-paw-2"><circle cx="152" cy="17" r="4"/><circle cx="147" cy="10" r="1.7"/><circle cx="152" cy="8" r="1.7"/><circle cx="157" cy="10" r="1.7"/></g>
+        <g class="fx-paw-3"><circle cx="208" cy="21" r="4"/><circle cx="203" cy="14" r="1.7"/><circle cx="208" cy="12" r="1.7"/><circle cx="213" cy="14" r="1.7"/></g>
+        <g class="fx-paw-4"><circle cx="264" cy="17" r="4"/><circle cx="259" cy="10" r="1.7"/><circle cx="264" cy="8" r="1.7"/><circle cx="269" cy="10" r="1.7"/></g>
+      </svg>`;
+      break;
+    case 'sun':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <g class="fx-spin" stroke="#DC9626" stroke-width="2" stroke-linecap="round">
+          <line x1="180" y1="3" x2="180" y2="8"/><line x1="180" y1="28" x2="180" y2="33"/>
+          <line x1="165" y1="18" x2="170" y2="18"/><line x1="190" y1="18" x2="195" y2="18"/>
+          <line x1="169" y1="7" x2="173" y2="11"/><line x1="187" y1="25" x2="191" y2="29"/>
+          <line x1="191" y1="7" x2="187" y2="11"/><line x1="173" y1="25" x2="169" y2="29"/>
+        </g>
+        <circle cx="180" cy="18" r="6" fill="#F0B542"/>
+      </svg>`;
+      break;
+    case 'sleep':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <path class="fx-pulse-slow" d="M183 9 A9 9 0 1 0 183 27 A7 7 0 1 1 183 9 Z" fill="#636C96"/>
+        <circle class="fx-pulse" cx="122" cy="13" r="2.2" fill="#8C94BA"/>
+        <circle class="fx-pulse-d" cx="238" cy="15" r="2.4" fill="#8C94BA"/>
+        <circle class="fx-pulse" cx="268" cy="24" r="1.8" fill="#A6ADC9"/>
+        <circle class="fx-pulse-d" cx="92" cy="23" r="1.8" fill="#A6ADC9"/>
+      </svg>`;
+      break;
+    case 'play':
+    default:
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <circle class="fx-bubble-1" cx="110" cy="20" r="6" stroke="#9B6FB3" stroke-width="1.8" fill="rgba(182,140,204,0.22)"/>
+        <circle class="fx-bubble-2" cx="180" cy="17" r="7.5" stroke="#855C9C" stroke-width="1.8" fill="rgba(182,140,204,0.25)"/>
+        <circle class="fx-bubble-3" cx="250" cy="20" r="5.5" stroke="#9B6FB3" stroke-width="1.8" fill="rgba(182,140,204,0.22)"/>
+      </svg>`;
+      break;
+  }
+  return `<div class="scene-fx scene-fx--${key}">${svg}</div>`;
+}
+
+function triggerAvatarReaction(deltas) {
+  els.topbarAvatar.classList.remove('is-happy', 'is-wobble');
+  void els.topbarAvatar.offsetWidth;
+  if ((deltas?.health || 0) <= -8) {
+    els.topbarAvatar.classList.add('is-wobble');
+  } else if ((deltas?.happy || 0) > 0 || (deltas?.bond || 0) > 0) {
+    els.topbarAvatar.classList.add('is-happy');
+  }
 }
 
 function renderDeltaPills(deltas, meterLabels) {
@@ -4453,6 +4950,9 @@ function renderLifeView(snap) {
   els.topbarHome.textContent = snap.home.shortName;
   syncRunPill();
   renderMeters(snap.stats, snap.meterLabels, snap.pendingOutcome ? snap.lastDeltas : {});
+  if (snap.pendingOutcome) {
+    triggerAvatarReaction(snap.lastDeltas);
+  }
 
   const recentMemories = snap.pendingOutcome ? snap.memories.slice(-4, -1) : snap.memories.slice(-4);
   const memoriesHtml = recentMemories.length
@@ -4504,11 +5004,11 @@ function renderLifeView(snap) {
     `;
   } else {
     actionArea = `
-      <div class="choices fade-up">
+      <div class="choices">
         ${snap.resolvedChoices
           .map(
             (c, idx) => `
-          <button type="button" class="choice-btn" data-action="choose" data-index="${idx}">
+          <button type="button" class="choice-btn" style="--i:${idx}" data-action="choose" data-index="${idx}">
             <span class="choice-btn__dot">${CHOICE_KEYS[idx] || idx + 1}</span>
             <span class="choice-btn__content">
               <span class="choice-btn__label">${esc(c.label)}</span>
@@ -4528,6 +5028,7 @@ function renderLifeView(snap) {
         <span class="${tagCls}">${esc(tagText)}</span>
       </div>
       <h2 class="event-title">${esc(ev.title)}</h2>
+      ${renderSceneAnim(ev)}
       <p class="event-body">${esc(ev.body)}</p>
     </article>
     ${actionArea}
@@ -4587,10 +5088,27 @@ function renderSummaryView(snap) {
     `;
   }
 
+  const heroTierClass = s.isEarly
+    ? 'summary-hero--early'
+    : s.endingTier === 'legend'
+    ? 'summary-hero--legend'
+    : s.endingTier === 'bittersweet'
+    ? 'summary-hero--bittersweet'
+    : s.endingTier === 'ne'
+    ? 'summary-hero--ne'
+    : '';
+  const tierPillClass = s.isEarly
+    ? 'soft-pill--rose'
+    : s.endingTier === 'legend'
+    ? 'soft-pill--amber'
+    : s.endingTier === 'bittersweet'
+    ? 'soft-pill'
+    : 'soft-pill--accent';
+
   els.viewport.innerHTML = `
-    <div class="summary-hero ${s.isEarly ? 'summary-hero--early' : ''} fade-up">
+    <div class="summary-hero ${heroTierClass} fade-up">
       <div class="summary-avatar">${renderSpeciesSvg(s.species)}</div>
-      <span class="soft-pill ${s.isEarly ? 'soft-pill--rose' : 'soft-pill--accent'}">${esc(s.title)}</span>
+      <span class="soft-pill ${tierPillClass}">${esc(s.title)}</span>
       <div class="summary-lifespan">${esc(s.lifespanLabel)}</div>
       <span class="soft-pill ${s.species.realm === 'wildlife' ? 'soft-pill--pine' : 'soft-pill--sage'}">
         ${s.species.realm === 'wildlife' ? `${esc(s.species.speciesLabel)} · ${esc(s.home.shortName)}` : `超过了 ${s.percentile}% 的同类生灵`}

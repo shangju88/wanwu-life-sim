@@ -827,7 +827,126 @@ button:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  animation: choiceStagger 320ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
   transition: transform 110ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+
+@keyframes choiceStagger {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- Scene Micro-Animation Banner ---------------- */
+.scene-fx {
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-fx svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.scene-fx--sparkle { background: #fff6dc; border-color: #ecd18a; }
+.scene-fx--alert { background: #fceceb; border-color: #e9bcbc; }
+.scene-fx--snow { background: #e8f1f5; border-color: #c2d7e1; }
+.scene-fx--rain { background: #e5eef2; border-color: #bdd0da; }
+.scene-fx--food { background: #fdf1e4; border-color: #ebd0b0; }
+.scene-fx--sun { background: #fff4dd; border-color: #ebd29b; }
+.scene-fx--sleep { background: #e8eaf2; border-color: #c6cbde; }
+.scene-fx--run { background: #e9f3ee; border-color: #bed9cd; }
+.scene-fx--play { background: #f5eff8; border-color: #d8c6e2; }
+
+.fx-pulse { transform-origin: center; animation: fxPulse 1.8s ease-in-out infinite; }
+.fx-pulse-slow { transform-origin: center; animation: fxPulse 2.8s ease-in-out infinite; }
+.fx-pulse-d { transform-origin: center; animation: fxPulse 1.8s ease-in-out 0.6s infinite; }
+@keyframes fxPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+
+.fx-ecg {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: fxEcg 2.2s linear infinite;
+}
+@keyframes fxEcg {
+  0% { stroke-dashoffset: 280; opacity: 0.4; }
+  60% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.25; }
+}
+
+.fx-snow-1 { animation: fxFall 3.2s linear infinite; }
+.fx-snow-2 { animation: fxFall 3.8s linear 1.1s infinite; }
+.fx-snow-3 { animation: fxFall 2.9s linear 0.6s infinite; }
+@keyframes fxFall {
+  from { transform: translate(0, -10px); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translate(-18px, 34px); opacity: 0.15; }
+}
+
+.fx-rain-1 { animation: fxRain 1.15s linear infinite; }
+.fx-rain-2 { animation: fxRain 1.25s linear 0.4s infinite; }
+.fx-rain-3 { animation: fxRain 1.05s linear 0.7s infinite; }
+@keyframes fxRain {
+  from { transform: translate(4px, -12px); opacity: 0; }
+  25% { opacity: 0.85; }
+  to { transform: translate(-8px, 32px); opacity: 0; }
+}
+
+.fx-steam-1 { animation: fxSteam 2.4s ease-out infinite; }
+.fx-steam-2 { animation: fxSteam 2.4s ease-out 0.8s infinite; }
+.fx-steam-3 { animation: fxSteam 2.4s ease-out 1.6s infinite; }
+@keyframes fxSteam {
+  0% { transform: translateY(6px); opacity: 0; }
+  35% { opacity: 0.85; }
+  100% { transform: translateY(-9px); opacity: 0; }
+}
+
+.fx-paw-1 { animation: fxPaw 1.6s ease-in-out infinite; }
+.fx-paw-2 { animation: fxPaw 1.6s ease-in-out 0.4s infinite; }
+.fx-paw-3 { animation: fxPaw 1.6s ease-in-out 0.8s infinite; }
+.fx-paw-4 { animation: fxPaw 1.6s ease-in-out 1.2s infinite; }
+@keyframes fxPaw {
+  0%, 100% { transform: translateY(2px); opacity: 0.35; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+
+.fx-bubble-1 { animation: fxFloat 2.6s ease-in-out infinite; }
+.fx-bubble-2 { animation: fxFloat 3.1s ease-in-out 0.7s infinite; }
+.fx-bubble-3 { animation: fxFloat 2.3s ease-in-out 1.2s infinite; }
+@keyframes fxFloat {
+  0%, 100% { transform: translateY(4px) scale(0.95); opacity: 0.55; }
+  50% { transform: translateY(-4px) scale(1.08); opacity: 1; }
+}
+
+.fx-spin { transform-origin: 180px 18px; animation: fxSpin 14s linear infinite; }
+@keyframes fxSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Avatar feedback reaction */
+.topbar__avatar.is-happy { animation: avatarHop 480ms var(--ease-out); }
+.topbar__avatar.is-wobble { animation: avatarWobble 480ms ease-in-out; }
+@keyframes avatarHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-4px) scale(1.06); }
+}
+@keyframes avatarWobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
 }
 
 .choice-btn:hover {
@@ -943,7 +1062,22 @@ button:focus-visible {
 
 .summary-hero--early {
   border-color: #e4b4b4;
-  background: #fff9f9;
+  background: #fff7f7;
+}
+
+.summary-hero--legend {
+  border-color: #e6c263;
+  background: #fffaf0;
+}
+
+.summary-hero--bittersweet {
+  border-color: #c8c4d8;
+  background: #f6f5fa;
+}
+
+.summary-hero--ne {
+  border-color: var(--border-strong);
+  background: #f8f5ef;
 }
 
 .summary-avatar {

@@ -135,6 +135,112 @@ function setRealm(realm) {
   els.app.dataset.realm = realm || 'pet';
 }
 
+// Lightweight scene-matched geometric SVG+CSS micro-animations
+function inferSceneKey(ev) {
+  if (ev.scene) return ev.scene;
+  if (ev.highlight) return 'sparkle';
+  const hay = `${ev.id} ${ev.tag || ''} ${ev.title || ''}`;
+  if (/health|urinary|toxic|fumes|lump|ckd|heart|dental|foreign|spine|patella/.test(hay)) return 'alert';
+  if (/winter|blizzard|storm|snow|寒潮|暴风雪|雪|冰/.test(hay)) return 'snow';
+  if (/rain|stream|river|bath|雨|溪|洗澡|水浴|水盘/.test(hay)) return 'rain';
+  if (/food|snack|cny|bamboo|paper|chocolate|干饭|过年|竹笋|瓜子|拖鞋/.test(hay)) return 'food';
+  if (/parkour|sprint|migration|walk|fetch|beach|run|迁徙|跑|遛弯|海|冲刺/.test(hay)) return 'run';
+  if (/farewell|sleep|senior_cozy|gray_whiskers|晚年|告别|困了|蓝雾|夜/.test(hay)) return 'sleep';
+  if (/sun|summer|meadow|grass|晒太阳|夏天|暖阳|草/.test(hay)) return 'sun';
+  return 'play';
+}
+
+function renderSceneAnim(ev) {
+  const key = inferSceneKey(ev);
+  let svg = '';
+  switch (key) {
+    case 'sparkle':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <path class="fx-pulse" d="M68 8 L71 15 L78 18 L71 21 L68 28 L65 21 L58 18 L65 15 Z" fill="#E3AA24"/>
+        <path class="fx-pulse-d" d="M180 4 L184 14 L194 18 L184 22 L180 32 L176 22 L166 18 L176 14 Z" fill="#DF9A16"/>
+        <path class="fx-pulse" d="M292 8 L295 15 L302 18 L295 21 L292 28 L289 21 L282 18 L289 15 Z" fill="#E3AA24"/>
+        <circle class="fx-pulse-slow" cx="126" cy="18" r="3" fill="#F0C75E"/>
+        <circle class="fx-pulse-slow" cx="234" cy="18" r="3" fill="#F0C75E"/>
+      </svg>`;
+      break;
+    case 'alert':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <path class="fx-ecg" d="M16 19 H104 L112 19 L118 13 L126 26 L134 6 L142 30 L149 19 H214 L222 19 L228 13 L236 26 L244 8 L252 28 L259 19 H344" stroke="#C84B4B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+      break;
+    case 'snow':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <g class="fx-snow-1" fill="#5D8FA8"><circle cx="72" cy="10" r="3"/><circle cx="212" cy="6" r="2.6"/><circle cx="318" cy="12" r="2.8"/></g>
+        <g class="fx-snow-2" fill="#82B0C4"><circle cx="128" cy="8" r="2.4"/><circle cx="268" cy="10" r="3"/></g>
+        <g class="fx-snow-3" fill="#4A7E96"><circle cx="172" cy="12" r="2.2"/><circle cx="40" cy="6" r="2.5"/></g>
+      </svg>`;
+      break;
+    case 'rain':
+      svg = `<svg viewBox="0 0 360 36" fill="none" stroke="#53869D" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <g class="fx-rain-1"><line x1="66" y1="6" x2="60" y2="18"/><line x1="186" y1="4" x2="180" y2="16"/><line x1="300" y1="6" x2="294" y2="18"/></g>
+        <g class="fx-rain-2"><line x1="118" y1="8" x2="112" y2="20"/><line x1="242" y1="6" x2="236" y2="18"/></g>
+        <g class="fx-rain-3"><line x1="152" y1="4" x2="146" y2="16"/><line x1="330" y1="8" x2="324" y2="20"/></g>
+      </svg>`;
+      break;
+    case 'food':
+      svg = `<svg viewBox="0 0 360 36" fill="none" stroke="#CE7D3A" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="fx-steam-1" d="M132 28 C126 22 138 16 132 10"/>
+        <path class="fx-steam-2" d="M180 28 C174 21 186 15 180 9"/>
+        <path class="fx-steam-3" d="M228 28 C222 22 234 16 228 10"/>
+        <circle cx="96" cy="20" r="2.5" fill="#E3A869" stroke="none" class="fx-pulse"/>
+        <circle cx="264" cy="20" r="2.5" fill="#E3A869" stroke="none" class="fx-pulse-d"/>
+      </svg>`;
+      break;
+    case 'run':
+      svg = `<svg viewBox="0 0 360 36" fill="#2F856B" aria-hidden="true">
+        <g class="fx-paw-1"><circle cx="96" cy="21" r="4"/><circle cx="91" cy="14" r="1.7"/><circle cx="96" cy="12" r="1.7"/><circle cx="101" cy="14" r="1.7"/></g>
+        <g class="fx-paw-2"><circle cx="152" cy="17" r="4"/><circle cx="147" cy="10" r="1.7"/><circle cx="152" cy="8" r="1.7"/><circle cx="157" cy="10" r="1.7"/></g>
+        <g class="fx-paw-3"><circle cx="208" cy="21" r="4"/><circle cx="203" cy="14" r="1.7"/><circle cx="208" cy="12" r="1.7"/><circle cx="213" cy="14" r="1.7"/></g>
+        <g class="fx-paw-4"><circle cx="264" cy="17" r="4"/><circle cx="259" cy="10" r="1.7"/><circle cx="264" cy="8" r="1.7"/><circle cx="269" cy="10" r="1.7"/></g>
+      </svg>`;
+      break;
+    case 'sun':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <g class="fx-spin" stroke="#DC9626" stroke-width="2" stroke-linecap="round">
+          <line x1="180" y1="3" x2="180" y2="8"/><line x1="180" y1="28" x2="180" y2="33"/>
+          <line x1="165" y1="18" x2="170" y2="18"/><line x1="190" y1="18" x2="195" y2="18"/>
+          <line x1="169" y1="7" x2="173" y2="11"/><line x1="187" y1="25" x2="191" y2="29"/>
+          <line x1="191" y1="7" x2="187" y2="11"/><line x1="173" y1="25" x2="169" y2="29"/>
+        </g>
+        <circle cx="180" cy="18" r="6" fill="#F0B542"/>
+      </svg>`;
+      break;
+    case 'sleep':
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <path class="fx-pulse-slow" d="M183 9 A9 9 0 1 0 183 27 A7 7 0 1 1 183 9 Z" fill="#636C96"/>
+        <circle class="fx-pulse" cx="122" cy="13" r="2.2" fill="#8C94BA"/>
+        <circle class="fx-pulse-d" cx="238" cy="15" r="2.4" fill="#8C94BA"/>
+        <circle class="fx-pulse" cx="268" cy="24" r="1.8" fill="#A6ADC9"/>
+        <circle class="fx-pulse-d" cx="92" cy="23" r="1.8" fill="#A6ADC9"/>
+      </svg>`;
+      break;
+    case 'play':
+    default:
+      svg = `<svg viewBox="0 0 360 36" fill="none" aria-hidden="true">
+        <circle class="fx-bubble-1" cx="110" cy="20" r="6" stroke="#9B6FB3" stroke-width="1.8" fill="rgba(182,140,204,0.22)"/>
+        <circle class="fx-bubble-2" cx="180" cy="17" r="7.5" stroke="#855C9C" stroke-width="1.8" fill="rgba(182,140,204,0.25)"/>
+        <circle class="fx-bubble-3" cx="250" cy="20" r="5.5" stroke="#9B6FB3" stroke-width="1.8" fill="rgba(182,140,204,0.22)"/>
+      </svg>`;
+      break;
+  }
+  return `<div class="scene-fx scene-fx--${key}">${svg}</div>`;
+}
+
+function triggerAvatarReaction(deltas) {
+  els.topbarAvatar.classList.remove('is-happy', 'is-wobble');
+  void els.topbarAvatar.offsetWidth;
+  if ((deltas?.health || 0) <= -8) {
+    els.topbarAvatar.classList.add('is-wobble');
+  } else if ((deltas?.happy || 0) > 0 || (deltas?.bond || 0) > 0) {
+    els.topbarAvatar.classList.add('is-happy');
+  }
+}
+
 function renderDeltaPills(deltas, meterLabels) {
   const items = Object.entries(deltas || {})
     .filter(([, v]) => v !== 0)
@@ -319,6 +425,9 @@ function renderLifeView(snap) {
   els.topbarHome.textContent = snap.home.shortName;
   syncRunPill();
   renderMeters(snap.stats, snap.meterLabels, snap.pendingOutcome ? snap.lastDeltas : {});
+  if (snap.pendingOutcome) {
+    triggerAvatarReaction(snap.lastDeltas);
+  }
 
   const recentMemories = snap.pendingOutcome ? snap.memories.slice(-4, -1) : snap.memories.slice(-4);
   const memoriesHtml = recentMemories.length
@@ -370,11 +479,11 @@ function renderLifeView(snap) {
     `;
   } else {
     actionArea = `
-      <div class="choices fade-up">
+      <div class="choices">
         ${snap.resolvedChoices
           .map(
             (c, idx) => `
-          <button type="button" class="choice-btn" data-action="choose" data-index="${idx}">
+          <button type="button" class="choice-btn" style="--i:${idx}" data-action="choose" data-index="${idx}">
             <span class="choice-btn__dot">${CHOICE_KEYS[idx] || idx + 1}</span>
             <span class="choice-btn__content">
               <span class="choice-btn__label">${esc(c.label)}</span>
@@ -394,6 +503,7 @@ function renderLifeView(snap) {
         <span class="${tagCls}">${esc(tagText)}</span>
       </div>
       <h2 class="event-title">${esc(ev.title)}</h2>
+      ${renderSceneAnim(ev)}
       <p class="event-body">${esc(ev.body)}</p>
     </article>
     ${actionArea}
@@ -453,10 +563,27 @@ function renderSummaryView(snap) {
     `;
   }
 
+  const heroTierClass = s.isEarly
+    ? 'summary-hero--early'
+    : s.endingTier === 'legend'
+    ? 'summary-hero--legend'
+    : s.endingTier === 'bittersweet'
+    ? 'summary-hero--bittersweet'
+    : s.endingTier === 'ne'
+    ? 'summary-hero--ne'
+    : '';
+  const tierPillClass = s.isEarly
+    ? 'soft-pill--rose'
+    : s.endingTier === 'legend'
+    ? 'soft-pill--amber'
+    : s.endingTier === 'bittersweet'
+    ? 'soft-pill'
+    : 'soft-pill--accent';
+
   els.viewport.innerHTML = `
-    <div class="summary-hero ${s.isEarly ? 'summary-hero--early' : ''} fade-up">
+    <div class="summary-hero ${heroTierClass} fade-up">
       <div class="summary-avatar">${renderSpeciesSvg(s.species)}</div>
-      <span class="soft-pill ${s.isEarly ? 'soft-pill--rose' : 'soft-pill--accent'}">${esc(s.title)}</span>
+      <span class="soft-pill ${tierPillClass}">${esc(s.title)}</span>
       <div class="summary-lifespan">${esc(s.lifespanLabel)}</div>
       <span class="soft-pill ${s.species.realm === 'wildlife' ? 'soft-pill--pine' : 'soft-pill--sage'}">
         ${s.species.realm === 'wildlife' ? `${esc(s.species.speciesLabel)} · ${esc(s.home.shortName)}` : `超过了 ${s.percentile}% 的同类生灵`}
