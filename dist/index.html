@@ -4312,7 +4312,9 @@ function formatFinalLifespan(state, isEarly, tier, rng) {
     const maxM = Math.round(maxY * 12);
     const tierShift = tier === 'legend' ? 3 : tier === 'he' ? 1 : tier === 'bittersweet' ? -4 : -2;
     const bonusM = Math.round((state.stats.health - 70) * 0.1) + tierShift;
-    const totalM = Math.max(10, Math.min(maxM + 3, Math.round(minM + (maxM - minM) * (0.25 + rng() * 0.6) + bonusM)));
+    const minFloorM = Math.max(10, state.maxReachedMonths + 1);
+    const maxCeilM = Math.max(minFloorM, maxM + 3);
+    const totalM = Math.max(minFloorM, Math.min(maxCeilM, Math.round(minM + (maxM - minM) * (0.25 + rng() * 0.6) + bonusM)));
     const y = Math.floor(totalM / 12);
     const m = totalM % 12;
     return { years: y, label: m > 0 ? `${y} 岁 ${m} 个月` : `${y} 岁` };
@@ -4331,7 +4333,10 @@ function formatFinalLifespan(state, isEarly, tier, rng) {
   if (state.stats.bond >= 88) score += 0.3;
 
   const base = minY + (maxY - minY) * (0.22 + rng() * 0.58) + score;
-  const years = Math.max(Math.max(4, minY - 2), Math.min(maxY + 1, Math.round(base)));
+  const minReachedY = Math.floor(state.maxReachedMonths / 12);
+  const minFloorY = Math.max(Math.max(4, minY - 2), minReachedY);
+  const maxCeilY = Math.max(minFloorY, maxY + 1);
+  const years = Math.max(minFloorY, Math.min(maxCeilY, Math.round(base)));
   const months = Math.floor(rng() * 11) + 1;
   return { years, label: `${years} 岁 ${months} 个月` };
 }
@@ -4479,6 +4484,7 @@ function createGame(birth, rng = Math.random) {
     turnIndex: 0,
     age: turnPlan[0].age,
     currentTurnAgeYears: turnPlan[0].ageYears,
+    maxReachedMonths: 0,
     stats: {
       health: clamp(78 + (home.initialBonus.health || 0)),
       happy: clamp(70 + (home.initialBonus.happy || 0)),
@@ -4506,6 +4512,9 @@ function createGame(birth, rng = Math.random) {
     if (!turn) return finishLife(false);
     state.age = turn.age;
     state.currentTurnAgeYears = turn.ageYears;
+    if (!turn.farewell) {
+      state.maxReachedMonths = Math.max(state.maxReachedMonths, Math.round(turn.ageYears * 12));
+    }
     state.pendingOutcome = null;
     const ev = pickEventForTurn(state, turn, rng);
     state.usedEventIds.add(ev.id);

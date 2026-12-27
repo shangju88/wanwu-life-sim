@@ -58,6 +58,7 @@ git worktree add ../animal-life-sim-v02 v0.2-pets-12breeds
 - `v0.6-clean-immersion`：`releases/v0.6-clean-immersion.html`（移除选项专属标签与幕数进度提示，增强沉浸感）
 - `v0.7-multi-endings-senior-fx`：`releases/v0.7-multi-endings-senior-fx.html`（多结局体系 + 晚年患病事件 + 场景微动画）
 - `v0.8-share-poster-and-cover`：`releases/v0.8-share-poster-and-cover.html`（温馨分享卡片图片生成 + 社交分享封面图与 OG Meta）
+- `v0.8.1-lifespan-consistency`：`releases/v0.8.1-lifespan-consistency.html`（修复结局寿命小于已经历剧情年龄的倒挂漏洞）
 
 ## 重新打包
 
